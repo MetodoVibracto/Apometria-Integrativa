@@ -2138,3 +2138,24 @@ nav a:focus-visible,
     }
 }
 
+/* ==========================================================================
+   18. AJUSTE DE ALINHAMENTO — FOTO E PREÇO DO HERO
+   ========================================================================== */
+
+/* Alinha a base da fotografia com o final do conteúdo textual */
+.hero-content {
+    align-items: flex-end;
+}
+
+/* Mantém a fotografia alinhada à base da coluna */
+.hero-image {
+    align-self: flex-end;
+    margin-bottom: 0;
+}
+
+/* Preserva o enquadramento da fotografia */
+.hero-image img {
+    object-position: center bottom;
+    display: block;
+}
+
