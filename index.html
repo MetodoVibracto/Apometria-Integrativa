@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -5,12 +6,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="Método Vibracto - Apometria Integrativa. Atendimento individual online com Adauto Santana.">
+
     <title>Método Vibracto - Apometria Integrativa</title>
 
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -18,21 +19,22 @@
 </head>
 
 <body>
-    
-<!-- =========================
-         CABEÇALHO
-    ========================== -->
 
-    <header>
+<!-- CABEÇALHO -->
+<header>
     <div class="container header-container">
 
-            <div class="header-top">
+        <div class="header-top">
             <div class="logo">
-                <img src="logofenixdefogo.png" alt="Método Vibracto Logo">
+                <img src="logofenixdefogo.png" alt="Método Vibracto">
             </div>
 
-            <!-- Botão Mobile -->
-            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menu">
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    type="button"
+                    aria-label="Abrir menu"
+                    aria-controls="nav-menu"
+                    aria-expanded="false">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -42,7 +44,7 @@
         <nav id="nav-menu">
             <ul>
                 <li><a href="#sobre">O que é</a></li>
-                <li><a href="#como-funciona">Como Funciona</a></li>
+                <li><a href="#passo-a-passo">Como Funciona</a></li>
                 <li><a href="#depoimentos">Depoimentos</a></li>
                 <li><a href="#terapeuta">Terapeuta</a></li>
                 <li><a href="#precos">Atendimentos</a></li>
@@ -51,171 +53,227 @@
             </ul>
         </nav>
 
-      <div class="header-action">
-            <a href="https://wa.me/5511987063494?text=Ol%C3%A1!%20Conheci%20seu%20trabalho%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20sess%C3%A3o%20apom%C3%A9trica.%20Como%20funciona%3F" 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               class="btn btn-sm btn-gold-neon">Agendar sessão</a>
+        <div class="header-action">
+            <a href="https://wa.me/5511987063494?text=Ol%C3%A1!%20Conheci%20seu%20trabalho%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20sess%C3%A3o%20apom%C3%A9trica.%20Como%20funciona%3F"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-sm btn-gold-neon">
+                Agendar sessão
+            </a>
         </div>
 
     </div>
 </header>
-    
-    <!-- Seção Hero -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Liberte-se de Padrões Repetitivos e Retome o Controle da Sua Vida<br>
-<span>Método Vibracto • Apometria Integrativa</span></h1>
 
-<p>Você sente que faz de tudo para mudar, mas continua caindo nos mesmos ciclos?</p>
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
 
-<p>Relacionamentos desgastantes, ansiedade constante e sensação de estagnação costumam ter raízes mais profundas do que aparentam. A Apometria Integrativa atua na causa para restabelecer seu equilíbrio.</p>
-                    
-                    <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20sess%C3%A3o%20Apom%C3%A9trica." target="_blank" rel="noopener noreferrer" class="btn btn-large" style="margin-top: 15px;">Quero iniciar minha sessão</a>
-                </div>
-                <div class="hero-image">
-                    <img src="assetsadautoterno.png" alt="Adauto Santana">
-                </div>
+        <div class="hero-content">
+
+            <div class="hero-text">
+
+                <h1>
+                    Liberte-se de Padrões Repetitivos e Retome o Controle da Sua Vida
+                    <br>
+                    <span>Método Vibracto • Apometria Integrativa</span>
+                </h1>
+
+                <p>
+                    Você sente que faz de tudo para mudar, mas continua caindo nos mesmos ciclos?
+                </p>
+
+                <p>
+                    Relacionamentos desgastantes, ansiedade constante e sensação de estagnação podem ter raízes mais profundas do que aparentam.
+                    A Apometria Integrativa, dentro da proposta do Método Vibracto, busca explorar padrões e questões que podem influenciar sua vida.
+                </p>
+
+                <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20sess%C3%A3o%20Apom%C3%A9trica."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-large"
+                   style="margin-top:15px;">
+                    Quero iniciar minha sessão
+                </a>
+
             </div>
 
-            <!-- Banner de Destaques -->
-            <div class="hero-highlights-banner">
-                <div class="highlight-item">
-                    <div class="icon-circle">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="2" y1="12" x2="22" y2="12"></line>
-                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                        </svg>
-                    </div>
-                    <div class="highlight-text">
-                        <h4>Atendimento Online</h4>
-                        <p>Para todo o Brasil</p>
-                    </div>
-                </div>
-
-                <div class="highlight-item">
-                    <div class="icon-circle">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-                    </div>
-                    <div class="highlight-text">
-                        <h4>Sessões Individuais</h4>
-                        <p>Atendimento personalizado</p>
-                    </div>
-                </div>
-
-                <div class="highlight-item">
-                    <div class="icon-circle">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                            <polyline points="10 9 9 9 8 9"></polyline>
-                        </svg>
-                    </div>
-                    <div class="highlight-text">
-                        <h4>Relatório Pós-Sessão</h4>
-                        <p>Áudio e orientações</p>
-                    </div>
-                </div>
-
-                <div class="highlight-item">
-                    <div class="icon-circle">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                        </svg>
-                    </div>
-                    <div class="highlight-text">
-                        <h4>Método Exclusivo</h4>
-                        <p>Mais de 15 anos de experiência</p>
-                    </div>
-                </div>
+            <div class="hero-image">
+                <img src="assetsadautoterno.png" alt="Adauto Santana">
             </div>
+
         </div>
-    </section>
 
-    <!-- Seção Problemas -->
-    <section class="problems">
-        <div class="container">
-            <h2>Como a APOMETRIA pode ajudar você a lidar melhor com os desafios da vida?</h2>
-            <p>Através da Apometria Integrativa, o Método Vibracto ajuda a identificar e transformar bloqueios emocionais, energéticos e espirituais.</p>
-            <p>Promovendo mais equilíbrio, clareza e desenvolvimento pessoal.</p>
-            
-            <div class="problems-grid">
-                <div class="problem-item">
-                    <p>🔓</p>
-                    <h3>Desbloqueios</h3>
-                    <p>Identifique e libere padrões que impedem seu crescimento pessoal.</p>
+        <!-- DESTAQUES -->
+        <div class="hero-highlights-banner">
+
+            <div class="highlight-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
                 </div>
-                <div class="problem-item">
-                    <p>🌱</p>
-                    <h3>Autonomia</h3>
-                    <p>Fortaleça sua capacidade de fazer escolhas mais conscientes.</p>
-                </div>
-                <div class="problem-item">
-                    <p>⚖️</p>
-                    <h3>Equilíbrio</h3>
-                    <p>Desenvolva mais clareza emocional, foco e leveza para lidar com a vida.</p>
+                <div class="highlight-text">
+                    <h4>Atendimento Online</h4>
+                    <p>Para todo o Brasil</p>
                 </div>
             </div>
-            
-            <div style="margin-top:40px;">
-                <p>Muitas vezes, não se trata de falta de esforço ou capacidade.</p>
-                <p>Bloqueios emocionais, energéticos e espirituais podem estar influenciando sua vida de maneira silenciosa.</p>
+
+            <div class="highlight-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <div class="highlight-text">
+                    <h4>Sessões Individuais</h4>
+                    <p>Atendimento personalizado</p>
+                </div>
             </div>
+
+            <div class="highlight-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </div>
+                <div class="highlight-text">
+                    <h4>Relatório Pós-Sessão</h4>
+                    <p>Áudio e orientações</p>
+                </div>
+            </div>
+
+            <div class="highlight-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                </div>
+                <div class="highlight-text">
+                    <h4>Método Exclusivo</h4>
+                    <p>Mais de 10 anos de experiência</p>
+                </div>
+            </div>
+
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Seção Identificação -->
-    <section class="identification">
-        <div class="container">
-            <h2 style="text-align:center;">Você se identifica com alguma destas situações?</h2>
-            <ul class="identification-list">
-                <li>Vive em estado constante de ansiedade ou tensão;</li>
-                <li>Sente-se emocionalmente esgotado;</li>
-                <li>Tem dificuldade para agir apesar de saber o que precisa fazer;</li>
-                <li>Enfrenta desafios recorrentes nos relacionamentos;</li>
-                <li>Guarda sentimentos e encontra dificuldade para se expressar;</li>
-                <li>Tem a sensação de estar desconectado de si mesmo.</li>
-            </ul>
-            <div style="text-align:center; margin-top:30px;">
-                <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20Seja%20bem%20vindo(a)." target="_blank" rel="noopener noreferrer" class="btn">Quero iniciar minha sessão</a>
+<!-- PROBLEMAS -->
+<section class="problems">
+    <div class="container">
+
+        <h2>Como a APOMETRIA pode ajudar você a lidar melhor com os desafios da vida?</h2>
+
+        <p>
+            Através da Apometria Integrativa, o Método Vibracto busca explorar questões emocionais, energéticas e espirituais.
+        </p>
+
+        <p>
+            O propósito é favorecer o autoconhecimento, a reflexão e o desenvolvimento pessoal.
+        </p>
+
+        <div class="problems-grid">
+
+            <div class="problem-item">
+                <p>🔓</p>
+                <h3>Desbloqueios</h3>
+                <p>Identifique padrões que podem estar dificultando seu crescimento pessoal.</p>
             </div>
-        </div>
-    </section>
 
-    <!-- Seção O que é -->
+            <div class="problem-item">
+                <p>🌱</p>
+                <h3>Autonomia</h3>
+                <p>Fortaleça sua capacidade de fazer escolhas mais conscientes.</p>
+            </div>
+
+            <div class="problem-item">
+                <p>⚖️</p>
+                <h3>Equilíbrio</h3>
+                <p>Desenvolva mais clareza emocional, foco e leveza para lidar com a vida.</p>
+            </div>
+
+        </div>
+
+        <div style="margin-top:40px;">
+            <p>Muitas vezes, não se trata de falta de esforço ou capacidade.</p>
+            <p>Reconhecer padrões e compreender as próprias experiências pode ser um passo importante para mudanças conscientes.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- IDENTIFICAÇÃO -->
+<section class="identification">
+    <div class="container">
+
+        <h2 style="text-align:center;">Você se identifica com alguma destas situações?</h2>
+
+        <ul class="identification-list">
+            <li>Vive em estado constante de ansiedade ou tensão;</li>
+            <li>Sente-se emocionalmente esgotado;</li>
+            <li>Tem dificuldade para agir apesar de saber o que precisa fazer;</li>
+            <li>Enfrenta desafios recorrentes nos relacionamentos;</li>
+            <li>Guarda sentimentos e encontra dificuldade para se expressar;</li>
+            <li>Tem a sensação de estar desconectado de si mesmo.</li>
+        </ul>
+
+        <div style="text-align:center; margin-top:30px;">
+            <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20sess%C3%A3o."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn">
+                Quero iniciar minha sessão
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- O QUE É -->
 <section id="sobre" class="about-section">
     <div class="container">
-        
-        <!-- Título em Camadas com Marca d'água "O QUE É" -->
+
         <div class="about-title-wrapper">
             <span class="about-bg-text">O QUE É</span>
             <h2>O que é a <span>Apometria Integrativa</span></h2>
         </div>
 
         <div class="about-grid">
-            
-            <!-- Lado Esquerdo: Texto Explicativo -->
-            <div class="about-text">
-                <p>A <strong>Apometria Integrativa</strong> é uma abordagem terapêutica avançada de cura energética que atua nos aspectos <strong>emocionais, energéticos e espirituais<strong> do ser humano, buscando compreender as causas profundas de padrões, bloqueios e desequilíbrios que podem influenciar diferentes áreas da vida.</p>
-                <p>Seu propósito é favorecer o autoconhecimento, promover a reorganização interna e ampliar a consciência, auxiliando cada pessoa a viver com mais <strong>equilíbrio, clareza e conexão<strong> com sua própria essência.</p>
-                </p>Utilizando impulsos de comando e sintonização com frequências de luz, a técnica atua nas camadas mais profundas da mente e do campo sutil. São trabalhados e neutralizados registros de traumas, bloqueios recorrentes, pactos antigos, dispositivos sutis e influências externas que travam a evolução pessoal.</p>
-                </p>O resultado é um processo profundo de purificação e realinhamento vibracional em toda a trajetória do ser.
-                    <p class="service-type">✦ Sessões realizadas 100% a distância, no conforto do seu espaço e com a mesma eficácia.</p>
-                
-                </div>
 
-            <!-- Lado Direito: Cards com Reflexo, Sombra e Borda Dourada -->
+            <div class="about-text">
+
+                <p>
+                    A <strong>Apometria Integrativa</strong> é uma abordagem complementar que, dentro da proposta do Método Vibracto, trabalha aspectos <strong>emocionais, energéticos e espirituais</strong> da experiência humana. A sessão busca explorar padrões, bloqueios e questões que podem influenciar diferentes áreas da vida.
+                </p>
+
+                <p>
+                    Seu propósito é favorecer o autoconhecimento, a reflexão e a percepção de novas possibilidades, auxiliando cada pessoa a buscar mais <strong>equilíbrio, clareza e conexão</strong> consigo mesma.
+                </p>
+
+                <p>
+                    Por meio de comandos e recursos de sintonização próprios da abordagem, são explorados temas e padrões apresentados durante o atendimento, de acordo com a proposta integrativa do método.
+                </p>
+
+                <p>
+                    As sessões são realizadas 100% a distância, com atendimento individual e orientações após o encontro.
+                </p>
+
+                <p class="service-type">
+                    ✦ Atendimento online, no conforto do seu espaço.
+                </p>
+
+            </div>
+
             <div class="about-cards">
-                
-                <!-- Card 1 -->
+
                 <div class="about-card">
                     <h3>Durante as sessões, trabalhamos:</h3>
                     <ul class="about-list star-icons">
@@ -226,79 +284,76 @@
                     </ul>
                 </div>
 
-                <!-- Card 2 -->
                 <div class="about-card">
                     <h3>Que podem afetar áreas como:</h3>
                     <ul class="about-list check-icons">
                         <li>Relacionamentos</li>
                         <li>Prosperidade</li>
-                        <li>Saúde Emocional / Mental</li>
-                        <li>Harmonia Familiar</li>
+                        <li>Saúde emocional e mental</li>
+                        <li>Harmonia familiar</li>
                         <li>Desenvolvimento espiritual</li>
                     </ul>
                 </div>
 
             </div>
-
         </div>
     </div>
 </section>
 
-   <!-- Seção Passo a Passo -->
+<!-- PASSO A PASSO -->
 <section id="passo-a-passo" class="steps-section">
     <div class="container">
-        
-        <!-- Título em Camadas com Marca d'água "ETAPAS" -->
+
         <div class="steps-title-wrapper">
             <span class="steps-bg-text">ETAPAS</span>
             <h2>Como funciona a sessão? <span>Passo a Passo</span></h2>
         </div>
 
         <div class="steps-grid">
-            
-            <!-- Passo 01 -->
+
             <div class="step-card">
                 <span class="step-number">01</span>
                 <h3>Você escolhe a modalidade</h3>
                 <p>Sessão de Apometria a distância conforme seu momento.</p>
             </div>
 
-            <!-- Passo 02 -->
             <div class="step-card">
                 <span class="step-number">02</span>
                 <h3>Identificação dos Bloqueios</h3>
-                <p>Mapeamos padrões, influências e questões que podem estar impactando sua vida.</p>
+                <p>Conversamos sobre padrões, experiências e questões que você deseja trabalhar.</p>
             </div>
 
-            <!-- Passo 03 -->
             <div class="step-card">
                 <span class="step-number">03</span>
                 <h3>Sessão Apométrica</h3>
-                <p>Harmonização emocional, energética e espiritual.</p>
+                <p>Realização do trabalho conforme a proposta integrativa do Método Vibracto.</p>
             </div>
 
-            <!-- Passo 04 -->
             <div class="step-card">
                 <span class="step-number">04</span>
                 <h3>Integração e Orientações</h3>
-                <p>Você recebe o relatório de apometria com o que foi trabalhado no seu campo energético.</p>
+                <p>Você recebe um retorno sobre a sessão, com percepções e orientações pós-atendimento.</p>
             </div>
 
         </div>
     </div>
 </section>
-    <!-- Seção Depoimentos (Estilo Rede Social) -->
+
+<!-- DEPOIMENTOS -->
 <section id="depoimentos" class="testimonials">
     <div class="container">
-        
-        <div class="testimonials-header" style="text-align:center; margin-bottom: 40px;">
-            <h2 style="font-size: 2.2rem; letter-spacing: 1px;">VIDAS <span style="color: var(--primary-color, #e2b037);">TRANSFORMADAS</span></h2>
-            <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 8px;">Histórias reais de pessoas que encontraram o equilíbrio através dos nossos atendimentos.</p>
+
+        <div class="testimonials-header" style="text-align:center; margin-bottom:40px;">
+            <h2 style="font-size:2.2rem; letter-spacing:1px;">
+                VIDAS <span style="color:var(--primary-color, #e2b037);">TRANSFORMADAS</span>
+            </h2>
+            <p style="color:var(--text-muted); font-size:0.95rem; margin-top:8px;">
+                Relatos de pessoas sobre suas experiências com os atendimentos.
+            </p>
         </div>
 
         <div class="testimonials-grid">
-            
-            <!-- 1. Amanda -->
+
             <div class="testimonial-item">
                 <div class="social-header">
                     <div class="avatar-circle">A</div>
@@ -308,14 +363,11 @@
                     </div>
                 </div>
                 <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"A cada sessão de Apometria Integrativa, percebo o quanto tenho me libertado de padrões que antes limitavam minha vida. É um processo de transformação que me fortalece e me permite seguir em frente com mais consciência. Sou profundamente grata por essa ferramenta."</p>
-                <div class="social-actions">
-                    <span class="action-btn">❤️ Responder</span>
-                    <span class="action-btn">Responder com um reel</span>
-                </div>
+                <p class="testimonial-text">
+                    "A cada sessão de Apometria Integrativa, percebo o quanto tenho me libertado de padrões que antes limitavam minha vida. É um processo de transformação que me fortalece e me permite seguir em frente com mais consciência. Sou profundamente grata por essa ferramenta."
+                </p>
             </div>
 
-            <!-- 2. Ricardo -->
             <div class="testimonial-item">
                 <div class="social-header">
                     <div class="avatar-circle">R</div>
@@ -325,14 +377,11 @@
                     </div>
                 </div>
                 <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"Percebi mudanças na forma como lidava com situações que antes me causavam sofrimento. Passei a enxergar minha vida com mais clareza e tranquilidade."</p>
-                <div class="social-actions">
-                    <span class="action-btn">❤️ Responder</span>
-                    <span class="action-btn">Responder com um reel</span>
-                </div>
+                <p class="testimonial-text">
+                    "Percebi mudanças na forma como lidava com situações que antes me causavam sofrimento. Passei a enxergar minha vida com mais clareza e tranquilidade."
+                </p>
             </div>
 
-            <!-- 3. Patricia -->
             <div class="testimonial-item">
                 <div class="social-header">
                     <div class="avatar-circle">P</div>
@@ -342,14 +391,11 @@
                     </div>
                 </div>
                 <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"Passei a tomar decisões com mais clareza e confiança, o que refletiu positivamente na minha vida profissional."</p>
-                <div class="social-actions">
-                    <span class="action-btn">❤️ Responder</span>
-                    <span class="action-btn">Responder com um reel</span>
-                </div>
+                <p class="testimonial-text">
+                    "Passei a tomar decisões com mais clareza e confiança, o que refletiu positivamente na minha vida profissional."
+                </p>
             </div>
 
-            <!-- 4. Carla Mendes (NOVO) -->
             <div class="testimonial-item">
                 <div class="social-header">
                     <div class="avatar-circle">C</div>
@@ -359,364 +405,513 @@
                     </div>
                 </div>
                 <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"Tanta cura, tratamento e quebra de padrões... A cada sessão de Apometria eu me liberto mais. Eu amo este método!"</p>
-                <div class="social-actions">
-                    <span class="action-btn">❤️ Responder</span>
-                    <span class="action-btn">Responder com um reel</span>
-                </div>
+                <p class="testimonial-text">
+                    "Tanta cura, tratamento e quebra de padrões... A cada sessão de Apometria eu me liberto mais. Eu amo este método!"
+                </p>
             </div>
 
         </div>
 
         <div style="text-align:center; margin-top:40px;">
-            <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20Seja%20bem%20vindo(a)." target="_blank" rel="noopener noreferrer" class="btn">Falar com o terapeuta</a>
+            <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20o%20atendimento."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn">
+                Falar com o terapeuta
+            </a>
         </div>
+
     </div>
 </section>
 
-    <section id="terapeuta" class="therapist">
+<!-- TERAPEUTA -->
+<section id="terapeuta" class="therapist">
     <div class="container">
+
         <div class="therapist-grid">
+
             <div class="therapist-image">
-                <img src="adautosantana.png" alt="Adauto Santana Terapeuta">
+                <img src="adautosantana.png" alt="Adauto Santana, terapeuta integrativo">
             </div>
-            
+
             <div class="therapist-info">
+
                 <h2>Quem é Adauto Santana</h2>
-                
-                <!-- Frase de destaque em dourado com espaçamento inferior -->
-                <blockquote style="color: #D4AF37; font-size: 1.25rem; font-weight: 600; line-height: 1.6; margin-bottom: 2rem; font-style: italic;">
-                    "Acredito que a transformação verdadeira só acontece quando olhamos além dos sintomas e tratamos a raiz do problema."
+
+                <blockquote style="color:#D4AF37; font-size:1.25rem; font-weight:600; line-height:1.6; margin-bottom:2rem; font-style:italic;">
+                    "Acredito que a transformação verdadeira começa quando olhamos com atenção para nossas experiências e padrões."
                 </blockquote>
 
-                <p>Há mais de 15 anos, ajudo pessoas a liberarem bloqueios emocionais, energéticos e espirituais para viverem com mais leveza e propósito. Minha jornada começou na Dança de Salão, onde, através do movimento e do contato com centenas de histórias, percebi como nossos padrões emocionais se refletem na forma como nos relacionamos com o mundo e conosco mesmos.</p>
-                
-                <p>Em busca de respostas profundas, especializei-me em Terapia Comportamental, Reiki, Apometria e terapias energéticas integrativas.</p>
-                
-                <p>A síntese dessa bagagem deu origem ao <strong>Método Vibracto</strong> — uma abordagem exclusiva projetada para identificar e destravar áreas como relacionamentos, prosperidade, autoestima e equilíbrio emocional, conduzindo processos de reconexão e alinhamento espiritual com ética e responsabilidade.</p>
-                
-                <p>Hoje, através de atendimentos individuais, cursos e vivências, ofereço um espaço seguro e acolhedor para você se reconectar com a sua verdadeira essência.</p>
-            <div style="margin-top: 2.5rem;">
-                    <a href="https://www.instagram.com/metodovibracto/" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #D4AF37; color: #FFFFFF; font-weight: 600; text-decoration: none; padding: 12px 28px; border-radius: 50px; font-size: 1rem; transition: background-color 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                <p>
+                    Há mais de 10 anos, atuo auxiliando pessoas em processos de autoconhecimento e desenvolvimento pessoal. Minha jornada começou na Dança de Salão, onde, através do movimento e do contato com centenas de histórias, percebi como nossos padrões emocionais se refletem na forma como nos relacionamos com o mundo e conosco mesmos.
+                </p>
+
+                <p>
+                    Em busca de respostas profundas, especializei-me em Terapia Comportamental, Reiki, Apometria e terapias energéticas integrativas.
+                </p>
+
+                <p>
+                    A síntese dessa bagagem deu origem ao <strong>Método Vibracto</strong> — uma abordagem estruturada para explorar questões relacionadas a relacionamentos, prosperidade, autoestima e equilíbrio emocional, com ética e responsabilidade.
+                </p>
+
+                <p>
+                    Hoje, através de atendimentos individuais, cursos e vivências, ofereço um espaço reservado e acolhedor para o autoconhecimento e o desenvolvimento pessoal.
+                </p>
+
+                <div style="margin-top:2.5rem;">
+                    <a href="https://www.instagram.com/metodovibracto/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       style="display:inline-block; background-color:#D4AF37; color:#FFFFFF; font-weight:600; text-decoration:none; padding:12px 28px; border-radius:50px; font-size:1rem; transition:background-color 0.3s ease; box-shadow:0 4px 10px rgba(0,0,0,0.15);">
                         Instagram @metodovibracto
                     </a>
                 </div>
+
             </div>
         </div>
     </div>
 </section>
 
-<!-- Subseção de Formação e Certificados -->
+<!-- FORMAÇÃO E CERTIFICADOS -->
 <section class="formacao-section">
-  <div class="container">
-    <div class="therapist-grid">
+    <div class="container">
 
-      <!-- Coluna Esquerda: Informações de Formação -->
-      <div class="therapist-info">
-        <span class="subtitulo-tag" style="color: #D4AF37; font-weight: 700; letter-spacing: 1px; font-size: 0.9rem;">FORMAÇÃO</span>
-        <h2 style="margin-top: 10px;">Fundamentação teórica e prática técnica.</h2>
-        <p>Um trabalho construído com dedicação, estudo formal e conhecimento constante ao longo de minha trajetória.</p>
-        <p>Minha formação reúne Apometria, Reiki (Nível Mestre), terapia vibracional e emocional.</p>
-      </div>
+        <div class="therapist-grid">
 
-      <!-- Coluna Direita: Imagem Principal em Destaque + Miniaturas -->
-      <div class="therapist-image">
-        <!-- Certificado Principal em Destaque -->
-        <img id="certificado-destaque" src="certificado1.png" alt="Certificado em Destaque" style="width: 100%; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
-        
-        <!-- Carrossel de Miniaturas -->
-        <div class="carousel-container" style="margin-top: 15px; overflow-x: auto;">
-          <div class="carousel-track" style="display: flex; gap: 10px;">
-            <img class="mini-cert" src="certificado1.png" alt="Certificado 1" onclick="trocarDestaqueManualmente(0)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado2.png" alt="Certificado 2" onclick="trocarDestaqueManualmente(1)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado3.png" alt="Certificado 3" onclick="trocarDestaqueManualmente(2)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado4.png" alt="Certificado 4" onclick="trocarDestaqueManualmente(3)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado5.png" alt="Certificado 5" onclick="trocarDestaqueManualmente(4)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado6.png" alt="Certificado 6" onclick="trocarDestaqueManualmente(5)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado7.png" alt="Certificado 7" onclick="trocarDestaqueManualmente(6)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado8.png" alt="Certificado 8" onclick="trocarDestaqueManualmente(7)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-          </div>
+            <div class="therapist-info">
+                <span class="subtitulo-tag" style="color:#D4AF37; font-weight:700; letter-spacing:1px; font-size:0.9rem;">
+                    FORMAÇÃO
+                </span>
+
+                <h2 style="margin-top:10px;">Fundamentação teórica e prática técnica.</h2>
+
+                <p>
+                    Um trabalho construído com dedicação, estudo e conhecimento constante ao longo de minha trajetória.
+                </p>
+
+                <p>
+                    Minha formação reúne Apometria, Reiki (Nível Mestre), terapia vibracional e emocional.
+                </p>
+            </div>
+
+            <div class="therapist-image">
+
+                <img id="certificado-destaque"
+                     src="certificado1.png"
+                     alt="Certificado em destaque"
+                     style="width:100%; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+
+                <div class="carousel-container" style="margin-top:15px; overflow-x:auto;">
+                    <div class="carousel-track" style="display:flex; gap:10px;">
+
+                        <img class="mini-cert" src="certificado1.png" alt="Certificado 1" data-index="0">
+                        <img class="mini-cert" src="certificado2.png" alt="Certificado 2" data-index="1">
+                        <img class="mini-cert" src="certificado3.png" alt="Certificado 3" data-index="2">
+                        <img class="mini-cert" src="certificado4.png" alt="Certificado 4" data-index="3">
+                        <img class="mini-cert" src="certificado5.png" alt="Certificado 5" data-index="4">
+                        <img class="mini-cert" src="certificado6.png" alt="Certificado 6" data-index="5">
+                        <img class="mini-cert" src="certificado7.png" alt="Certificado 7" data-index="6">
+                        <img class="mini-cert" src="certificado8.png" alt="Certificado 8" data-index="7">
+
+                    </div>
+                </div>
+
+            </div>
         </div>
-      </div>
-
     </div>
-  </div>
 </section>
 
-<!-- Script de Controle Automático e Manual dos Certificados -->
-<script>
-  const listaCertificados = [
-    "certificado1.png",
-    "certificado2.png",
-    "certificado3.png",
-    "certificado4.png",
-    "certificado5.png",
-    "certificado6.png",
-    "certificado7.png",
-    "certificado8.png"
-  ];
-
-  let indiceAtual = 0;
-  let temporizadorSlide;
-
-  function atualizarCertificado(index) {
-    const imgDestaque = document.getElementById('certificado-destaque');
-    const miniaturas = document.querySelectorAll('.mini-cert');
-
-    if (imgDestaque) {
-      imgDestaque.src = listaCertificados[index];
-    }
-
-    miniaturas.forEach((mini, i) => {
-      if (i === index) {
-        mini.style.opacity = "1";
-        mini.style.border = "2px solid #D4AF37";
-      } else {
-        mini.style.opacity = "0.6";
-        mini.style.border = "none";
-      }
-    });
-  }
-
-  function proximoSlide() {
-    indiceAtual = (indiceAtual + 1) % listaCertificados.length;
-    atualizarCertificado(indiceAtual);
-  }
-
-  function trocarDestaqueManualmente(index) {
-    indiceAtual = index;
-    atualizarCertificado(indiceAtual);
-    clearInterval(temporizadorSlide);
-    temporizadorSlide = setInterval(proximoSlide, 3500);
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    atualizarCertificado(0);
-    temporizadorSlide = setInterval(proximoSlide, 3500);
-  });
-</script>
-        
-<!-- Seção Preços -->
+<!-- PREÇOS -->
 <section id="precos" class="pricing">
     <div class="container">
-        
-        <!-- Título Stylized com Marca d'água -->
+
         <div class="pricing-title-wrapper">
             <span class="pricing-bg-text">PLANOS</span>
             <h2>Opções de <span>Atendimento</span></h2>
         </div>
 
         <div class="pricing-grid">
-            
-            <!-- Card 1: Sessão Avulsa -->
+
             <div class="pricing-item">
                 <div class="pricing-content">
+
                     <h3>Sessão Avulsa</h3>
-                    <p>Atendimento individual focado em uma questão específica</p>
+                    <p>Atendimento individual focado em uma questão específica.</p>
+
                     <div class="price">R$ 180,00</div>
-                    
-                    <!-- Lista de Benefícios -->
+
                     <ul class="pricing-features">
                         <li><span>✓</span> Atendimento individual e 100% online</li>
-                        <li><span>✓</span> Avaliação energética inicial</li>
+                        <li><span>✓</span> Avaliação inicial</li>
                         <li><span>✓</span> Trabalho direcionado à questão apresentada</li>
                         <li><span>✓</span> Áudio com orientações pós-sessão</li>
                     </ul>
+
                 </div>
-                <a href="https://wa.me/5511987063494?text=Quero%20agendar%20uma%20Sess%C3%A3o%20Avulsa." target="_blank" rel="noopener noreferrer" class="btn btn-sm">Agendar Sessão</a>
+
+                <a href="https://wa.me/5511987063494?text=Quero%20agendar%20uma%20Sess%C3%A3o%20Avulsa."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-sm">
+                    Agendar Sessão
+                </a>
             </div>
 
-            <!-- Card 2: Acompanhamento Completo (Destaque) -->
             <div class="pricing-item featured">
                 <div class="pricing-content">
+
                     <span class="badge-recommended">MAIS ESCOLHIDO</span>
+
                     <h3>Acompanhamento Completo</h3>
-                    <p>Um processo continuo de 3 sessões para promover sua transformação. </p>
+
+                    <p>Um processo contínuo composto por 3 sessões.</p>
+
                     <div class="price">R$ 480,00</div>
-                    
-                    <!-- Lista de Benefícios -->
+
                     <ul class="pricing-features">
                         <li><span>✓</span> Processo estruturado em 3 etapas</li>
                         <li><span>✓</span> Acompanhamento individual</li>
-                        <li><span>✓</span> Feedback e orientações após cada sessão</li>
-                        <li><span>✓</span> Suporte via WhatsApp durante o processo</li>
-                        <li><span>✓</span> Prioridade no agendamento de horários</li>
+                        <li><span>✓</span> Feedback após cada sessão</li>
+                        <li><span>✓</span> Orientações durante o processo</li>
+                        <li><span>✓</span> Suporte via WhatsApp</li>
                     </ul>
+
                 </div>
-                <a href="https://wa.me/5511987063494?text=Quero%20agendar%20o%20Acompanhamento%20Completo." target="_blank" rel="noopener noreferrer" class="btn btn-sm">Agendar Acompanhamento</a>
+
+                <a href="https://wa.me/5511987063494?text=Quero%20agendar%20o%20Acompanhamento%20Completo."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-sm">
+                    Agendar Acompanhamento
+                </a>
             </div>
 
         </div>
     </div>
 </section>
 
-    <!-- Seção Contato -->
-    <section id="contato" class="contact">
-        <div class="container">
-            <h2 style="text-align:center;">Entre em Contato</h2>
-            <p style="text-align:center;">Tem alguma dúvida específica? Envie sua mensagem e responderemos em breve.</p>
-            <div class="contact-form">
-                <form action="https://formspree.io/f/xkodyzeq" method="POST">
-                    <div class="form-group">
-                        <label for="name">Nome Completo</label>
-                        <input type="text" id="name" name="name" required placeholder="Seu nome">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">E-mail</label>
-                        <input type="email" id="email" name="email" required placeholder="Seu e-mail">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Mensagem</label>
-                        <textarea id="message" name="message" rows="4" required placeholder="Como podemos ajudar?"></textarea>
-                    </div>
-                    <button type="submit" class="btn" style="width:100%;">Enviar Mensagem</button>
-                </form>
-            </div>
-        </div>
-    </section>
+<!-- CONTATO -->
+<section id="contato" class="contact">
+    <div class="container">
 
-   <!-- Seção FAQ -->
-    <section id="faq" class="faq">
-        <div class="container">
-            
-            <!-- TÍTULO ATUALIZADO EM CAMADAS -->
-            <div class="faq-title-wrapper">
-                <span class="faq-bg-text">FAQ</span>
-                <h2>Dúvidas <span>Frequentes</span></h2>
-            </div>
-            
-            <div class="faq-container">
-                <div class="faq-item">
-                    <button class="faq-question">A sessão é a distância ou presencial?</button>
-                    <div class="faq-answer">
-                        <p>Sim. Os atendimentos acontecem à distância, com privacidade e acolhimento.</p>
-                    </div>
+        <h2 style="text-align:center;">Entre em Contato</h2>
+
+        <p style="text-align:center;">
+            Tem alguma dúvida específica? Envie sua mensagem e responderemos em breve.
+        </p>
+
+        <div class="contact-form">
+
+            <form action="https://formspree.io/f/xkodyzeq" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Nome Completo</label>
+                    <input type="text" id="name" name="name" required placeholder="Seu nome">
                 </div>
-                <div class="faq-item">
-                    <button class="faq-question">Preciso acreditar em espiritualidade?</button>
-                    <div class="faq-answer">
-                        <p>Não. O processo respeita a experiência e as crenças individuais.</p>
-                    </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required placeholder="Seu e-mail">
                 </div>
-                <div class="faq-item">
-                    <button class="faq-question">Quantas sessões são necessárias?</button>
-                    <div class="faq-answer">
-                        <p>Cada pessoa possui necessidades diferentes. Isso é avaliado individualmente.</p>
-                    </div>
+
+                <div class="form-group">
+                    <label for="message">Mensagem</label>
+                    <textarea id="message" name="message" rows="4" required placeholder="Como podemos ajudar?"></textarea>
                 </div>
-                <div class="faq-item">
-                    <button class="faq-question">A apometria substitui tratamento médico ou psicológico?</button>
-                    <div class="faq-answer">
-                        <p>Não. A Apometria Integrativa é uma prática complementar e não substitui acompanhamentos médicos ou psicológicos quando necessários.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question">Preciso de algum preparo no dia da sessão marcado?</button>
-                    <div class="faq-answer">
-                        <p>Não. No dia da realização do tratamento, você pode manter sua rotina normal de trabalho, estudo ou outras atividades às quais precise se dedicar.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question">Qual o primeiro passo após agendar a sessão?</button>
-                    <div class="faq-answer">
-                        <p>Primeiramente, é feito um relatório inicial com perguntas sobre o seu caso, estado físico, mental, emocional e espiritual, além das questões que você deseja que sejam trabalhadas. Após colher suas queixas, faço um estudo aprofundado para tratar o seu caso da melhor maneira possível.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question">Como fico sabendo dos resultados do tratamento apométrico?</button>
-                    <div class="faq-answer">
-                        <p>Ao final de cada sessão, você recebe um retorno detalhado sobre o trabalho realizado. Compartilho, por meio de áudio e/ou mensagem, os principais aspectos observados durante o atendimento, os padrões identificados e os pontos que receberam maior atenção ao longo do processo.</p>
-                        <p>Além disso, apresento minhas percepções como terapeuta e as orientações que podem contribuir para a continuidade do seu desenvolvimento e integração das experiências vivenciadas na sessão.</p>
-                        <p>No pós-sessão, você também recebe recomendações práticas para favorecer a manutenção do seu equilíbrio emocional, energético e espiritual, como cuidados com o descanso, hidratação, momentos de introspecção, observação das emoções e atitudes que fortaleçam seu bem-estar no dia a dia.</p>
-                    </div>
+
+                <button type="submit" class="btn" style="width:100%;">
+                    Enviar Mensagem
+                </button>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+    <div class="container">
+
+        <div class="faq-title-wrapper">
+            <span class="faq-bg-text">FAQ</span>
+            <h2>Dúvidas <span>Frequentes</span></h2>
+        </div>
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">
+                    A sessão é a distância ou presencial?
+                </button>
+                <div class="faq-answer">
+                    <p>Os atendimentos são realizados à distância, de forma individual, com privacidade e acolhimento.</p>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Call to Action Final -->
-    <section class="final-cta">
-        <div class="container">
-            <h2>Pronto para iniciar sua transformação?</h2>
-            <p style="margin-top: 15px;">
-                O Método Vibracto tem ajudado pessoas a superar bloqueios,
-                ressignificar experiências e construir uma vida com mais equilíbrio,
-                consciência e bem-estar.
-            </p>
-            <p style="font-weight: 600; margin-top: 10px;">Faça parte dessa transformação.</p>
-
-            <div class="cta-buttons">
-                <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20quero%20iniciar%20minha%20transforma%C3%A7%C3%A3o."
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-large">
-                    Agendar via WhatsApp
-                </a>
-
-                <a href="https://chat.whatsapp.com/GluwyDBearHERxa67b8f9o?s=em&p=a&ilr=0&amv=3"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn-whatsapp-group">
-                    ✨ Comunidade Método Vibracto
-                </a>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">
+                    Preciso acreditar em espiritualidade?
+                </button>
+                <div class="faq-answer">
+                    <p>Não. O processo respeita a experiência e as crenças individuais.</p>
+                </div>
             </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">
+                    Quantas sessões são necessárias?
+                </button>
+                <div class="faq-answer">
+                    <p>Cada pessoa possui necessidades diferentes. Isso é avaliado individualmente.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">
+                    A Apometria substitui tratamento médico ou psicológico?
+                </button>
+                <div class="faq-answer">
+                    <p>Não. A Apometria Integrativa é uma prática complementar e não substitui avaliação, diagnóstico ou acompanhamento médico e psicológico quando necessários.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">
+                    Preciso de algum preparo no dia da sessão?
+                </button>
+                <div class="faq-answer">
+                    <p>Não é necessário interromper sua rotina. Você pode manter suas atividades habituais no dia do atendimento.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">
+                    Qual o primeiro passo após agendar a sessão?
+                </button>
+                <div class="faq-answer">
+                    <p>Primeiramente, você recebe perguntas sobre sua experiência, seu momento atual e as questões que deseja trabalhar. Essas informações ajudam a direcionar o atendimento de acordo com sua demanda.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">
+                    Como fico sabendo do que foi realizado na sessão?
+                </button>
+                <div class="faq-answer">
+                    <p>Ao final de cada sessão, você recebe um retorno por áudio e/ou mensagem com os principais aspectos observados durante o atendimento e os temas que receberam atenção.</p>
+
+                    <p>Também compartilho minhas percepções como terapeuta e orientações que podem contribuir para a integração da experiência.</p>
+
+                    <p>As recomendações podem incluir cuidados com descanso, hidratação, momentos de introspecção e observação das próprias emoções.</p>
+                </div>
+            </div>
+
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Rodapé -->
-    <footer class="footer">
-        <div class="container">
-            <p style="margin-bottom: 8px;">Método Vibracto Terapias - Todos os direitos reservados.</p>
-            <p>@metodovibracto</p>
+<!-- CTA FINAL -->
+<section class="final-cta">
+    <div class="container">
+
+        <h2>Pronto para iniciar sua jornada de autoconhecimento?</h2>
+
+        <p style="margin-top:15px;">
+            O Método Vibracto oferece um espaço individual para explorar padrões,
+            ressignificar experiências e desenvolver mais equilíbrio,
+            consciência e bem-estar.
+        </p>
+
+        <p style="font-weight:600; margin-top:10px;">
+            Dê o primeiro passo no seu processo.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20M%C3%A9todo%20Vibracto."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-large">
+                Agendar via WhatsApp
+            </a>
+
+            <a href="https://chat.whatsapp.com/GluwyDBearHERxa67b8f9o?s=em&p=a&ilr=0&amv=3"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-whatsapp-group">
+                ✨ Comunidade Método Vibracto
+            </a>
+
         </div>
-    </footer>
+    </div>
+</section>
 
-    <!-- Botão Flutuante do WhatsApp -->
-    <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20M%C3%A9todo%20Vibracto." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Atendimento via WhatsApp">
-        <svg viewBox="0 0 32 32">
-            <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 8.135-2.133c2.351 1.284 5.019 1.961 7.865 1.961 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.35c-2.45 0-4.85-0.65-6.96-1.89l-0.5-0.3-5.17 1.35 1.38-5.04-0.33-0.52c-1.36-2.17-2.07-4.68-2.07-7.25 0-7.53 6.12-13.65 13.65-13.65s13.65 6.12 13.65 13.65-6.12 13.65-13.65 13.65zM22.51 19.38c-0.36-0.18-2.12-1.05-2.45-1.17s-0.57-0.18-0.81 0.18c-0.24 0.36-0.93 1.17-1.14 1.41s-0.42 0.27-0.78 0.09c-0.36-0.18-1.52-0.56-2.9-1.79-1.07-0.96-1.8-2.14-2.01-2.5-0.21-0.36-0.02-0.56 0.16-0.74 0.16-0.16 0.36-0.42 0.54-0.63s0.24-0.36 0.36-0.6c0.12-0.24 0.06-0.45-0.03-0.63s-0.81-1.95-1.11-2.67c-0.3-0.72-0.6-0.62-0.81-0.63h-0.69c-0.24 0-0.63 0.09-0.96 0.45s-1.26 1.23-1.26 3 1.29 3.48 1.47 3.72c0.18 0.24 2.54 3.88 6.15 5.44 0.86 0.37 1.53 0.59 2.05 0.76 0.86 0.27 1.65 0.23 2.27 0.14 0.69-0.1 2.12-0.87 2.42-1.71s0.3-1.56 0.21-1.71c-0.09-0.15-0.33-0.24-0.69-0.42z"></path>
-        </svg>
-        <span>Fale Conosco</span>
-    </a>
+<!-- RODAPÉ -->
+<footer class="footer">
+    <div class="container">
+        <p style="margin-bottom:8px;">
+            Método Vibracto Terapias - Todos os direitos reservados.
+        </p>
+        <p>@metodovibracto</p>
+    </div>
+</footer>
 
-    <!-- Interatividade com Javascript -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // 1. Lógica do Menu Hambúrguer (Mobile)
-            const menuToggle = document.querySelector('.menu-toggle');
-            const nav = document.querySelector('nav');
+<!-- BOTÃO FLUTUANTE WHATSAPP -->
+<a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20M%C3%A9todo%20Vibracto."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Atendimento via WhatsApp">
 
-            if (menuToggle && nav) {
-                menuToggle.addEventListener('click', function() {
-                    nav.classList.toggle('active');
-                });
+    <svg viewBox="0 0 32 32">
+        <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 8.135-2.133c2.351 1.284 5.019 1.961 7.865 1.961 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.35c-2.45 0-4.85-.65-6.96-1.89l-.5-.3-5.17 1.35 1.38-5.04-.33-.52c-1.36-2.17-2.07-4.68-2.07-7.25 0-7.53 6.12-13.65 13.65-13.65s13.65 6.12 13.65 13.65-6.12 13.65-13.65 13.65zM22.51 19.38c-.36-.18-2.12-1.05-2.45-1.17s-.57-.18-.81.18c-.24.36-.93 1.17-1.14 1.41s-.42.27-.78.09c-.36-.18-1.52-.56-2.9-1.79-1.07-.96-1.8-2.14-2.01-2.5-.21-.36-.02-.74.16-.74.16-.42.36-.63.12-.6-.12-.24-.12-.45-.03-.63-.81-1.95-1.11-2.67-.81-.63-.69 0-1.26.09-1.26.45-.96.45-1.26 1.23-1.26 3s1.29 3.48 1.47 3.72c.18.24 2.54 3.88 6.15 5.44.86.37 1.53.59 2.05.76.86.27 1.65.23 2.27.14.69-.1 2.12-.87 2.42-1.71s.3-1.56.21-1.71c-.09-.15-.33-.24-.69-.42z"></path>
+    </svg>
 
-                // Fecha o menu ao clicar em qualquer link
-                const navLinks = nav.querySelectorAll('a');
-                navLinks.forEach(link => {
-                    link.addEventListener('click', function() {
-                        nav.classList.remove('active');
-                    });
-                });
+    <span>Fale Conosco</span>
+</a>
+
+<!-- JAVASCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // MENU RESPONSIVO
+    const menuToggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav-menu');
+
+    if (menuToggle && nav) {
+
+        function fecharMenu() {
+            nav.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menu');
+        }
+
+        function alternarMenu() {
+            const aberto = nav.classList.toggle('active');
+
+            menuToggle.setAttribute('aria-expanded', String(aberto));
+            menuToggle.setAttribute(
+                'aria-label',
+                aberto ? 'Fechar menu' : 'Abrir menu'
+            );
+        }
+
+        menuToggle.addEventListener('click', alternarMenu);
+
+        nav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', fecharMenu);
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                fecharMenu();
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 991) {
+                fecharMenu();
+            }
+        });
+    }
+
+    // FAQ - ACORDEÃO
+    document.querySelectorAll('.faq-question').forEach(function (button) {
+
+        button.addEventListener('click', function () {
+
+            const itemAtual = button.closest('.faq-item');
+
+            if (!itemAtual) return;
+
+            document.querySelectorAll('.faq-item').forEach(function (item) {
+
+                if (item !== itemAtual) {
+                    item.classList.remove('active');
+
+                    const outroBotao = item.querySelector('.faq-question');
+
+                    if (outroBotao) {
+                        outroBotao.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+
+            const aberto = itemAtual.classList.toggle('active');
+
+            button.setAttribute('aria-expanded', String(aberto));
+        });
+    });
+
+    // CARROSSEL DE CERTIFICADOS
+    const listaCertificados = [
+        "certificado1.png",
+        "certificado2.png",
+        "certificado3.png",
+        "certificado4.png",
+        "certificado5.png",
+        "certificado6.png",
+        "certificado7.png",
+        "certificado8.png"
+    ];
+
+    const imgDestaque = document.getElementById('certificado-destaque');
+    const miniaturas = document.querySelectorAll('.mini-cert');
+
+    let indiceAtual = 0;
+    let temporizadorSlide = null;
+
+    function atualizarCertificado(index) {
+
+        if (!imgDestaque || !miniaturas.length) return;
+
+        indiceAtual = index;
+
+        imgDestaque.src = listaCertificados[index];
+
+        miniaturas.forEach(function (mini, i) {
+
+            const selecionado = i === index;
+
+            mini.style.opacity = selecionado ? "1" : "0.6";
+            mini.style.border = selecionado
+                ? "2px solid #D4AF37"
+                : "2px solid transparent";
+        });
+    }
+
+    function proximoSlide() {
+        indiceAtual = (indiceAtual + 1) % listaCertificados.length;
+        atualizarCertificado(indiceAtual);
+    }
+
+    function iniciarCarrossel() {
+
+        if (!imgDestaque || !miniaturas.length) return;
+
+        atualizarCertificado(0);
+
+        temporizadorSlide = setInterval(proximoSlide, 3500);
+    }
+
+    miniaturas.forEach(function (mini, index) {
+
+        mini.addEventListener('click', function () {
+
+            atualizarCertificado(index);
+
+            if (temporizadorSlide) {
+                clearInterval(temporizadorSlide);
             }
 
-            // 2. Lógica do FAQ (Accordion)
-            document.querySelectorAll('.faq-question').forEach(button => {
-                button.addEventListener('click', () => {
-                    const faqItem = button.parentElement;
-                    
-                    // Fecha outros itens abertos
-                    document.querySelectorAll('.faq-item').forEach(item => {
-                        if (item !== faqItem) {
-                            item.classList.remove('active');
-                        }
-                    });
-
-                   // Alterna o estado do item clicado
-                    faqItem.classList.toggle('active');
-                });
-            });
+            temporizadorSlide = setInterval(proximoSlide, 3500);
         });
-    </script>
+    });
+
+    iniciarCarrossel();
+
+});
+</script>
+
 </body>
 </html>
