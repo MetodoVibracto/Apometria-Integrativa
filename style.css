@@ -1916,3 +1916,225 @@ nav a:focus-visible,
     .hero-vibracto .hero-highlights-banner { grid-template-columns: 1fr; padding: 16px; gap: 14px; }
 }
 
+/* ==========================================================================
+   17. AJUSTE DEFINITIVO DO HERO — MÉTODO VIBRACTO
+   Corrige proporções, tipografia e distribuição dos elementos
+   ========================================================================== */
+
+/* Estrutura principal */
+.hero {
+    padding: 44px 0 30px;
+    background:
+        radial-gradient(
+            ellipse at 78% 40%,
+            rgba(212, 175, 55, 0.11),
+            transparent 43%
+        ),
+        #05070c;
+    overflow: hidden;
+}
+
+/* Distribuição entre texto e fotografia */
+.hero-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+    margin-bottom: 22px;
+}
+
+/* Coluna de texto */
+.hero-text {
+    flex: 1.12;
+    max-width: 620px;
+    padding: 0;
+    text-align: left;
+}
+
+/* Texto superior */
+.hero-text .hero-eyebrow {
+    color: #c5a64b;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+/* Título principal */
+.hero-text h1 {
+    color: #f7f7f8;
+    font-size: clamp(2.15rem, 3.3vw, 3rem);
+    line-height: 1.16;
+    letter-spacing: -1px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+/* Destaque dourado integrado ao título */
+.hero-text h1 .hero-title-highlight {
+    display: inline;
+    color: var(--primary-color);
+    font-size: inherit;
+    font-weight: 800;
+    white-space: normal;
+    margin: 0;
+}
+
+/* Subtítulo */
+.hero-text .hero-subtitle {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+/* Textos descritivos */
+.hero-text p:not(.hero-eyebrow) {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin-bottom: 13px;
+    max-width: 590px;
+}
+
+/* Botão principal */
+.hero-text .hero-cta {
+    margin-top: 8px;
+    padding: 15px 25px;
+    min-height: 52px;
+    font-size: 0.88rem;
+}
+
+/* Preço */
+.hero-text .hero-price {
+    margin-top: 15px;
+    padding: 8px 17px;
+    font-size: 0.9rem;
+}
+
+.hero-text .hero-price strong {
+    font-size: 1.15rem;
+}
+
+/* Coluna da fotografia */
+.hero-image {
+    flex: 0.88;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+/* Proporção e enquadramento da fotografia */
+.hero-image img {
+    width: 100%;
+    max-width: 430px;
+    max-height: 500px;
+    height: auto;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+    border: none;
+    box-shadow: none;
+}
+
+/* Banner de destaques */
+.hero-highlights-banner {
+    margin-top: 10px;
+    padding: 20px 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* ==========================================================================
+   TABLETS
+   ========================================================================== */
+
+@media (max-width: 991px) {
+
+    .hero {
+        padding: 42px 0 28px;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        text-align: center;
+    }
+
+    .hero-text {
+        width: 100%;
+        max-width: 720px;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(2rem, 5vw, 2.7rem);
+    }
+
+    .hero-text p:not(.hero-eyebrow) {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-image img {
+        max-width: 350px;
+        max-height: 400px;
+    }
+
+    .hero-highlights-banner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================================================
+   CELULARES
+   ========================================================================== */
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 30px 0 24px;
+    }
+
+    .hero-content {
+        gap: 18px;
+    }
+
+    .hero-text .hero-eyebrow {
+        font-size: 0.72rem;
+        margin-bottom: 14px;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(1.8rem, 7.5vw, 2.3rem);
+        line-height: 1.18;
+    }
+
+    .hero-text .hero-subtitle {
+        font-size: 1.02rem;
+    }
+
+    .hero-text p:not(.hero-eyebrow) {
+        font-size: 0.92rem;
+    }
+
+    .hero-image img {
+        max-width: 300px;
+        max-height: 340px;
+    }
+
+    .hero-highlights-banner {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 15px;
+    }
+}
+
