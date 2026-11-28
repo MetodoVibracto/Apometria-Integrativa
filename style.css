@@ -758,6 +758,70 @@ nav a:hover::after {
             margin: 0;
         }
 
+
+/* =========================================
+   INFORMAÇÕES COMPLEMENTARES DO ATENDIMENTO
+   ========================================= */
+
+.steps-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+    width: 100%;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.14);
+    border-radius: 10px;
+    min-height: 54px;
+}
+
+.benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: #080b12;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.benefit-item p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .steps-benefits {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .benefit-item {
+        padding: 9px 12px;
+        min-height: 46px;
+    }
+
+    .benefit-item p {
+        font-size: 0.75rem;
+    }
+}
+
         /* ==========================================================================
    10. SEÇÃO DEPOIMENTOS & TERAPEUTA & FORMAÇÃO
    ========================================================================== */
