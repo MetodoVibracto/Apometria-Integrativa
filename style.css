@@ -2190,7 +2190,7 @@ nav a:focus-visible,
 
 @media (min-width: 993px) {
     .hero-image {
-        transform: translateY(125px);
+        transform: translateY(130px);
     }
 }
 
