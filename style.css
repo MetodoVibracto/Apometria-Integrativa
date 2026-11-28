@@ -94,9 +94,9 @@ textarea {
    4. COMPONENTES REUTILIZÁVEIS
    ========================================================================== */
 
+   
 /* ==========================================================================
-   /* ==========================================================================
-   5. BOTÕES
+   5. BOTÕES — IDENTIDADE VISUAL MÉTODO VIBRACTO
    ========================================================================== */
 
 .btn {
@@ -105,25 +105,37 @@ textarea {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--primary-color) 0%, #aa820a 100%);
+
+    background: linear-gradient(
+        135deg,
+        var(--primary-color) 0%,
+        #aa820a 100%
+    );
+
     color: #0d1322;
     font-weight: 700;
     padding: 14px 28px;
     border-radius: var(--radius);
     text-decoration: none;
     cursor: pointer;
-    transition: var(--transition);
+
+    transition: transform 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease,
+                filter 0.3s ease;
+
     text-transform: uppercase;
     font-size: 0.9rem;
     letter-spacing: 0.5px;
+
     border: 1px solid rgba(255, 235, 170, 0.6);
-    box-shadow: 
-        0 4px 20px rgba(212, 175, 55, 0.4),
-        0 0 12px rgba(212, 175, 55, 0.2),
-        inset 0 1px 1px rgba(255, 255, 255, 0.6);
+
+    box-shadow:
+        0 4px 15px rgba(212, 175, 55, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
 }
 
-/* Reflexo dourado passando no botão ao passar o mouse */
+/* Reflexo dourado ao passar o mouse */
 .btn::before {
     content: "";
     position: absolute;
@@ -131,30 +143,44 @@ textarea {
     left: -100%;
     width: 60%;
     height: 100%;
+
     background: linear-gradient(
-        120deg, 
-        transparent 0%, 
-        rgba(255, 255, 255, 0.55) 50%, 
+        120deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.45) 50%,
         transparent 100%
     );
+
     transform: skewX(-25deg);
     transition: left 0.75s ease-in-out;
+    pointer-events: none;
 }
 
 .btn:hover {
     transform: translateY(-2px);
-    background: linear-gradient(135deg, #e5be48 0%, #bb931b 100%);
-    box-shadow: 
-        0 6px 28px rgba(212, 175, 55, 0.65),
-        0 0 18px rgba(212, 175, 55, 0.4),
-        inset 0 1px 2px rgba(255, 255, 255, 0.8);
+
+    background: linear-gradient(
+        135deg,
+        #e5be48 0%,
+        #bb931b 100%
+    );
+
+    box-shadow:
+        0 6px 22px rgba(212, 175, 55, 0.40),
+        inset 0 1px 2px rgba(255, 255, 255, 0.65);
 }
 
 .btn:hover::before {
     left: 140%;
 }
 
-/* Tamanhos de Botão */
+/* Acessibilidade: foco pelo teclado */
+.btn:focus-visible {
+    outline: 2px solid var(--primary-hover);
+    outline-offset: 4px;
+}
+
+/* Tamanhos de botão */
 .btn-large {
     padding: 18px 36px;
     font-size: 1.05rem;
@@ -165,83 +191,109 @@ textarea {
     font-size: 0.85rem;
 }
 
-/* Efeito Dourado Neon com Piscar Suave (Modificador) */
+/* Botão dourado de destaque */
 .btn-gold-neon {
     font-weight: 800;
     color: #05070c !important;
     border: 1px solid rgba(255, 235, 170, 0.8);
     white-space: nowrap;
-    
-    /* Animação contínua do neon */
-    animation: glowPulse 2.5s infinite ease-in-out;
+
+    box-shadow:
+        0 0 12px rgba(212, 175, 55, 0.35),
+        0 4px 18px rgba(212, 175, 55, 0.25);
+
+    animation: glowPulse 3.5s infinite ease-in-out;
 }
 
 .btn-gold-neon:hover {
-    transform: scale(1.04) translateY(-2px);
-    filter: brightness(1.2);
+    transform: translateY(-2px);
+    filter: brightness(1.08);
 }
 
-/* Animação Neon Flutuante */
+/* Brilho suave */
 @keyframes glowPulse {
-    0% {
-        box-shadow: 
-            0 0 8px rgba(212, 175, 55, 0.6),
-            0 0 15px rgba(212, 175, 55, 0.4),
-            0 0 25px rgba(212, 175, 55, 0.2),
-            inset 0 0 8px rgba(255, 255, 255, 0.6);
+    0%, 100% {
+        box-shadow:
+            0 0 10px rgba(212, 175, 55, 0.25),
+            0 4px 15px rgba(212, 175, 55, 0.20);
     }
+
     50% {
-        box-shadow: 
-            0 0 15px rgba(212, 175, 55, 0.9),
-            0 0 30px rgba(212, 175, 55, 0.7),
-            0 0 50px rgba(212, 175, 55, 0.5),
-            0 0 70px rgba(212, 175, 55, 0.3),
-            inset 0 0 12px rgba(255, 255, 255, 0.9);
-    }
-    100% {
-        box-shadow: 
-            0 0 8px rgba(212, 175, 55, 0.6),
-            0 0 15px rgba(212, 175, 55, 0.4),
-            0 0 25px rgba(212, 175, 55, 0.2),
-            inset 0 0 8px rgba(255, 255, 255, 0.6);
+        box-shadow:
+            0 0 17px rgba(212, 175, 55, 0.45),
+            0 4px 22px rgba(212, 175, 55, 0.30);
     }
 }
 
-        /* ==========================================================================
-   6. CABEÇALHO / NAVBAR
+/* Preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn::before,
+    .btn-gold-neon {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .btn:hover,
+    .btn-gold-neon:hover {
+        transform: none;
+    }
+}
+
+
+        
+/* ==========================================================================
+   6. CABEÇALHO / NAVBAR — MÉTODO VIBRACTO
    ========================================================================== */
+
 header {
     position: relative;
     top: 0;
     left: 0;
     width: 100%;
-    background-color: rgba(10, 14, 23, 0.92);
+
+    background-color: rgba(10, 14, 23, 0.94);
+
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+
     z-index: 1000;
+
     border-bottom: 1px solid var(--border-color);
+
     padding: 12px 0;
+
     transition: var(--transition);
 }
 
-/* Base Geral (Desktop por padrão) */
+/* Estrutura principal do cabeçalho */
 header .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 25px;
 }
 
+/* Área da logo e botão mobile */
 .header-top {
     display: flex;
     align-items: center;
+    justify-content: space-between;
 }
 
 /* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
 .logo img {
     max-height: 85px;
     width: auto;
     display: block;
-    transition: var(--transition);
+    object-fit: contain;
+    transition: transform 0.3s ease;
 }
 
 .logo img:hover {
@@ -254,28 +306,38 @@ nav ul {
     align-items: center;
     gap: 30px;
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 /* Links do menu */
 nav a {
     position: relative;
+    display: inline-block;
+
     color: var(--text-light);
     text-decoration: none;
+
     font-size: 0.9rem;
     font-weight: 500;
-    transition: var(--transition);
+
+    transition: color 0.3s ease;
 }
 
-/* Linha dourada animada abaixo do link */
+/* Linha dourada abaixo dos links */
 nav a::after {
     content: "";
     position: absolute;
+
     left: 0;
     bottom: -8px;
+
     width: 0;
     height: 2px;
+
     background: var(--primary-color);
-    transition: var(--transition);
+
+    transition: width 0.3s ease;
 }
 
 nav a:hover {
@@ -286,48 +348,128 @@ nav a:hover::after {
     width: 100%;
 }
 
-/* Botão menu mobile escondido no Desktop */
+/* Acessibilidade dos links */
+nav a:focus-visible,
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 5px;
+}
+
+/* Botão hambúrguer escondido no desktop */
 .menu-toggle {
     display: none;
+
     background: none;
     border: none;
+
     cursor: pointer;
+
     flex-direction: column;
+    justify-content: center;
     gap: 5px;
+
+    padding: 8px;
 }
 
 /* Barras do menu mobile */
 .menu-toggle .bar {
+    display: block;
+
     width: 26px;
     height: 3px;
+
     background-color: var(--primary-color);
+
     border-radius: 3px;
+
     transition: var(--transition);
 }
 
 /* ==========================================================================
-   AJUSTES EXCLUSIVOS PARA MOBILE (Telas menores que 992px)
+   RESPONSIVIDADE — TABLETS E CELULARES
    ========================================================================== */
+
 @media (max-width: 991px) {
+
     header .container {
         flex-direction: column;
-        align-items: center;
+        align-items: stretch;
+        gap: 0;
     }
 
+    /* Linha superior do cabeçalho */
     .header-top {
+        display: flex;
         justify-content: space-between;
+        align-items: center;
         width: 100%;
     }
 
-    .menu-toggle {
-        display: flex; /* Exibe o botão hambúrguer apenas no celular */
+    /* Logo mobile */
+    .logo img {
+        max-height: 70px;
     }
 
-    .btn-header {
+    /* Exibe o botão hambúrguer */
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* Menu mobile — estado inicial fechado */
+    nav {
+        display: none;
+        width: 100%;
         margin-top: 15px;
+        padding: 15px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    /* Menu aberto — requer classe .active */
+    nav.active {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        padding: 10px 0;
+    }
+
+    nav a {
+        font-size: 1rem;
+        padding: 5px 10px;
+    }
+
+    nav a::after {
+        bottom: 0;
+    }
+
+    /* Botão de agendamento */
+    .btn-header {
+        margin: 15px auto 5px;
         width: 100%;
         max-width: 280px;
         text-align: center;
+    }
+}
+
+/* ==========================================================================
+   TELAS MUITO PEQUENAS
+   ========================================================================== */
+
+@media (max-width: 380px) {
+
+    .logo img {
+        max-height: 60px;
+    }
+
+    .menu-toggle .bar {
+        width: 24px;
+    }
+
+    nav ul {
+        gap: 18px;
     }
 }
         
@@ -480,72 +622,123 @@ nav a:hover::after {
     font-size: 0.8rem;
     color: var(--text-muted);
 }
+  
+/* ==========================================================================
+   8. SEÇÃO PROBLEMAS & IDENTIFICAÇÃO
+   ========================================================================== */
 
-        /* ==========================================================================
-           8. SEÇÃO PROBLEMAS & IDENTIFICAÇÃO
-           ========================================================================== */
-        .problems {
-            padding: 80px 0;
-            text-align: center;
-        }
+/* Seção de problemas */
+.problems {
+    padding: 80px 0;
+    text-align: center;
+}
 
-        .problems h2 {
-            max-width: 800px;
-            margin: 0 auto 15px;
-        }
+.problems h2 {
+    max-width: 800px;
+    margin: 0 auto 15px;
+}
 
-        .problems-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
+/* Grade dos cards */
+.problems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
 
-        .problem-item {
-            background-color: var(--bg-card);
-            padding: 35px 25px;
-            border-radius: var(--radius);
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-card);
-            transition: var(--transition);
-        }
+/* Cards individuais */
+.problem-item {
+    background-color: var(--bg-card);
+    padding: 35px 25px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
 
-        .problem-item:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-color);
-            box-shadow: var(--shadow-glow);
-        }
+.problem-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-gold);
+}
 
-        .problem-item p:first-child {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
+/* Ícones dos cards */
+.problem-item p:first-child {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
 
-        .identification {
-            padding: 80px 0;
-            background-color: var(--bg-card-alt);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-        }
+/* Seção de identificação */
+.identification {
+    padding: 80px 0;
+    background-color: var(--bg-card-alt);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
 
-        .identification-list {
-            max-width: 750px;
-            margin: 30px auto;
-            list-style: none;
-        }
+/* Lista de identificação */
+.identification-list {
+    max-width: 750px;
+    margin: 30px auto;
+    list-style: none;
+}
 
-        .identification-list li {
-            background-color: var(--bg-card);
-            padding: 16px 20px;
-            margin-bottom: 12px;
-            border-radius: var(--radius);
-            border-left: 4px solid var(--primary-color);
-            border-top: 1px solid rgba(255,255,255,0.05);
-            border-right: 1px solid rgba(255,255,255,0.05);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            color: var(--text-light);
-            font-weight: 500;
-        }
+.identification-list li {
+    background-color: var(--bg-card);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border-radius: var(--radius);
+    border-left: 4px solid var(--primary-color);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-right: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* RESPONSIVIDADE — TABLETS E CELULARES */
+@media (max-width: 768px) {
+
+    .problems,
+    .identification {
+        padding: 55px 0;
+    }
+
+    .problems-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 30px;
+    }
+
+    .problem-item {
+        padding: 28px 20px;
+    }
+
+    .identification-list {
+        margin: 25px auto;
+    }
+
+    .identification-list li {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+        text-align: left;
+    }
+}
+
+/* TELAS MUITO PEQUENAS */
+@media (max-width: 380px) {
+
+    .problem-item {
+        padding: 24px 16px;
+    }
+
+    .identification-list li {
+        font-size: 0.9rem;
+    }
+}
+
 
         /* ==========================================================================
            9. SEÇÃO SOBRE & PASSO A PASSO
@@ -2002,7 +2195,7 @@ nav a:focus-visible,
 .hero-content {
     display: flex;
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 36px;
     margin-bottom: 22px;
@@ -2169,8 +2362,10 @@ nav a:focus-visible,
     }
 
     .hero-content {
-        gap: 18px;
-    }
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
 
     .hero-text .hero-eyebrow {
         font-size: 0.72rem;
@@ -2201,25 +2396,3 @@ nav a:focus-visible,
         gap: 15px;
     }
 }
-
-/* ==========================================================================
-   18. AJUSTE DE ALINHAMENTO — FOTO E PREÇO DO HERO
-   ========================================================================== */
-
-/* Alinha a base da fotografia com o final do conteúdo textual */
-.hero-content {
-    align-items: flex-end;
-}
-
-/* Mantém a fotografia alinhada à base da coluna */
-.hero-image {
-    align-self: flex-end;
-    margin-bottom: 0;
-}
-
-/* Preserva o enquadramento da fotografia */
-.hero-image img {
-    object-position: center bottom;
-    display: block;
-}
-
