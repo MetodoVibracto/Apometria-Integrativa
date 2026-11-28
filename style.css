@@ -2182,3 +2182,21 @@ nav a:focus-visible,
         gap: 15px;
     }
 }
+
+
+/* ==========================================================================
+   AJUSTE FINAL — ALINHAMENTO DA FOTO COM O BANNER
+   ========================================================================== */
+
+@media (min-width: 993px) {
+    .hero-image {
+        transform: translateY(110px);
+    }
+}
+
+@media (max-width: 992px) {
+    .hero-image {
+        transform: none;
+    }
+}
+
