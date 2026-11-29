@@ -2380,109 +2380,142 @@ nav a:focus-visible,
             box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
         }
 
-        .faq {
-            padding: 80px 0;
-        }
+       .faq {
+    padding: 80px 0;
+}
 
-        .faq-title-wrapper {
-            position: relative;
-            text-align: center;
-            margin-bottom: 40px;
-            padding-top: 20px;
-        }
+.faq-title-wrapper {
+    position: relative;
+    text-align: center;
+    margin-bottom: 40px;
+    padding-top: 20px;
+}
 
-        .faq-bg-text {
-            position: absolute;
-            top: -25px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 6rem;
-            font-weight: 800;
-            color: var(--primary-color);
-            opacity: 0.12;
-            letter-spacing: 6px;
-            user-select: none;
-            pointer-events: none;
-            line-height: 1;
-            white-space: nowrap;
-        }
+.faq-bg-text {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 6rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    opacity: 0.12;
+    letter-spacing: 6px;
+    user-select: none;
+    pointer-events: none;
+    line-height: 1;
+    white-space: nowrap;
+}
 
-        .faq-title-wrapper h2 {
-            position: relative;
-            z-index: 2;
-            font-size: 2.2rem;
-            margin: 0;
-            color: var(--text-light);
-        }
+.faq-title-wrapper h2 {
+    position: relative;
+    z-index: 2;
+    font-size: 2.2rem;
+    margin: 0;
+    color: var(--text-light);
+}
 
-        .faq-title-wrapper h2 span {
-            color: var(--primary-color);
-        }
+.faq-title-wrapper h2 span {
+    color: var(--primary-color);
+}
 
-        .faq-container {
-            max-width: 800px;
-            margin: 30px auto 0;
-        }
+.faq-container {
+    max-width: 800px;
+    margin: 30px auto 0;
+}
 
-        .faq-item {
-            background-color: var(--bg-card);
-            margin-bottom: 15px;
-            border-radius: var(--radius);
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            border-left: 4px solid var(--primary-color);
-        }
+.faq-item {
+    background-color: var(--bg-card);
+    margin-bottom: 15px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    transition: border-color 0.25s ease;
+}
 
-        .faq-question {
-            width: 100%;
-            background: none;
-            border: none;
-            text-align: left;
-            padding: 20px;
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--text-light);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
+.faq-item.active {
+    border-color: rgba(255, 255, 255, 0.16);
+    border-left-color: var(--primary-color);
+}
 
-        .faq-question::after {
-            content: '+';
-            font-size: 1.4rem;
-            color: var(--primary-color);
-            transition: transform 0.3s ease;
-            flex-shrink: 0;
-        }
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-light);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
 
-        .faq-item.active .faq-question::after {
-            transform: rotate(45deg);
-        }
+.faq-question::after {
+    content: '+';
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
 
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-in-out, padding 0.3s ease;
-            padding: 0 20px;
-            color: var(--text-muted);
-        }
+.faq-item.active .faq-question::after {
+    transform: rotate(45deg);
+}
 
-        .faq-item.active .faq-answer {
-            max-height: 1000px;
-            padding: 0 20px 20px 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out, padding 0.3s ease;
+    padding: 0 20px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
 
-        .faq-answer p {
-            margin-bottom: 12px;
-        }
+.faq-item.active .faq-answer {
+    max-height: 1500px;
+    padding: 14px 20px 20px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
 
-        .faq-answer p:last-child {
-            margin-bottom: 0;
-        }
+.faq-answer p {
+    margin-bottom: 12px;
+}
 
+.faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .faq {
+        padding: 60px 0;
+    }
+
+    .faq-bg-text {
+        font-size: 3.8rem;
+        top: -12px;
+        letter-spacing: 3px;
+    }
+
+    .faq-title-wrapper h2 {
+        font-size: 1.75rem;
+    }
+
+    .faq-question {
+        padding: 16px;
+        font-size: 1rem;
+    }
+
+    .faq-item.active .faq-answer {
+        padding: 12px 16px 16px 16px;
+    }
+}
         /* ==========================================================================
            13. BOTÃO FLUTUANTE DO WHATSAPP & RODAPÉ
            ========================================================================== */
