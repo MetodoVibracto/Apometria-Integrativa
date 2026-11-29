@@ -557,28 +557,340 @@
 
                 <img id="certificado-destaque"
                      src="certificado1.png"
-                     alt="Certificado em destaque"
-                     style="width:100%; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+                     alt="Certificado 1"
+                     title="Clique para ampliar">
 
-                <div class="carousel-container" style="margin-top:15px; overflow-x:auto;">
-                    <div class="carousel-track" style="display:flex; gap:10px;">
-
-                        <img class="mini-cert" src="certificado1.png" alt="Certificado 1" data-index="0">
-                        <img class="mini-cert" src="certificado2.png" alt="Certificado 2" data-index="1">
-                        <img class="mini-cert" src="certificado3.png" alt="Certificado 3" data-index="2">
-                        <img class="mini-cert" src="certificado4.png" alt="Certificado 4" data-index="3">
-                        <img class="mini-cert" src="certificado5.png" alt="Certificado 5" data-index="4">
-                        <img class="mini-cert" src="certificado6.png" alt="Certificado 6" data-index="5">
-                        <img class="mini-cert" src="certificado7.png" alt="Certificado 7" data-index="6">
-                        <img class="mini-cert" src="certificado8.png" alt="Certificado 8" data-index="7">
-
-                    </div>
-                </div>
+                <div class="cert-mini-grid" id="certMiniGrid"></div>
 
             </div>
         </div>
     </div>
 </section>
+
+<!-- Lightbox em tela cheia -->
+<div class="cert-lightbox" id="certLightbox" aria-hidden="true">
+    <button type="button" class="cert-lb-close" id="certLbClose" aria-label="Fechar">✕</button>
+    <button type="button" class="cert-lb-nav cert-lb-prev" id="certLbPrev" aria-label="Anterior">‹</button>
+
+    <div class="cert-lb-stage" id="certLbStage">
+        <img id="certLbImg" src="" alt="" />
+    </div>
+
+    <button type="button" class="cert-lb-nav cert-lb-next" id="certLbNext" aria-label="Próximo">›</button>
+    <div class="cert-lb-counter" id="certLbCounter"></div>
+</div>
+
+<style>
+    #certificado-destaque {
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        cursor: zoom-in;
+        display: block;
+    }
+
+    .cert-mini-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+        .cert-mini-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .cert-thumb-btn,
+    .cert-plus-btn {
+        aspect-ratio: 16 / 11;
+        padding: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(212, 175, 55, 0.4);
+        background: rgba(15, 26, 46, 0.85);
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cert-thumb-btn:hover,
+    .cert-plus-btn:hover,
+    .cert-thumb-btn.is-active {
+        transform: translateY(-2px);
+        border-color: rgba(212, 175, 55, 0.95);
+    }
+
+    .cert-thumb-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .cert-plus-btn {
+        border-style: dashed;
+        flex-direction: column;
+        gap: 2px;
+        color: #f3f6fb;
+        font-family: inherit;
+    }
+
+    .cert-plus-num {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #D4AF37;
+        line-height: 1.1;
+    }
+
+    .cert-plus-text {
+        font-size: 0.72rem;
+        color: #c5d0e3;
+    }
+
+    /* Lightbox */
+    .cert-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: rgba(6, 12, 20, 0.92);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+    }
+
+    .cert-lightbox.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .cert-lb-stage {
+        max-width: 86vw;
+        max-height: 84vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cert-lb-stage img {
+        max-width: 86vw;
+        max-height: 84vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 4px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+        transform: scale(0.95);
+        transition: transform 0.25s ease;
+    }
+
+    .cert-lightbox.is-open .cert-lb-stage img {
+        transform: scale(1);
+    }
+
+    .cert-lb-close {
+        position: fixed;
+        top: 22px;
+        right: 26px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s ease, transform 0.2s ease;
+        z-index: 2;
+    }
+
+    .cert-lb-close:hover {
+        background: rgba(255, 255, 255, 0.28);
+        transform: scale(1.06);
+    }
+
+    .cert-lb-nav {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        font-size: 1.8rem;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s ease;
+        z-index: 2;
+    }
+
+    .cert-lb-nav:hover {
+        background: rgba(255, 255, 255, 0.26);
+    }
+
+    .cert-lb-prev { left: 22px; }
+    .cert-lb-next { right: 22px; }
+
+    .cert-lb-counter {
+        position: fixed;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 600px) {
+        .cert-lb-stage,
+        .cert-lb-stage img {
+            max-width: 94vw;
+            max-height: 78vh;
+        }
+        .cert-lb-prev { left: 10px; }
+        .cert-lb-next { right: 10px; }
+    }
+</style>
+
+<script>
+    (function () {
+        const listaCertificados = [
+            { src: "certificado1.png", alt: "Certificado 1" },
+            { src: "certificado2.png", alt: "Certificado 2" },
+            { src: "certificado3.png", alt: "Certificado 3" },
+            { src: "certificado4.png", alt: "Certificado 4" },
+            { src: "certificado5.png", alt: "Certificado 5" },
+            { src: "certificado6.png", alt: "Certificado 6" },
+            { src: "certificado7.png", alt: "Certificado 7" },
+            { src: "certificado8.png", alt: "Certificado 8" }
+        ];
+
+        // 3 miniaturas + 1 botão "+5 certificados" = 4 itens na linha (8 - 3 = 5)
+        const MINI_VISIVEIS = 3;
+        let indiceAtual = 0;
+
+        const destaqueImg = document.getElementById("certificado-destaque");
+        const miniGrid = document.getElementById("certMiniGrid");
+        const lightbox = document.getElementById("certLightbox");
+        const lbImg = document.getElementById("certLbImg");
+        const lbCounter = document.getElementById("certLbCounter");
+
+        function selecionarCertificado(index) {
+            indiceAtual = index;
+            const item = listaCertificados[indiceAtual];
+            destaqueImg.src = item.src;
+            destaqueImg.alt = item.alt;
+
+            document.querySelectorAll(".cert-thumb-btn").forEach((btn) => {
+                btn.classList.toggle("is-active", Number(btn.dataset.index) === indiceAtual);
+            });
+        }
+
+        function atualizarLightbox() {
+            const item = listaCertificados[indiceAtual];
+            lbImg.src = item.src;
+            lbImg.alt = item.alt;
+            lbCounter.textContent = `${indiceAtual + 1} / ${listaCertificados.length}`;
+        }
+
+        function abrirLightbox(index) {
+            selecionarCertificado(index);
+            atualizarLightbox();
+            lightbox.classList.add("is-open");
+            lightbox.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+
+        function fecharLightbox() {
+            lightbox.classList.remove("is-open");
+            lightbox.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+
+        function navegar(passo) {
+            const proximo = (indiceAtual + passo + listaCertificados.length) % listaCertificados.length;
+            selecionarCertificado(proximo);
+            atualizarLightbox();
+        }
+
+        function montarMiniaturas() {
+            miniGrid.innerHTML = "";
+            const temMais = listaCertificados.length > MINI_VISIVEIS;
+            const visiveis = temMais ? listaCertificados.slice(0, MINI_VISIVEIS) : listaCertificados;
+
+            visiveis.forEach((item, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "cert-thumb-btn" + (idx === 0 ? " is-active" : "");
+                btn.dataset.index = idx;
+                btn.setAttribute("aria-label", `Ver ${item.alt}`);
+
+                const img = document.createElement("img");
+                img.src = item.src;
+                img.alt = item.alt;
+                img.loading = "lazy";
+
+                btn.appendChild(img);
+                btn.addEventListener("click", () => abrirLightbox(idx));
+                miniGrid.appendChild(btn);
+            });
+
+            if (temMais) {
+                const restantes = listaCertificados.length - MINI_VISIVEIS;
+                const plusBtn = document.createElement("button");
+                plusBtn.type = "button";
+                plusBtn.className = "cert-plus-btn";
+                plusBtn.setAttribute("aria-label", `Ver mais ${restantes} certificados`);
+                plusBtn.innerHTML = `
+                    <span class="cert-plus-num">+${restantes}</span>
+                    <span class="cert-plus-text">certificados</span>
+                `;
+                plusBtn.addEventListener("click", () => abrirLightbox(MINI_VISIVEIS));
+                miniGrid.appendChild(plusBtn);
+            }
+        }
+
+        destaqueImg.addEventListener("click", () => abrirLightbox(indiceAtual));
+        document.getElementById("certLbClose").addEventListener("click", fecharLightbox);
+        document.getElementById("certLbPrev").addEventListener("click", (e) => {
+            e.stopPropagation();
+            navegar(-1);
+        });
+        document.getElementById("certLbNext").addEventListener("click", (e) => {
+            e.stopPropagation();
+            navegar(1);
+        });
+
+        lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox || e.target.id === "certLbStage") {
+                fecharLightbox();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (!lightbox.classList.contains("is-open")) return;
+            if (e.key === "Escape") fecharLightbox();
+            if (e.key === "ArrowLeft") navegar(-1);
+            if (e.key === "ArrowRight") navegar(1);
+        });
+
+        montarMiniaturas();
+    })();
+</script>
 
 <!-- PREÇOS -->
 <section id="precos" class="pricing">
