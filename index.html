@@ -997,7 +997,7 @@
         <div class="pricing-details-grid">
             <div class="pricing-detail-box">
                 <strong>Duração média</strong>
-                <span>[Ex.: 50 a 60 min] por sessão, com retorno em áudio após o atendimento.</span>
+                <span> De 50 a 60 min por sessão, com retorno em áudio após o atendimento.</span>
             </div>
 
             <div class="pricing-detail-box">
@@ -1012,7 +1012,7 @@
 
             <div class="pricing-detail-box">
                 <strong>Presencial em SP</strong>
-                <span>Com hora marcada na região d0 Butantã; endereço enviado na confirmação.</span>
+                <span>Com hora marcada na região do Butantã; endereço enviado na confirmação.</span>
             </div>
         </div>
 
@@ -1288,76 +1288,3 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
-
-    // CARROSSEL DE CERTIFICADOS
-    const listaCertificados = [
-        "certificado1.png",
-        "certificado2.png",
-        "certificado3.png",
-        "certificado4.png",
-        "certificado5.png",
-        "certificado6.png",
-        "certificado7.png",
-        "certificado8.png"
-    ];
-
-    const imgDestaque = document.getElementById('certificado-destaque');
-    const miniaturas = document.querySelectorAll('.mini-cert');
-
-    let indiceAtual = 0;
-    let temporizadorSlide = null;
-
-    function atualizarCertificado(index) {
-
-        if (!imgDestaque || !miniaturas.length) return;
-
-        indiceAtual = index;
-
-        imgDestaque.src = listaCertificados[index];
-
-        miniaturas.forEach(function (mini, i) {
-
-            const selecionado = i === index;
-
-            mini.style.opacity = selecionado ? "1" : "0.6";
-            mini.style.border = selecionado
-                ? "2px solid #D4AF37"
-                : "2px solid transparent";
-        });
-    }
-
-    function proximoSlide() {
-        indiceAtual = (indiceAtual + 1) % listaCertificados.length;
-        atualizarCertificado(indiceAtual);
-    }
-
-    function iniciarCarrossel() {
-
-        if (!imgDestaque || !miniaturas.length) return;
-
-        atualizarCertificado(0);
-
-        temporizadorSlide = setInterval(proximoSlide, 3500);
-    }
-
-    miniaturas.forEach(function (mini, index) {
-
-        mini.addEventListener('click', function () {
-
-            atualizarCertificado(index);
-
-            if (temporizadorSlide) {
-                clearInterval(temporizadorSlide);
-            }
-
-            temporizadorSlide = setInterval(proximoSlide, 3500);
-        });
-    });
-
-    iniciarCarrossel();
-
-});
-</script>
-
-</body>
-</html>
