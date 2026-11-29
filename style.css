@@ -1017,12 +1017,14 @@ nav a:focus-visible,
 }
 
     
+
 /* ==========================================================================
-   9. SEÇÃO SOBRE & PASSO A PASSO
+   9. SEÇÕES SOBRE, IDENTIFICAÇÃO E PASSO A PASSO
    ========================================================================== */
 
+
 /* --------------------------------------------------------------------------
-   SEÇÃO SOBRE
+   9.1. SEÇÃO SOBRE O MÉTODO
    -------------------------------------------------------------------------- */
 
 .about-section {
@@ -1099,7 +1101,7 @@ nav a:focus-visible,
 
 .about-card {
     background-color: var(--bg-card);
-    border: 1px solid rgba(212, 175, 55, 0.55);
+    border: 1px solid rgba(212, 175, 55, 0.40);
     border-radius: var(--radius);
     padding: 27px;
     box-shadow: var(--shadow-card);
@@ -1162,7 +1164,74 @@ nav a:focus-visible,
 
 
 /* --------------------------------------------------------------------------
-   SEÇÃO PASSO A PASSO
+   9.2. SEÇÃO DE IDENTIFICAÇÃO
+   -------------------------------------------------------------------------- */
+
+.identification {
+    padding: 55px 0 70px;
+    background: var(--bg-deep);
+}
+
+.identification .container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.identification h2 {
+    max-width: 850px;
+    margin: 0 auto 28px;
+    color: var(--text-light);
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.identification-list {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.identification-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 13px;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+.identification-list li::before {
+    content: "✓";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 21px;
+    height: 21px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.identification-list li:last-child {
+    margin-bottom: 0;
+}
+
+.identification .container > div {
+    margin-top: 32px;
+    text-align: center;
+}
+
+
+/* --------------------------------------------------------------------------
+   9.3. SEÇÃO PASSO A PASSO
    -------------------------------------------------------------------------- */
 
 .steps-section {
@@ -1260,9 +1329,7 @@ nav a:focus-visible,
 }
 
 
-/* --------------------------------------------------------------------------
-   INFORMAÇÕES COMPLEMENTARES DO ATENDIMENTO
-   -------------------------------------------------------------------------- */
+/* INFORMAÇÕES COMPLEMENTARES DO ATENDIMENTO */
 
 .steps-benefits {
     display: grid;
@@ -1306,117 +1373,148 @@ nav a:focus-visible,
 
 
 /* ==========================================================================
-   8.1. SEÇÃO DE IDENTIFICAÇÃO
+   10. SEÇÃO — DESENVOLVIMENTO PESSOAL
    ========================================================================== */
 
-.identification {
-    padding: 55px 0 70px;
-    background: var(--bg-deep);
+.development {
+    position: relative;
+    padding: 85px 0 80px;
+    background: linear-gradient(
+        180deg,
+        var(--bg-deep) 0%,
+        var(--bg-card) 50%,
+        var(--bg-deep) 100%
+    );
+    overflow: hidden;
 }
 
-.identification .container {
-    max-width: 1000px;
-    margin: 0 auto;
-}
+/* CABEÇALHO */
 
-/* Título */
-.identification h2 {
-    max-width: 850px;
-    margin: 0 auto 28px;
-    color: var(--text-light);
-    font-size: 1.55rem;
-    font-weight: 800;
-    line-height: 1.35;
+.development-header {
+    max-width: 780px;
+    margin: 0 auto 48px;
     text-align: center;
 }
 
-/* Lista de identificação */
-.identification-list {
-    max-width: 760px;
+.development-eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.development-header h2 {
+    color: var(--text-light);
+    font-size: clamp(1.8rem, 3vw, 2.35rem);
+    line-height: 1.25;
+    font-weight: 700;
+    margin: 0 0 18px;
+}
+
+.development-header p {
+    max-width: 650px;
     margin: 0 auto;
-    padding: 0;
-    list-style: none;
-}
-
-/* Itens */
-.identification-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    margin-bottom: 13px;
     color: var(--text-muted);
-    font-size: 0.98rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.8;
 }
 
-/* Marcador dourado */
-.identification-list li::before {
-    content: "✓";
+/* GRADE DOS CARDS */
+
+.development-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* CARDS */
+
+.development-card {
+    position: relative;
+    padding: 28px 25px;
+    min-width: 0;
+    min-height: 205px;
+    background: var(--bg-card);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.development-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-gold);
+}
+
+/* IDENTIFICAÇÃO NUMÉRICA */
+
+.development-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-    width: 21px;
-    height: 21px;
-    margin-top: 2px;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
     border-radius: 50%;
-    background: rgba(212, 175, 55, 0.12);
     color: var(--primary-color);
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
-/* Último item */
-.identification-list li:last-child {
-    margin-bottom: 0;
+/* TÍTULOS */
+
+.development-card h3 {
+    margin: 0 0 12px;
+    color: var(--text-light);
+    font-size: 1.08rem;
+    line-height: 1.4;
+    font-weight: 600;
 }
 
-/* Área do botão */
-.identification .container > div {
-    margin-top: 32px !important;
+/* DESCRIÇÕES */
+
+.development-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.75;
+}
+
+/* OBSERVAÇÃO FINAL */
+
+.development-note {
+    max-width: 850px;
+    margin: 36px auto 0;
+    padding: 18px 24px;
+    border-left: 2px solid var(--primary-color);
+    background: rgba(212, 175, 55, 0.045);
+    border-radius: 0 8px 8px 0;
+}
+
+.development-note p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.8;
     text-align: center;
 }
 
-/* Responsividade */
-@media (max-width: 768px) {
-    .identification {
-        padding: 45px 0 55px;
-    }
-
-    .identification h2 {
-        font-size: 1.35rem;
-        margin-bottom: 25px;
-    }
-
-    .identification-list {
-        max-width: 520px;
-    }
-
-    .identification-list li {
-        font-size: 0.92rem;
-        gap: 11px;
-        margin-bottom: 12px;
-    }
-}
-
-@media (max-width: 480px) {
-    .identification {
-        padding: 38px 0 48px;
-    }
-
-    .identification h2 {
-        font-size: 1.2rem;
-    }
-
-    .identification-list li {
-        font-size: 0.88rem;
-        line-height: 1.55;
-    }
-}
 
 /* ==========================================================================
-   RESPONSIVIDADE — SEÇÃO 9
+   11. RESPONSIVIDADE — SEÇÕES 9 E 10
    ========================================================================== */
+
+
+/* TABLETS E NOTEBOOKS MENORES */
 
 @media (max-width: 992px) {
 
@@ -1432,7 +1530,15 @@ nav a:focus-visible,
     .about-card {
         padding: 23px;
     }
+
+    .development-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
 }
+
+
+/* TABLETS */
 
 @media (max-width: 768px) {
 
@@ -1491,7 +1597,37 @@ nav a:focus-visible,
     .steps-benefits {
         gap: 9px;
     }
+
+    .identification {
+        padding: 45px 0 55px;
+    }
+
+    .identification h2 {
+        font-size: 1.35rem;
+        margin-bottom: 25px;
+    }
+
+    .identification-list {
+        max-width: 520px;
+    }
+
+    .identification-list li {
+        font-size: 0.92rem;
+        gap: 11px;
+        margin-bottom: 12px;
+    }
+
+    .development {
+        padding: 70px 0;
+    }
+
+    .development-header {
+        margin-bottom: 38px;
+    }
 }
+
+
+/* CELULARES */
 
 @media (max-width: 480px) {
 
@@ -1542,7 +1678,77 @@ nav a:focus-visible,
     .benefit-item p {
         font-size: 0.78rem;
     }
+
+    .identification {
+        padding: 38px 0 48px;
+    }
+
+    .identification h2 {
+        font-size: 1.2rem;
+    }
+
+    .identification-list li {
+        font-size: 0.88rem;
+        line-height: 1.55;
+    }
+
+    .development {
+        padding: 55px 0;
+    }
+
+    .development-header {
+        margin-bottom: 32px;
+    }
+
+    .development-header h2 {
+        font-size: 1.65rem;
+    }
+
+    .development-header p {
+        font-size: 0.9rem;
+        line-height: 1.7;
+    }
+
+    .development-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.3px;
+    }
+
+    .development-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .development-card {
+        min-height: auto;
+        padding: 23px 21px;
+    }
+
+    .development-icon {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 15px;
+    }
+
+    .development-card h3 {
+        font-size: 1.02rem;
+    }
+
+    .development-card p {
+        font-size: 0.85rem;
+    }
+
+    .development-note {
+        margin-top: 26px;
+        padding: 15px 16px;
+    }
+
+    .development-note p {
+        font-size: 0.76rem;
+        text-align: left;
+    }
 }
+
 
         /* ==========================================================================
    10. SEÇÃO DEPOIMENTOS & TERAPEUTA & FORMAÇÃO
