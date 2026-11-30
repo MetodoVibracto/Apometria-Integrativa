@@ -827,8 +827,9 @@ nav a:focus-visible,
 
 
 
+
 /* ==========================================================================
-   SEÇÃO  PROBLEMS — COMO A APOMETRIA INTEGRATIVA PODE AJUDAR
+   SEÇÃO 8 — COMO A APOMETRIA INTEGRATIVA PODE AJUDAR
    ========================================================================== */
 
 .problems {
@@ -855,7 +856,7 @@ nav a:focus-visible,
 
 .problems-header h2 {
     color: var(--text-light);
-    font-size: 38px;
+    font-size: clamp(28px, 3vw, 38px);
     line-height: 1.2;
     font-weight: 700;
     margin-bottom: 18px;
@@ -926,16 +927,13 @@ nav a:focus-visible,
 .problem-icon {
     width: 58px;
     height: 58px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     margin: 0 auto 20px;
 
     border: 1px solid rgba(212, 175, 55, 0.35);
     border-radius: 50%;
-
     background: rgba(212, 175, 55, 0.07);
 }
 
@@ -945,16 +943,15 @@ nav a:focus-visible,
     line-height: 1;
 }
 
-/* TÍTULOS */
+/* TÍTULOS E TEXTOS */
 
 .problem-item h3 {
     color: var(--text-light);
     font-size: 21px;
     font-weight: 600;
+    line-height: 1.35;
     margin-bottom: 13px;
 }
-
-/* TEXTOS */
 
 .problem-item p {
     color: var(--text-muted);
@@ -999,11 +996,332 @@ nav a:focus-visible,
     margin: 0;
 }
 
+
 /* ==========================================================================
-   RESPONSIVIDADE
+   SEÇÃO 9 — SOBRE, APOMETRIA INTEGRATIVA E IDENTIFICAÇÃO
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   9.1. SEÇÃO SOBRE O MÉTODO
+   -------------------------------------------------------------------------- */
+
+.about-section {
+    padding: 85px 0 75px;
+}
+
+/* CABEÇALHO */
+
+.about-title-wrapper {
+    position: relative;
+    text-align: center;
+    margin-bottom: 45px;
+    padding-top: 18px;
+}
+
+.about-bg-text {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-weight: 800;
+    color: var(--primary-color);
+    opacity: 0.10;
+    letter-spacing: 5px;
+
+    user-select: none;
+    pointer-events: none;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.about-title-wrapper h2 {
+    position: relative;
+    z-index: 2;
+
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+    line-height: 1.25;
+    margin: 0;
+    color: var(--text-light);
+}
+
+.about-title-wrapper h2 span {
+    color: var(--primary-color);
+}
+
+/* ORGANIZAÇÃO DO CONTEÚDO */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 38px;
+    align-items: start;
+}
+
+.about-text {
+    min-width: 0;
+}
+
+.about-text p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
+.about-text p strong {
+    color: var(--text-light);
+}
+
+/* CARDS */
+
+.about-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(212, 175, 55, 0.40);
+    border-radius: var(--radius);
+    padding: 27px;
+    box-shadow: var(--shadow-card);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-gold);
+}
+
+.about-card h3 {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* LISTAS DOS CARDS */
+
+.about-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.about-list li {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    line-height: 1.55;
+}
+
+.about-list li:last-child {
+    margin-bottom: 0;
+}
+
+.about-list.star-icons li::before {
+    content: "✦";
+    color: var(--primary-color);
+    font-size: 1.05rem;
+    line-height: 1.4;
+    flex-shrink: 0;
+}
+
+.about-list.check-icons li::before {
+    content: "✓";
+    color: var(--primary-color);
+    font-size: 1.05rem;
+    font-weight: bold;
+    line-height: 1.4;
+    flex-shrink: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   9.1.1. SEÇÃO O QUE É A APOMETRIA INTEGRATIVA?
+   -------------------------------------------------------------------------- */
+
+.apometria-section {
+    padding: 85px 0 75px;
+}
+
+.apometria-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 45px;
+}
+
+/* IMAGEM */
+
+.apometria-image-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.apometria-image {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 28px rgba(90, 100, 255, 0.18);
+}
+
+/* TEXTO */
+
+.apometria-text {
+    min-width: 0;
+}
+
+.apometria-text h2 {
+    color: var(--primary-color);
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+.apometria-text p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+.apometria-text p:last-child {
+    margin-bottom: 0;
+}
+
+.apometria-text p strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* DESTAQUE DA MODALIDADE */
+
+.apometria-text .service-type {
+    margin-top: 25px;
+    padding: 15px 18px;
+
+    border-left: 3px solid var(--primary-color);
+    background: rgba(212, 175, 55, 0.06);
+    border-radius: 0 8px 8px 0;
+
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+
+/* --------------------------------------------------------------------------
+   9.2. SEÇÃO DE IDENTIFICAÇÃO
+   -------------------------------------------------------------------------- */
+
+.identification {
+    padding: 55px 0 70px;
+    background: var(--bg-deep);
+}
+
+.identification .container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.identification h2 {
+    max-width: 850px;
+    margin: 0 auto 28px;
+
+    color: var(--text-light);
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: center;
+}
+
+/* LISTA */
+
+.identification-list {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.identification-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    margin-bottom: 13px;
+
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+.identification-list li::before {
+    content: "✓";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 21px;
+    height: 21px;
+    margin-top: 2px;
+
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.12);
+
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.identification-list li:last-child {
+    margin-bottom: 0;
+}
+
+.identification .container > div {
+    margin-top: 32px;
+    text-align: center;
+}
+
+
+/* ==========================================================================
+   RESPONSIVIDADE — TABLETS
    ========================================================================== */
 
 @media (max-width: 900px) {
+
+    /* PROBLEMAS */
 
     .problems-grid {
         gap: 18px;
@@ -1013,13 +1331,38 @@ nav a:focus-visible,
         padding: 27px 20px;
     }
 
-    .problems-header h2 {
-        font-size: 33px;
+    /* SOBRE */
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* APOMETRIA */
+
+    .apometria-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .apometria-image {
+        max-width: 420px;
+    }
+
+    .apometria-text h2 {
+        text-align: center;
     }
 
 }
 
+
+/* ==========================================================================
+   RESPONSIVIDADE — CELULARES
+   ========================================================================== */
+
 @media (max-width: 650px) {
+
+    /* PROBLEMAS */
 
     .problems {
         padding: 65px 0;
@@ -1080,219 +1423,72 @@ nav a:focus-visible,
         font-size: 14px;
     }
 
-}   
+    /* SOBRE */
 
-/* ==========================================================================
-   9. SEÇÕES SOBRE, IDENTIFICAÇÃO E PASSO A PASSO
-   ========================================================================== */
+    .about-section {
+        padding: 60px 0;
+    }
 
+    .about-title-wrapper {
+        margin-bottom: 32px;
+    }
 
-/* --------------------------------------------------------------------------
-   9.1. SEÇÃO SOBRE O MÉTODO
-   -------------------------------------------------------------------------- */
+    .about-bg-text {
+        font-size: clamp(2.5rem, 10vw, 3.5rem);
+        letter-spacing: 2px;
+    }
 
-.about-section {
-    padding: 85px 0 75px;
+    .about-card {
+        padding: 22px;
+    }
+
+    /* APOMETRIA */
+
+    .apometria-section {
+        padding: 55px 0;
+    }
+
+    .apometria-layout {
+        gap: 25px;
+    }
+
+    .apometria-image {
+        max-width: 100%;
+        border-radius: 10px;
+    }
+
+    .apometria-text h2 {
+        font-size: 1.55rem;
+        margin-bottom: 20px;
+    }
+
+    .apometria-text p {
+        font-size: 0.95rem;
+        line-height: 1.75;
+    }
+
+    .apometria-text .service-type {
+        font-size: 0.9rem;
+        padding: 13px 15px;
+    }
+
+    /* IDENTIFICAÇÃO */
+
+    .identification {
+        padding: 45px 0 55px;
+    }
+
+    .identification h2 {
+        font-size: 1.35rem;
+        margin-bottom: 24px;
+    }
+
+    .identification-list li {
+        font-size: 0.92rem;
+        gap: 10px;
+    }
+
 }
-
-.about-title-wrapper {
-    position: relative;
-    text-align: center;
-    margin-bottom: 45px;
-    padding-top: 18px;
-}
-
-.about-bg-text {
-    position: absolute;
-    top: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: clamp(3.5rem, 7vw, 5.5rem);
-    font-weight: 800;
-    color: var(--primary-color);
-    opacity: 0.10;
-    letter-spacing: 5px;
-    user-select: none;
-    pointer-events: none;
-    line-height: 1;
-    white-space: nowrap;
-}
-
-.about-title-wrapper h2 {
-    position: relative;
-    z-index: 2;
-    font-size: clamp(1.8rem, 3vw, 2.2rem);
-    line-height: 1.25;
-    margin: 0;
-    color: var(--text-light);
-}
-
-.about-title-wrapper h2 span {
-    color: var(--primary-color);
-}
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 38px;
-    align-items: start;
-}
-
-.about-text {
-    min-width: 0;
-}
-
-.about-text p {
-    font-size: 1rem;
-    color: var(--text-muted);
-    line-height: 1.8;
-    margin-bottom: 18px;
-}
-
-.about-text p:last-child {
-    margin-bottom: 0;
-}
-
-.about-text p strong {
-    color: var(--text-light);
-}
-
-.about-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.about-card {
-    background-color: var(--bg-card);
-    border: 1px solid rgba(212, 175, 55, 0.40);
-    border-radius: var(--radius);
-    padding: 27px;
-    box-shadow: var(--shadow-card);
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.about-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--primary-color);
-    box-shadow: var(--shadow-gold);
-}
-
-.about-card h3 {
-    font-size: 1.1rem;
-    color: var(--text-light);
-    margin-bottom: 18px;
-    font-weight: 700;
-    line-height: 1.35;
-}
-
-.about-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.about-list li {
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    line-height: 1.55;
-}
-
-.about-list li:last-child {
-    margin-bottom: 0;
-}
-
-.about-list.star-icons li::before {
-    content: "✦";
-    color: var(--primary-color);
-    font-size: 1.05rem;
-    line-height: 1.4;
-    flex-shrink: 0;
-}
-
-.about-list.check-icons li::before {
-    content: "✓";
-    color: var(--primary-color);
-    font-size: 1.05rem;
-    font-weight: bold;
-    line-height: 1.4;
-    flex-shrink: 0;
-}
-
-
-/* --------------------------------------------------------------------------
-   9.2. SEÇÃO DE IDENTIFICAÇÃO
-   -------------------------------------------------------------------------- */
-
-.identification {
-    padding: 55px 0 70px;
-    background: var(--bg-deep);
-}
-
-.identification .container {
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.identification h2 {
-    max-width: 850px;
-    margin: 0 auto 28px;
-    color: var(--text-light);
-    font-size: 1.55rem;
-    font-weight: 800;
-    line-height: 1.35;
-    text-align: center;
-}
-
-.identification-list {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0;
-    list-style: none;
-}
-
-.identification-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    margin-bottom: 13px;
-    color: var(--text-muted);
-    font-size: 0.98rem;
-    line-height: 1.6;
-}
-
-.identification-list li::before {
-    content: "✓";
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 21px;
-    height: 21px;
-    margin-top: 2px;
-    border-radius: 50%;
-    background: rgba(212, 175, 55, 0.12);
-    color: var(--primary-color);
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.identification-list li:last-child {
-    margin-bottom: 0;
-}
-
-.identification .container > div {
-    margin-top: 32px;
-    text-align: center;
-}
-
 
 /* --------------------------------------------------------------------------
    9.3. SEÇÃO PASSO A PASSO
