@@ -3912,19 +3912,3 @@ nav a:focus-visible,
 @media (max-width: 480px) {
     /* estilos existentes */
 }
-
-/* AQUI COMEÇA O NOVO CSS */
-
-/* NOVO HERO - MÉTODO VIBRACTO */
-
-.hero-vibracto {
-    /* novos estilos */
-}
-
-/* demais estilos do novo Hero */
-
-/* RESPONSIVIDADE */
-@media (max-width: 650px) {
-    /* ajustes para celular */
-}
-  
