@@ -2,35 +2,38 @@
    1. VARIÁVEIS GLOBAIS
    ========================================================================== */
 
+
 :root {
-    /* Cores principais da identidade */
-    --primary-color: #d4af37;        /* Dourado premium */
-    --primary-hover: #f3e5ab;
+    /* CORES PRINCIPAIS */
+    --primary-color: #D4AF5A;
+    --primary-hover: #E9D49B;
+    --gold-light: #F0D99D;
+    --gold-deep: #A77C32;
 
-    /* Fundos */
-    --bg-deep: #05070c;              /* Fundo principal */
-    --bg-card: #111827;              /* Cards */
-    --bg-card-alt: #0d1322;          /* Seções alternadas */
+    /* FUNDOS */
+    --bg-deep: #241321;
+    --bg-card: #321C25;
+    --bg-card-alt: #493016;
+    --bg-wine: #38212E;
+    --bg-brown: #2D211D;
 
-    /* Textos */
-    --text-light: #f4f4f6;
-    --text-muted: #a0aab8;
+    /* TEXTOS */
+    --text-light: #F2EDE3;
+    --text-muted: #C9BFC1;
 
-    /* Bordas */
-    --border-color: rgba(212,175,55,0.20);
+    /* BORDAS E EFEITOS */
+    --border-color: rgba(212, 175, 90, 0.25);
+    --shadow-card: 0 12px 35px rgba(0, 0, 0, 0.30);
+    --shadow-gold: 0 0 25px rgba(212, 175, 90, 0.18);
+    --gold-glow: 0 0 35px rgba(212, 175, 90, 0.20);
 
-    /* Efeitos */
-    --shadow-card: 0 10px 30px rgba(0,0,0,0.45);
-    --shadow-gold: 0 0 25px rgba(212,175,55,0.20);
+    /* LAYOUT */
+    --radius: 14px;
+    --transition: all 0.35s ease;
 
-    /* Layout */
-    --radius: 12px;
-
-    /* Animações */
-    --transition: all 0.3s ease;
-
-    /* Fonte */
+    /* TIPOGRAFIA */
     --font-primary: 'Montserrat', sans-serif;
+    --font-heading: 'Cormorant Garamond', serif;
 }
 
 /* ==========================================================================
