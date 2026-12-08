@@ -3912,3 +3912,257 @@ nav a:focus-visible,
 @media (max-width: 480px) {
     /* estilos existentes */
 }
+
+
+/* =========================================
+   ENCERRAMENTO - MÉTODO VIBRACTO
+   IDENTIDADE BRONZE E DOURADO
+========================================= */
+
+.vibracto-final-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 490px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px 95px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(130, 76, 35, 0.38),
+            transparent 65%
+        ),
+        linear-gradient(
+            125deg,
+            #392711 0%,
+            #493018 48%,
+            #35230f 100%
+        );
+
+    border-top: 1px solid rgba(212, 175, 55, 0.22);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.vibracto-final-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(212, 175, 55, 0.09),
+            transparent 55%
+        );
+}
+
+.vibracto-final-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* IDENTIFICAÇÃO SUPERIOR */
+
+.vibracto-final-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    color: #d9b65b;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 34px;
+}
+
+.vibracto-final-eyebrow span {
+    display: block;
+    width: 65px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #c9a34a
+    );
+}
+
+.vibracto-final-eyebrow span:last-child {
+    transform: rotate(180deg);
+}
+
+/* TÍTULO */
+
+.vibracto-final-cta h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #f5ead5;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 400;
+    line-height: 1.22;
+    letter-spacing: 0.3px;
+    margin: 0 auto 22px;
+}
+
+.vibracto-final-cta h2 span {
+    display: block;
+    color: #e2c783;
+}
+
+/* TEXTOS */
+
+.vibracto-final-description {
+    max-width: 610px;
+    margin: 0 auto 18px;
+
+    color: #e7ddcd;
+    font-size: 15px;
+    line-height: 1.9;
+    font-weight: 400;
+}
+
+.vibracto-final-highlight {
+    color: #d9c39b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 auto 38px;
+}
+
+/* BOTÕES */
+
+.vibracto-final-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.vibracto-final-primary,
+.vibracto-final-secondary {
+    min-height: 56px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+.vibracto-final-primary {
+    color: #2d1d0c;
+
+    background: linear-gradient(
+        110deg,
+        #f0d17b,
+        #c99c36
+    );
+
+    box-shadow:
+        0 7px 25px rgba(0, 0, 0, 0.18),
+        0 0 20px rgba(212, 175, 55, 0.13);
+}
+
+.vibracto-final-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
+}
+
+.vibracto-final-primary span {
+    font-size: 19px;
+}
+
+.vibracto-final-secondary {
+    color: #f0d58c;
+    background: rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(225, 190, 105, 0.8);
+}
+
+.vibracto-final-secondary:hover {
+    background: rgba(212, 175, 55, 0.12);
+    transform: translateY(-3px);
+}
+
+/* ASSINATURA */
+
+.vibracto-final-signature {
+    margin-top: 48px;
+    color: rgba(231, 203, 143, 0.8);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    line-height: 2;
+}
+
+.vibracto-final-signature span {
+    color: #d4af37;
+    padding: 0 5px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .vibracto-final-cta {
+        min-height: auto;
+        padding: 75px 22px 65px;
+    }
+
+    .vibracto-final-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        gap: 10px;
+        margin-bottom: 28px;
+    }
+
+    .vibracto-final-eyebrow span {
+        width: 35px;
+    }
+
+    .vibracto-final-cta h2 {
+        font-size: 34px;
+        line-height: 1.25;
+    }
+
+    .vibracto-final-description {
+        font-size: 14px;
+    }
+
+    .vibracto-final-highlight {
+        font-size: 12px;
+        margin-bottom: 30px;
+    }
+
+    .vibracto-final-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .vibracto-final-primary,
+    .vibracto-final-secondary {
+        width: 100%;
+        min-height: 53px;
+        padding: 13px 18px;
+        font-size: 11px;
+    }
+
+    .vibracto-final-signature {
+        margin-top: 35px;
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+}
