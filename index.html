@@ -6,28 +6,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Método Vibracto - Apometria Integrativa. Atendimento individual online com Adauto Santana.">
+    <meta name="description" content="Método Vibracto — desenvolvimento pessoal integrativo. Conheça a Apometria Integrativa e os atendimentos individuais presenciais ou à distância com Adauto Santana.">
 
-    <title>Método Vibracto - Apometria Integrativa</title>
+    <meta name="theme-color" content="#05070C">
+
+    <title>Método Vibracto | Apometria Integrativa</title>
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
 <!-- CABEÇALHO -->
-<header>
+<header class="site-header">
     <div class="container header-container">
 
         <div class="header-top">
-            <div class="logo">
-                <img src="logofenixdefogo.png" alt="Método Vibracto">
-            </div>
+            <a href="#inicio" class="logo" aria-label="Método Vibracto - início">
+                <img src="logofenixdefogo.png" alt="Símbolo do Método Vibracto">
+            </a>
 
             <button class="menu-toggle"
                     id="menu-toggle"
@@ -41,10 +43,11 @@
             </button>
         </div>
 
-        <nav id="nav-menu">
+        <nav id="nav-menu" aria-label="Navegação principal">
             <ul>
-                <li><a href="#sobre">O que é</a></li>
-                <li><a href="#passo-a-passo">Como Funciona</a></li>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#apometria-integrativa">O que é</a></li>
+                <li><a href="#passo-a-passo">Como funciona</a></li>
                 <li><a href="#depoimentos">Depoimentos</a></li>
                 <li><a href="#terapeuta">Terapeuta</a></li>
                 <li><a href="#precos">Atendimentos</a></li>
@@ -54,11 +57,11 @@
         </nav>
 
         <div class="header-action">
-            <a href="https://wa.me/5511987063494?text=Ol%C3%A1!%20Conheci%20seu%20trabalho%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20sess%C3%A3o%20apom%C3%A9trica.%20Como%20funciona%3F"
+            <a href="https://wa.me/5511987063494?text=Ol%C3%A1!%20Conheci%20seu%20trabalho%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20atendimento."
                target="_blank"
                rel="noopener noreferrer"
                class="btn btn-sm btn-gold-neon">
-                Agendar sessão
+                Agendar atendimento
             </a>
         </div>
 
@@ -66,49 +69,55 @@
 </header>
 
 
+<main>
+
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="inicio">
     <div class="container">
+
         <div class="hero-content">
 
-            <!-- TEXTO PRINCIPAL -->
             <div class="hero-text">
+
                 <p class="hero-eyebrow">
-                    ✦ Atendimento apométrico particular, presencial ou à distância
+                    ✦ MÉTODO VIBRACTO • DESENVOLVIMENTO PESSOAL INTEGRATIVO
                 </p>
 
                 <h1>
-                    Compreenda os padrões que se repetem e encontre
-                    <span class="hero-title-highlight">novos caminhos</span>
-                    para sua vida.
+                    O despertar começa quando você se reconecta
+                    <span class="hero-title-highlight">consigo mesmo.</span>
                 </h1>
 
                 <h2 class="hero-subtitle">
-                    Método Vibracto • Apometria Integrativa
+                    Apometria Integrativa • Uma abordagem do Método Vibracto
                 </h2>
 
                 <p>
                     Você sente que faz de tudo para mudar, mas continua
-                    caindo nos mesmos ciclos?
+                    encontrando os mesmos desafios?
                 </p>
 
                 <p>
-                    Relacionamentos desgastantes, ansiedade constante e
-                    sensação de estagnação podem ter raízes mais profundas
-                    do que aparentam. A Apometria Integrativa, dentro da
-                    proposta do Método Vibracto, busca explorar padrões e
-                    questões que podem influenciar sua vida.
+                    O Método Vibracto reúne recursos de autoconhecimento,
+                    percepção e práticas integrativas para explorar padrões
+                    emocionais e comportamentais, reconhecer possibilidades
+                    e construir novas formas de se relacionar consigo mesmo
+                    e com a vida.
                 </p>
 
-                <!-- BOTÃO DE AGENDAMENTO -->
-                <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20sess%C3%A3o%20Apom%C3%A9trica."
+                <p>
+                    A Apometria Integrativa é uma das abordagens utilizadas
+                    nesse processo, considerando também aspectos energéticos
+                    e espirituais, de acordo com a proposta do atendimento.
+                </p>
+
+                <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Apometria%20Integrativa."
                    target="_blank"
                    rel="noopener noreferrer"
                    class="btn btn-large hero-cta">
-                    Quero iniciar minha sessão
+                    Quero conhecer o atendimento
                 </a>
 
-                <!-- PREÇO -->
                 <div class="hero-price">
                     <span>Sessão individual</span>
                     <span class="hero-price-separator">·</span>
@@ -117,7 +126,6 @@
 
             </div>
 
-            <!-- FOTO DO TERAPEUTA -->
             <div class="hero-image">
                 <img src="assetsadautoterno.png"
                      alt="Adauto Santana, idealizador do Método Vibracto">
@@ -132,7 +140,7 @@
                 <div class="icon-circle">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="2" stroke-linecap="round"
-                         stroke-linejoin="round">
+                         stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="10"></circle>
                         <line x1="2" y1="12" x2="22" y2="12"></line>
                         <path d="M12 2a15.3 15.3 0 0 1 4 10
@@ -142,8 +150,8 @@
                     </svg>
                 </div>
                 <div class="highlight-text">
-                    <h4>Atendimento presencial e online</h4>
-                    <p>Para todo o Brasil</p>
+                    <h4>Presencial e online</h4>
+                    <p>Online para todo o Brasil</p>
                 </div>
             </div>
 
@@ -151,14 +159,14 @@
                 <div class="icon-circle">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="2" stroke-linecap="round"
-                         stroke-linejoin="round">
+                         stroke-linejoin="round" aria-hidden="true">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8
                         a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg>
                 </div>
                 <div class="highlight-text">
-                    <h4>Sessões Individuais</h4>
+                    <h4>Sessões individuais</h4>
                     <p>Atendimento personalizado</p>
                 </div>
             </div>
@@ -167,17 +175,16 @@
                 <div class="icon-circle">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="2" stroke-linecap="round"
-                         stroke-linejoin="round">
+                         stroke-linejoin="round" aria-hidden="true">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16
                         a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                         <polyline points="14 2 14 8 20 8"></polyline>
                         <line x1="16" y1="13" x2="8" y2="13"></line>
                         <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <polyline points="10 9 9 9 8 9"></polyline>
                     </svg>
                 </div>
                 <div class="highlight-text">
-                    <h4>Relatório Pós-Sessão</h4>
+                    <h4>Retorno pós-sessão</h4>
                     <p>Áudio e orientações</p>
                 </div>
             </div>
@@ -186,7 +193,7 @@
                 <div class="icon-circle">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="2" stroke-linecap="round"
-                         stroke-linejoin="round">
+                         stroke-linejoin="round" aria-hidden="true">
                         <polygon points="12 2 15.09 8.26 22 9.27
                         17 14.14 18.18 21.02 12 17.77
                         5.82 21.02 7 14.14 2 9.27
@@ -198,12 +205,11 @@
                     <p>Mais de 10 anos de experiência</p>
                 </div>
             </div>
-        </div>
 
+        </div>
     </div>
 </section>
 
-<!-- FIM MÉTODO VIBRACTO -->
 
 <!-- COMO A APOMETRIA INTEGRATIVA PODE AJUDAR -->
 <section class="problems">
@@ -217,15 +223,15 @@
 
             <h2>
                 Como a Apometria Integrativa
-                <span>pode ajudar?</span>
+                <span>pode contribuir?</span>
             </h2>
 
             <div class="problems-divider"></div>
 
             <p class="problems-intro">
-                Através da Apometria Integrativa, o Método Vibracto
-                busca explorar questões emocionais, energéticas e
-                espirituais, favorecendo o autoconhecimento,
+                Dentro da proposta do Método Vibracto, a Apometria
+                Integrativa busca explorar questões emocionais,
+                energéticas e espirituais, favorecendo o autoconhecimento,
                 a reflexão e o desenvolvimento pessoal.
             </p>
 
@@ -233,78 +239,50 @@
 
         <div class="problems-grid">
 
-            <!-- CARD 1 -->
             <div class="problem-item">
-
-                <div class="problem-icon">
-                    <span>◇</span>
-                </div>
-
-                <h3>Desbloqueios</h3>
-
+                <div class="problem-icon"><span>◇</span></div>
+                <h3>Reconhecimento de padrões</h3>
                 <p>
-                    Reconheça padrões que podem estar dificultando
-                    seu desenvolvimento pessoal e a construção
-                    de novos caminhos.
+                    Observe comportamentos e situações recorrentes
+                    que podem estar influenciando suas experiências
+                    e escolhas.
                 </p>
-
             </div>
 
-            <!-- CARD 2 -->
             <div class="problem-item">
-
-                <div class="problem-icon">
-                    <span>◎</span>
-                </div>
-
+                <div class="problem-icon"><span>◎</span></div>
                 <h3>Autonomia</h3>
-
                 <p>
-                    Amplie sua consciência e fortaleça sua
-                    capacidade de fazer escolhas mais alinhadas
-                    com seus objetivos.
+                    Amplie sua percepção e fortaleça sua capacidade
+                    de fazer escolhas mais alinhadas com seus objetivos.
                 </p>
-
             </div>
 
-            <!-- CARD 3 -->
             <div class="problem-item">
-
-                <div class="problem-icon">
-                    <span>◈</span>
-                </div>
-
-                <h3>Equilíbrio</h3>
-
+                <div class="problem-icon"><span>◈</span></div>
+                <h3>Desenvolvimento pessoal</h3>
                 <p>
-                    Desenvolva mais clareza emocional e novas
-                    formas de lidar com os desafios do cotidiano.
+                    Desenvolva mais clareza sobre suas experiências
+                    e novas formas de lidar com os desafios cotidianos.
                 </p>
-
             </div>
 
         </div>
 
-        <!-- MENSAGEM FINAL -->
         <div class="problems-closing">
-
             <span class="closing-line"></span>
 
             <div class="closing-content">
-
                 <h3>
                     Uma nova percepção pode abrir novos caminhos.
                 </h3>
 
                 <p>
-                    Muitas vezes, não se trata de falta de esforço
-                    ou capacidade. Reconhecer padrões e compreender
-                    as próprias experiências pode ser um passo
-                    importante para construir mudanças conscientes.
+                    Reconhecer padrões e compreender as próprias
+                    experiências pode ser um passo importante para
+                    construir mudanças mais conscientes.
                 </p>
-
             </div>
-
         </div>
 
     </div>
@@ -315,7 +293,9 @@
 <section class="identification">
     <div class="container">
 
-        <h2 style="text-align:center;">Você se identifica com alguma destas situações?</h2>
+        <h2>
+            Você se identifica com alguma destas situações?
+        </h2>
 
         <ul class="identification-list">
             <li>Vive em estado constante de ansiedade ou tensão;</li>
@@ -326,17 +306,18 @@
             <li>Tem a sensação de estar desconectado de si mesmo.</li>
         </ul>
 
-        <div style="text-align:center; margin-top:30px;">
-            <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20sess%C3%A3o."
+        <div class="identification-action">
+            <a href="https://wa.me/5511987063494?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20atendimento."
                target="_blank"
                rel="noopener noreferrer"
                class="btn">
-                Quero iniciar minha sessão
+                Quero saber mais
             </a>
         </div>
 
     </div>
 </section>
+
 
 <!-- O QUE É A APOMETRIA INTEGRATIVA -->
 <section class="apometria-section" id="apometria-integrativa">
@@ -344,51 +325,72 @@
 
         <div class="apometria-layout">
 
-           <!-- IMAGEM -->
-<div class="apometria-image-wrapper">
-    <img
-        src="a_mystical_high_detail_cosmic_spiritual_digital.png"
-        alt="Representação simbólica de corpos sutis e campos energéticos em uma composição cósmica"
-        class="apometria-image"
-        loading="lazy"
-    >
-</div>
+            <div class="apometria-image-wrapper">
+                <img
+                    src="a_mystical_high_detail_cosmic_spiritual_digital.png"
+                    alt="Representação simbólica de corpos sutis e campos energéticos em uma composição cósmica"
+                    class="apometria-image"
+                    loading="lazy">
+            </div>
 
-            <!-- TEXTO -->
             <div class="apometria-text">
+
+                <span class="apometria-eyebrow">
+                    UMA ABORDAGEM DO MÉTODO VIBRACTO
+                </span>
 
                 <h2>O que é a Apometria Integrativa?</h2>
 
                 <p>
-                    A <strong>Apometria Integrativa</strong> é uma abordagem complementar que, dentro da proposta do Método Vibracto, considera diferentes aspectos da experiência humana, incluindo dimensões <strong>emocionais, energéticas e espirituais</strong>.
+                    A <strong>Apometria Integrativa</strong> é uma
+                    abordagem complementar que, dentro da proposta
+                    do Método Vibracto, considera diferentes aspectos
+                    da experiência humana, incluindo dimensões
+                    <strong>emocionais, energéticas e espirituais</strong>.
                 </p>
 
                 <p>
-                    O trabalho busca explorar padrões de comportamento, questões emocionais e aspectos que podem estar relacionados às experiências vividas e à repetição de determinadas situações. A proposta é ampliar a percepção sobre essas questões, favorecendo uma compreensão mais ampla de si mesmo.
+                    O trabalho busca explorar padrões de comportamento,
+                    questões emocionais e aspectos relacionados às
+                    experiências vividas e à repetição de determinadas
+                    situações. A proposta é ampliar a percepção sobre
+                    essas questões, favorecendo uma compreensão mais
+                    ampla de si mesmo.
                 </p>
 
                 <p>
-                    Por meio de comandos, técnicas de sintonização e recursos próprios da abordagem, são conduzidas explorações de temas e padrões identificados durante o atendimento, respeitando a individualidade e o momento de cada pessoa.
+                    Por meio de comandos, técnicas de sintonização
+                    e recursos próprios da abordagem, são conduzidas
+                    explorações dos temas apresentados durante o
+                    atendimento, respeitando a individualidade e
+                    o momento de cada pessoa.
                 </p>
 
                 <p>
-                    Mais do que olhar para uma questão isolada, o Método Vibracto propõe uma abordagem integrativa, que busca favorecer o <strong>autoconhecimento, a reflexão e o desenvolvimento pessoal</strong>.
+                    Mais do que olhar para uma questão isolada,
+                    o Método Vibracto propõe uma abordagem integrativa,
+                    que busca favorecer o <strong>autoconhecimento,
+                    a reflexão e o desenvolvimento pessoal</strong>.
                 </p>
 
                 <p>
-                    Cada atendimento é individualizado e inclui um retorno pós-sessão, com áudio, considerações sobre os temas trabalhados e orientações para dar continuidade ao processo de reflexão.
+                    Cada atendimento é individualizado e inclui
+                    um retorno pós-sessão, com áudio, considerações
+                    sobre os temas trabalhados e orientações para
+                    dar continuidade ao processo de reflexão.
                 </p>
 
                 <p class="service-type">
-                    ✦ Atendimentos presenciais ou a distância, com a flexibilidade de escolher a modalidade mais adequada para você.
+                    ✦ Atendimentos presenciais em São Paulo ou
+                    a distância, para todo o Brasil.
                 </p>
 
             </div>
 
         </div>
-
     </div>
 </section>
+
 
 <!-- PASSO A PASSO -->
 <section id="passo-a-passo" class="steps-section">
@@ -396,7 +398,10 @@
 
         <div class="steps-title-wrapper">
             <span class="steps-bg-text">ETAPAS</span>
-            <h2>Como funciona o atendimento? <span>Passo a Passo</span></h2>
+            <h2>
+                Como funciona o atendimento?
+                <span>Passo a passo</span>
+            </h2>
         </div>
 
         <div class="steps-grid">
@@ -404,122 +409,142 @@
             <div class="step-card">
                 <span class="step-number">01</span>
                 <h3>Você escolhe a modalidade</h3>
-                <p>Escolha entre o atendimento presencial, em São Paulo, ou a distância, conforme sua preferência e disponibilidade.</p>
+                <p>
+                    Escolha entre o atendimento presencial, em São Paulo,
+                    ou a distância, conforme sua preferência e
+                    disponibilidade.
+                </p>
             </div>
 
             <div class="step-card">
                 <span class="step-number">02</span>
-                <h3>Identificação dos Bloqueios</h3>
-                <p>Conversamos sobre seu momento atual, suas experiências e as questões que deseja explorar. Essa etapa ajuda a direcionar o atendimento de maneira individualizada.</p>
+                <h3>Conversa inicial</h3>
+                <p>
+                    Conversamos sobre seu momento atual, suas experiências
+                    e as questões que deseja explorar. Essa etapa ajuda
+                    a direcionar o atendimento de maneira individualizada.
+                </p>
             </div>
 
             <div class="step-card">
                 <span class="step-number">03</span>
-                <h3>Realização da Sessão</h3>
-                <p>A sessão é conduzida de forma individual e reservada para explorar os temas trazidos por você, considerando os aspectos emocionais, comportamentais e energéticos do seu momento.</p>
+                <h3>Realização da sessão</h3>
+                <p>
+                    A sessão é conduzida de forma individual e reservada
+                    para explorar os temas trazidos por você, considerando
+                    a proposta integrativa da abordagem.
+                </p>
             </div>
 
             <div class="step-card">
                 <span class="step-number">04</span>
-                <h3>Retorno e Orientações</h3>
-                <p>Ao final, você recebe um retorno em áudio com o que foi observado na sessão e orientações práticas para os dias seguintes.</p>
+                <h3>Retorno e orientações</h3>
+                <p>
+                    Ao final, você recebe um retorno em áudio com
+                    considerações sobre os temas trabalhados e
+                    orientações para os dias seguintes.
+                </p>
             </div>
 
         </div>
 
-        <!-- INFORMAÇÕES COMPLEMENTARES -->
         <div class="steps-benefits">
 
             <div class="benefit-item">
                 <span class="benefit-icon">✓</span>
-                <p>Flexibilidade para cuidar de si onde estiver: em casa, no trabalho ou em outro ambiente tranquilo.</p>
+                <p>
+                    Flexibilidade para realizar o atendimento em um
+                    ambiente tranquilo e reservado.
+                </p>
             </div>
 
             <div class="benefit-item">
                 <span class="benefit-icon">✓</span>
-                <p>Atendimento a distância para todo o Brasil, com comodidade e privacidade.</p>
+                <p>
+                    Atendimento a distância para todo o Brasil,
+                    com comodidade e privacidade.
+                </p>
             </div>
 
         </div>
 
+    </div>
 </section>
 
-    
-<!-- SEÇÃO O QUE VOCÊ PODE DESENVOLVER -->
+
+<!-- O QUE VOCÊ PODE DESENVOLVER -->
 <section class="development">
     <div class="container">
 
         <div class="development-header">
+
             <span class="development-eyebrow">
-                MÉTODO VIBRACTO • APOMETRIA INTEGRATIVA
+                MÉTODO VIBRACTO • DESENVOLVIMENTO PESSOAL
             </span>
 
-            <h2>O que você pode desenvolver nesse processo?</h2>
+            <h2>
+                O que você pode desenvolver nesse processo?
+            </h2>
 
             <p>
                 Autoconhecimento, percepção e desenvolvimento pessoal.
             </p>
+
         </div>
 
         <div class="development-grid">
 
-            <!-- CARD 1 -->
             <div class="development-card">
                 <div class="development-icon">01</div>
-                <h3>Clareza Emocional</h3>
+                <h3>Clareza emocional</h3>
                 <p>
-                    Reconhecer emoções, compreender reações e
-                    desenvolver uma percepção mais consciente sobre
-                    o que você está vivendo.
+                    Reconhecer emoções, compreender reações e desenvolver
+                    uma percepção mais consciente sobre o que você está
+                    vivendo.
                 </p>
             </div>
 
-            <!-- CARD 2 -->
             <div class="development-card">
                 <div class="development-icon">02</div>
-                <h3>Reconhecimento de Bloqueios</h3>
+                <h3>Reconhecimento de padrões</h3>
                 <p>
                     Identificar comportamentos recorrentes e refletir
-                    sobre situações que podem estar influenciando suas escolhas.
+                    sobre situações que podem estar influenciando
+                    suas escolhas.
                 </p>
             </div>
 
-            <!-- CARD 3 -->
             <div class="development-card">
                 <div class="development-icon">03</div>
-                <h3>Fortalecimento Pessoal</h3>
+                <h3>Fortalecimento pessoal</h3>
                 <p>
                     Desenvolver autonomia, autoestima e maior
                     consciência sobre suas decisões.
                 </p>
             </div>
 
-            <!-- CARD 4 -->
             <div class="development-card">
                 <div class="development-icon">04</div>
-                <h3>Leveza e Autocuidado</h3>
+                <h3>Leveza e autocuidado</h3>
                 <p>
-                    Reconhecer suas necessidades e valorizar atitudes que
-                    contribuam para uma relação mais saudável consigo
-                    mesmo.
+                    Reconhecer suas necessidades e valorizar atitudes
+                    que contribuam para uma relação mais saudável
+                    consigo mesmo.
                 </p>
             </div>
 
-            <!-- CARD 5 -->
             <div class="development-card">
                 <div class="development-icon">05</div>
-                <h3>Direcionamento Pessoal</h3>
+                <h3>Direcionamento pessoal</h3>
                 <p>
-                    Refletir sobre objetivos, prioridades e caminhos que
-                    estejam mais alinhados com o que você deseja
-                    construir.
+                    Refletir sobre objetivos, prioridades e caminhos
+                    mais alinhados com o que você deseja construir.
                 </p>
             </div>
 
-            <!-- CARD 6 -->
             <div class="development-card">
                 <div class="development-icon">06</div>
-                <h3>Autonomia e Consciência</h3>
+                <h3>Autonomia e consciência</h3>
                 <p>
                     Ampliar a percepção sobre seus limites,
                     escolhas e responsabilidades.
@@ -532,12 +557,17 @@
             <p>
                 Cada experiência é individual. Os temas trabalhados
                 e as percepções variam conforme a necessidade e a
-                participação de cada pessoa.
+                participação de cada pessoa. Não há garantia de
+                resultados específicos.
             </p>
         </div>
 
     </div>
 </section>
+
+</main>
+</body>
+</html>
 
 
 <!-- DEPOIMENTOS -->
