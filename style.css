@@ -3765,3 +3765,144 @@ nav a:focus-visible,
     }
 }
 
+
+/* =====================================
+   MÉTODO VIBRACTO
+===================================== */
+
+.metodo-vibracto {
+    position: relative;
+    padding: 95px 20px;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(212, 175, 55, 0.09),
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #080b12 0%,
+            #0d1322 50%,
+            #080b12 100%
+        );
+    overflow: hidden;
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.vibracto-content {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.vibracto-label {
+    display: inline-block;
+    color: #d4af37;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.vibracto-content h2 {
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.vibracto-content h2 span {
+    color: #d4af37;
+}
+
+.vibracto-content h3 {
+    color: #e8e2d2;
+    font-size: clamp(19px, 2.5vw, 25px);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.vibracto-divider {
+    width: 75px;
+    height: 2px;
+    background: #d4af37;
+    margin: 0 auto 32px;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+.vibracto-content p {
+    color: #c5c9d2;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.vibracto-content p strong {
+    color: #e2c46d;
+    font-weight: 600;
+}
+
+.vibracto-signature {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 38px 0 25px;
+}
+
+.vibracto-signature span {
+    color: #d4af37;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: rgba(212, 175, 55, 0.06);
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.vibracto-signature span:hover {
+    background: rgba(212, 175, 55, 0.15);
+    border-color: #d4af37;
+    transform: translateY(-3px);
+}
+
+.vibracto-footer {
+    color: #929baa;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 25px;
+    letter-spacing: 0.4px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .metodo-vibracto {
+        padding: 70px 20px;
+    }
+
+    .vibracto-content p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .vibracto-signature {
+        gap: 8px;
+        margin-top: 30px;
+    }
+
+    .vibracto-signature span {
+        font-size: 12px;
+        padding: 9px 13px;
+    }
+
+}
