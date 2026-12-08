@@ -2961,9 +2961,54 @@ nav a:focus-visible,
             box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
         }
 
-       .faq {
-    padding: 80px 0;
+      
+
+/* =========================================================
+   FAQ - MÉTODO VIBRACTO
+   FUNDO ESCURO COM TRANSIÇÃO BRONZE
+   ========================================================= */
+
+/* SEÇÃO PRINCIPAL */
+
+.faq {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: 80px 0 125px;
+
+    background: linear-gradient(
+        180deg,
+        #05070c 0%,
+        #0b101a 65%,
+        #21190f 100%
+    );
 }
+
+/* TRANSIÇÃO GRADUAL PARA A PRÓXIMA SEÇÃO */
+
+.faq::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 140px;
+
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(93, 59, 25, 0.25) 45%,
+        #352711 100%
+    );
+
+    pointer-events: none;
+}
+
+/* TÍTULO DA FAQ */
 
 .faq-title-wrapper {
     position: relative;
@@ -2977,10 +3022,12 @@ nav a:focus-visible,
     top: -25px;
     left: 50%;
     transform: translateX(-50%);
+
     font-size: 6rem;
     font-weight: 800;
     color: var(--primary-color);
     opacity: 0.12;
+
     letter-spacing: 6px;
     user-select: none;
     pointer-events: none;
@@ -2991,8 +3038,10 @@ nav a:focus-visible,
 .faq-title-wrapper h2 {
     position: relative;
     z-index: 2;
+
     font-size: 2.2rem;
     margin: 0;
+
     color: var(--text-light);
 }
 
@@ -3000,48 +3049,76 @@ nav a:focus-visible,
     color: var(--primary-color);
 }
 
+/* CONTAINER DAS PERGUNTAS */
+
 .faq-container {
+    position: relative;
+    z-index: 2;
+
     max-width: 800px;
     margin: 30px auto 0;
 }
 
+/* CADA PERGUNTA */
+
 .faq-item {
     background-color: var(--bg-card);
+
     margin-bottom: 15px;
     border-radius: var(--radius);
     overflow: hidden;
+
     border: 1px solid var(--border-color);
     border-left: 4px solid var(--primary-color);
-    transition: border-color 0.25s ease;
+
+    transition: border-color 0.25s ease,
+                background-color 0.25s ease;
 }
 
 .faq-item.active {
+    background-color: #121a29;
+
     border-color: rgba(255, 255, 255, 0.16);
     border-left-color: var(--primary-color);
 }
 
+/* BOTÃO DA PERGUNTA */
+
 .faq-question {
     width: 100%;
+
     background: none;
     border: none;
+
     text-align: left;
+
     padding: 20px;
+
+    font-family: inherit;
     font-size: 1.05rem;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.5;
+
     color: var(--text-light);
+
     cursor: pointer;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
 }
 
+/* SÍMBOLO DE ABRIR E FECHAR */
+
 .faq-question::after {
     content: '+';
+
     font-size: 1.4rem;
     line-height: 1;
+
     color: var(--primary-color);
+
     transition: transform 0.3s ease;
     flex-shrink: 0;
 }
@@ -3050,32 +3127,66 @@ nav a:focus-visible,
     transform: rotate(45deg);
 }
 
+/* RESPOSTAS */
+
 .faq-answer {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.4s ease-in-out, padding 0.3s ease;
+
+    transition:
+        max-height 0.4s ease-in-out,
+        padding 0.3s ease;
+
     padding: 0 20px;
+
     color: var(--text-muted);
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .faq-item.active .faq-answer {
     max-height: 1500px;
-    padding: 14px 20px 20px 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+    padding: 14px 20px 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
+
+/* PARÁGRAFOS DAS RESPOSTAS */
 
 .faq-answer p {
     margin-bottom: 12px;
+    font-size: 0.94rem;
 }
 
 .faq-answer p:last-child {
     margin-bottom: 0;
 }
 
+.faq-answer strong {
+    color: #e2c46d;
+    font-weight: 600;
+}
+
+/* ACESSIBILIDADE DO BOTÃO */
+
+.faq-question:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -4px;
+    border-radius: var(--radius);
+}
+
+/* =========================================================
+   TABLETS
+   ========================================================= */
+
 @media (max-width: 768px) {
+
     .faq {
-        padding: 60px 0;
+        padding: 60px 0 105px;
+    }
+
+    .faq::after {
+        height: 110px;
     }
 
     .faq-bg-text {
@@ -3094,1075 +3205,50 @@ nav a:focus-visible,
     }
 
     .faq-item.active .faq-answer {
-        padding: 12px 16px 16px 16px;
+        padding: 12px 16px 16px;
     }
-}
-        /* ==========================================================================
-           13. BOTÃO FLUTUANTE DO WHATSAPP & RODAPÉ
-           ========================================================================== */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background-color: #25d366;
-            color: #ffffff;
-            border-radius: 50px;
-            padding: 12px 22px 12px 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-            z-index: 9999;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.95rem;
-            transition: var(--transition);
-        }
 
-        .whatsapp-float:hover {
-            background-color: #128c7e;
-            transform: translateY(-4px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
-            color: #ffffff;
-        }
-
-        .whatsapp-float svg {
-            width: 26px;
-            height: 26px;
-            fill: #ffffff;
-            flex-shrink: 0;
-        }
-
-        footer.footer {
-            text-align: center;
-            padding: 30px 20px;
-            font-size: 0.9rem;
-            background-color: var(--bg-deep);
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-color);
-        }
-
-        /* ==========================================================================
-           14. RESPONSIVIDADE (CELULARES E TABLETS)
-           ========================================================================== */
-        @media (max-width: 992px) {
-            .hero-content, 
-            .what-is-grid, 
-            .about-grid, 
-            .therapist-grid, 
-            .pricing-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            
-            .hero-text h1 { font-size: 2.2rem; }
-            .steps-grid { grid-template-columns: repeat(2, 1fr); }
-            .therapist-image { max-width: 400px; margin: 0 auto; }
-            .therapist-info { text-align: left; }
-        }
-
-        @media (max-width: 768px) {
-            header .container {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 12px 18px;
-            }
-
-            .steps-grid { grid-template-columns: 1fr; }
-            .hero-highlights-banner { grid-template-columns: 1fr; }
-            .contact-form { padding: 25px 20px; }
-
-            /* Redução das Marcas d'água de fundo para caber no celular */
-            .about-bg-text,
-            .steps-bg-text,
-            .pricing-bg-text,
-            .faq-bg-text {
-                font-size: 3rem;
-               }
-            .about-text {
-                text-align: left;
-            }
-
-            .about-list li {
-                align-items: flex-start;
-            }
-
-            .about-list li::before {
-                margin-top: 2px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .whatsapp-float span { display: none; }
-            .whatsapp-float {
-                padding: 14px;
-                border-radius: 50%;
-                bottom: 20px;
-                right: 20px;
-            }
-            .btn-large { width: 100%; text-align: center; }
-            .hero-text h1 { font-size: 1.75rem; }
-            .about-title-wrapper h2, 
-            .steps-title-wrapper h2, 
-            .pricing-title-wrapper h2, 
-            .faq-title-wrapper h2 {
-                font-size: 1.6rem;
-            }
-        }
-
-/* ==========================================================================
-   15. AJUSTES DE CONSOLIDAÇÃO E ACESSIBILIDADE
-   Mantém a identidade visual original do Método Vibracto.
-   ========================================================================== */
-
-/* Variáveis utilizadas em diferentes seções */
-:root {
-    --shadow-glow: 0 0 22px rgba(212, 175, 55, 0.18);
-}
-
-/* Compatibilidade com as duas estruturas de cabeçalho usadas no HTML */
-.header-container,
-header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-}
-
-/* O cabeçalho precisa ser a referência do menu dropdown */
-header {
-    position: relative;
-}
-
-/* Ação do cabeçalho: o HTML utiliza .header-action */
-.header-action {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-shrink: 0;
-}
-
-/* Menu acessível e funcional em telas menores */
-.menu-toggle {
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 8px;
-    border-radius: 8px;
-}
-
-.menu-toggle:focus-visible,
-nav a:focus-visible,
-.btn:focus-visible,
-.whatsapp-float:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 4px;
-}
-
-/* Hierarquia mais equilibrada no título principal */
-.hero-text h1 {
-    font-size: clamp(2rem, 3.2vw, 2.8rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-}
-
-.hero-text h1 span {
-    font-size: 0.48em;
-    line-height: 1.4;
-    white-space: normal;
-}
-
-/* Evita que imagens ultrapassem seus respectivos blocos */
-.hero-image img,
-.therapist-image img,
-#certificado-destaque {
-    max-width: 100%;
-    height: auto;
-}
-
-/* Animações mais discretas e respeito à preferência por movimento reduzido */
-.btn-gold-neon {
-    animation: none;
-    box-shadow: 0 4px 18px rgba(212, 175, 55, 0.24);
-}
-
-.btn-gold-neon:hover {
-    box-shadow: 0 6px 22px rgba(212, 175, 55, 0.34);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+    .faq-answer p {
+        font-size: 0.92rem;
     }
 }
 
-/* ==========================================================================
-   16. RESPONSIVIDADE CONSOLIDADA
-   ========================================================================== */
+/* =========================================================
+   CELULARES PEQUENOS
+   ========================================================= */
 
-@media (max-width: 991px) {
-    .header-container,
-    header .container {
-        flex-wrap: wrap;
-        gap: 12px;
+@media (max-width: 480px) {
+
+    .faq {
+        padding: 55px 0 95px;
     }
 
-    .header-top {
-        width: 100%;
-        justify-content: space-between;
+    .faq::after {
+        height: 100px;
     }
 
-    .menu-toggle {
-        display: flex;
-    }
-
-    /* A navegação fica recolhida até o botão ser acionado */
-    header nav {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 1100;
-        display: none;
-        width: 100%;
-        padding: 12px 20px 20px;
-        background: rgba(5, 7, 12, 0.98);
-        border-bottom: 1px solid var(--border-color);
-        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    header nav.active {
-        display: block;
-    }
-
-    header nav ul {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-    }
-
-    header nav li {
-        width: 100%;
-        text-align: center;
-    }
-
-    header nav a {
-        display: block;
-        padding: 12px 10px;
-    }
-
-    header nav a::after {
-        display: none;
-    }
-
-    .header-action {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .hero-content {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    .hero-text {
-        max-width: 760px;
-        padding-bottom: 0;
-    }
-
-    .hero-image {
-        justify-content: center;
-        width: 100%;
-        margin-top: 24px;
-    }
-
-    .hero-image img {
-        max-width: 360px;
-    }
-
-    .about-grid,
-    .therapist-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .therapist-grid {
-        gap: 32px;
-    }
-
-    .therapist-image {
-        max-width: 420px;
-        margin: 0 auto;
-    }
-
-    .therapist-info {
-        text-align: left;
-    }
-
-    .pricing-grid {
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    }
-}
-
-@media (max-width: 768px) {
-    .hero {
-        padding-top: 56px;
-    }
-
-    .hero-text h1 {
-        font-size: clamp(1.9rem, 6vw, 2.4rem);
-    }
-
-    .hero-text h1 span {
-        font-size: 0.52em;
-    }
-
-    .hero-text p {
-        font-size: 1rem;
-    }
-
-    .hero-highlights-banner {
-        grid-template-columns: 1fr;
-        padding: 22px;
-    }
-
-    .steps-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .about-bg-text,
-    .steps-bg-text,
-    .pricing-bg-text,
     .faq-bg-text {
-        font-size: clamp(2.4rem, 8vw, 3.2rem);
+        font-size: 3rem;
         letter-spacing: 2px;
     }
 
-    .about-text {
-        text-align: left;
-    }
-
-    .about-list li {
-        align-items: flex-start;
-    }
-
-    .about-list li::before {
-        margin-top: 2px;
-    }
-
-    .contact-form {
-        padding: 25px 20px;
-    }
-
-    .pricing-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .pricing-item {
-        width: 100%;
-    }
-}
-
-@media (max-width: 480px) {
-    .logo img {
-        max-height: 68px;
-    }
-
-    .hero {
-        padding-top: 42px;
-    }
-
-    .hero-text h1 {
-        font-size: 1.8rem;
-    }
-
-    .hero-text h1 span {
-        font-size: 0.55em;
-    }
-
-    .hero-image img {
-        max-width: 310px;
-    }
-
-    .steps-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-title-wrapper h2,
-    .steps-title-wrapper h2,
-    .pricing-title-wrapper h2,
     .faq-title-wrapper h2 {
         font-size: 1.6rem;
     }
 
-    .whatsapp-float {
-        right: 16px;
-        bottom: 16px;
-        padding: 14px;
-        border-radius: 50%;
-    }
-
-    .whatsapp-float span {
-        display: none;
-    }
-
-    .btn-large {
-        width: 100%;
-        text-align: center;
-    }
-}
-
-/* ==========================================================================
-   17. AJUSTE DEFINITIVO DO HERO — MÉTODO VIBRACTO
-   Corrige proporções, tipografia e distribuição dos elementos
-   ========================================================================== */
-
-/* Estrutura principal */
-.hero {
-    padding: 44px 0 30px;
-    background:
-        radial-gradient(
-            ellipse at 78% 40%,
-            rgba(212, 175, 55, 0.11),
-            transparent 43%
-        ),
-        #05070c;
-    overflow: hidden;
-}
-
-/* Distribuição entre texto e fotografia */
-.hero-content {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 36px;
-    margin-bottom: 22px;
-}
-
-/* Coluna de texto */
-.hero-text {
-    flex: 1.12;
-    max-width: 620px;
-    padding: 0;
-    text-align: left;
-}
-
-/* Texto superior */
-.hero-text .hero-eyebrow {
-    color: #c5a64b;
-    font-size: 0.82rem;
-    line-height: 1.5;
-    margin-bottom: 18px;
-}
-
-/* Título principal */
-.hero-text h1 {
-    color: #f7f7f8;
-    font-size: clamp(2.15rem, 3.3vw, 3rem);
-    line-height: 1.16;
-    letter-spacing: -1px;
-    font-weight: 800;
-    margin-bottom: 16px;
-}
-
-/* Destaque dourado integrado ao título */
-.hero-text h1 .hero-title-highlight {
-    display: inline;
-    color: var(--primary-color);
-    font-size: inherit;
-    font-weight: 800;
-    white-space: normal;
-    margin: 0;
-}
-
-/* Subtítulo */
-.hero-text .hero-subtitle {
-    font-size: 1.15rem;
-    line-height: 1.4;
-    margin-bottom: 10px;
-    color: #ffffff;
-}
-
-/* Textos descritivos */
-.hero-text p:not(.hero-eyebrow) {
-    color: var(--text-muted);
-    font-size: 0.96rem;
-    line-height: 1.6;
-    margin-bottom: 13px;
-    max-width: 590px;
-}
-
-/* Botão principal */
-.hero-text .hero-cta {
-    margin-top: 8px;
-    padding: 15px 25px;
-    min-height: 52px;
-    font-size: 0.88rem;
-}
-
-/* Preço */
-.hero-text .hero-price {
-    margin-top: 15px;
-    padding: 8px 17px;
-    font-size: 0.9rem;
-}
-
-.hero-text .hero-price strong {
-    font-size: 1.15rem;
-}
-
-/* Coluna da fotografia */
-.hero-image {
-    flex: 0.88;
-    min-width: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0;
-}
-
-/* Proporção e enquadramento da fotografia */
-.hero-image img {
-    width: 100%;
-    max-width: 430px;
-    max-height: 500px;
-    height: auto;
-    object-fit: contain;
-    object-position: center bottom;
-    display: block;
-    border: none;
-    box-shadow: none;
-}
-
-/* Banner de destaques */
-.hero-highlights-banner {
-    margin-top: 10px;
-    padding: 20px 22px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-}
-
-/* ==========================================================================
-   TABLETS
-   ========================================================================== */
-
-@media (max-width: 991px) {
-
-    .hero {
-        padding: 42px 0 28px;
-    }
-
-    .hero-content {
-        flex-direction: column;
-        align-items: center;
-        gap: 22px;
-        text-align: center;
-    }
-
-    .hero-text {
-        width: 100%;
-        max-width: 720px;
-        text-align: center;
-    }
-
-    .hero-text h1 {
-        font-size: clamp(2rem, 5vw, 2.7rem);
-    }
-
-    .hero-text p:not(.hero-eyebrow) {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .hero-image {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .hero-image img {
-        max-width: 350px;
-        max-height: 400px;
-    }
-
-    .hero-highlights-banner {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* ==========================================================================
-   CELULARES
-   ========================================================================== */
-
-@media (max-width: 600px) {
-
-    .hero {
-        padding: 30px 0 24px;
-    }
-
-    .hero-content {
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-}
-
-    .hero-text .hero-eyebrow {
-        font-size: 0.72rem;
-        margin-bottom: 14px;
-    }
-
-    .hero-text h1 {
-        font-size: clamp(1.8rem, 7.5vw, 2.3rem);
-        line-height: 1.18;
-    }
-
-    .hero-text .hero-subtitle {
-        font-size: 1.02rem;
-    }
-
-    .hero-text p:not(.hero-eyebrow) {
-        font-size: 0.92rem;
-    }
-
-    .hero-image img {
-        max-width: 300px;
-        max-height: 340px;
-    }
-
-    .hero-highlights-banner {
-        grid-template-columns: 1fr;
-        padding: 18px;
-        gap: 15px;
-    }
-}
-
-
-/* ==========================================================================
-   AJUSTE FINAL — ALINHAMENTO DA FOTO COM O BANNER
-   ========================================================================== */
-
-@media (min-width: 993px) {
-    .hero-image {
-        transform: translateY(130px);
-    }
-}
-
-@media (max-width: 992px) {
-    .hero-image {
-        transform: none;
-    }
-}
-
-
-/* =====================================
-   MÉTODO VIBRACTO
-===================================== */
-
-.metodo-vibracto {
-    position: relative;
-    padding: 95px 20px;
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            rgba(212, 175, 55, 0.09),
-            transparent 65%
-        ),
-        linear-gradient(
-            180deg,
-            #080b12 0%,
-            #0d1322 50%,
-            #080b12 100%
-        );
-    overflow: hidden;
-    border-top: 1px solid rgba(212, 175, 55, 0.15);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
-}
-
-.vibracto-content {
-    max-width: 850px;
-    margin: 0 auto;
-    text-align: center;
-    position: relative;
-    z-index: 2;
-}
-
-.vibracto-label {
-    display: inline-block;
-    color: #d4af37;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 22px;
-}
-
-.vibracto-content h2 {
-    color: #ffffff;
-    font-size: clamp(28px, 4vw, 42px);
-    font-weight: 700;
-    line-height: 1.25;
-    margin-bottom: 18px;
-}
-
-.vibracto-content h2 span {
-    color: #d4af37;
-}
-
-.vibracto-content h3 {
-    color: #e8e2d2;
-    font-size: clamp(19px, 2.5vw, 25px);
-    font-weight: 400;
-    font-style: italic;
-    margin-bottom: 25px;
-}
-
-.vibracto-divider {
-    width: 75px;
-    height: 2px;
-    background: #d4af37;
-    margin: 0 auto 32px;
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
-}
-
-.vibracto-content p {
-    color: #c5c9d2;
-    font-size: 16px;
-    line-height: 1.9;
-    margin-bottom: 20px;
-    text-align: center;
-}
-
-.vibracto-content p strong {
-    color: #e2c46d;
-    font-weight: 600;
-}
-
-.vibracto-signature {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 38px 0 25px;
-}
-
-.vibracto-signature span {
-    color: #d4af37;
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    background: rgba(212, 175, 55, 0.06);
-    padding: 10px 18px;
-    border-radius: 30px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    transition: all 0.3s ease;
-}
-
-.vibracto-signature span:hover {
-    background: rgba(212, 175, 55, 0.15);
-    border-color: #d4af37;
-    transform: translateY(-3px);
-}
-
-.vibracto-footer {
-    color: #929baa;
-    font-size: 14px;
-    line-height: 1.7;
-    margin-top: 25px;
-    letter-spacing: 0.4px;
-}
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 600px) {
-
-    .metodo-vibracto {
-        padding: 70px 20px;
-    }
-
-    .vibracto-content p {
-        font-size: 15px;
-        line-height: 1.8;
-    }
-
-    .vibracto-signature {
-        gap: 8px;
-        margin-top: 30px;
-    }
-
-    .vibracto-signature span {
-        font-size: 12px;
-        padding: 9px 13px;
-    }
-
-}
-
-/* ÚLTIMA REGRA DO CSS ANTIGO */
-
-@media (max-width: 480px) {
-    /* estilos existentes */
-}
-
-
-/* =========================================
-   ENCERRAMENTO - MÉTODO VIBRACTO
-   IDENTIDADE BRONZE E DOURADO
-========================================= */
-
-.vibracto-final-cta {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    min-height: 490px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 100px 20px 95px;
-
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(130, 76, 35, 0.38),
-            transparent 65%
-        ),
-        linear-gradient(
-            125deg,
-            #392711 0%,
-            #493018 48%,
-            #35230f 100%
-        );
-
-    border-top: 1px solid rgba(212, 175, 55, 0.22);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
-}
-
-.vibracto-final-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-
-    background:
-        radial-gradient(
-            circle at 50% 50%,
-            rgba(212, 175, 55, 0.09),
-            transparent 55%
-        );
-}
-
-.vibracto-final-content {
-    position: relative;
-    z-index: 2;
-    max-width: 850px;
-    margin: 0 auto;
-}
-
-/* IDENTIFICAÇÃO SUPERIOR */
-
-.vibracto-final-eyebrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-
-    color: #d9b65b;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 4px;
-    margin-bottom: 34px;
-}
-
-.vibracto-final-eyebrow span {
-    display: block;
-    width: 65px;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #c9a34a
-    );
-}
-
-.vibracto-final-eyebrow span:last-child {
-    transform: rotate(180deg);
-}
-
-/* TÍTULO */
-
-.vibracto-final-cta h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    color: #f5ead5;
-    font-size: clamp(34px, 5vw, 52px);
-    font-weight: 400;
-    line-height: 1.22;
-    letter-spacing: 0.3px;
-    margin: 0 auto 22px;
-}
-
-.vibracto-final-cta h2 span {
-    display: block;
-    color: #e2c783;
-}
-
-/* TEXTOS */
-
-.vibracto-final-description {
-    max-width: 610px;
-    margin: 0 auto 18px;
-
-    color: #e7ddcd;
-    font-size: 15px;
-    line-height: 1.9;
-    font-weight: 400;
-}
-
-.vibracto-final-highlight {
-    color: #d9c39b;
-    font-size: 13px;
-    line-height: 1.8;
-    margin: 0 auto 38px;
-}
-
-/* BOTÕES */
-
-.vibracto-final-buttons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.vibracto-final-primary,
-.vibracto-final-secondary {
-    min-height: 56px;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-
-    padding: 15px 30px;
-    border-radius: 50px;
-    text-decoration: none;
-
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1px;
-
-    transition: all 0.3s ease;
-}
-
-.vibracto-final-primary {
-    color: #2d1d0c;
-
-    background: linear-gradient(
-        110deg,
-        #f0d17b,
-        #c99c36
-    );
-
-    box-shadow:
-        0 7px 25px rgba(0, 0, 0, 0.18),
-        0 0 20px rgba(212, 175, 55, 0.13);
-}
-
-.vibracto-final-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
-}
-
-.vibracto-final-primary span {
-    font-size: 19px;
-}
-
-.vibracto-final-secondary {
-    color: #f0d58c;
-    background: rgba(0, 0, 0, 0.12);
-    border: 1px solid rgba(225, 190, 105, 0.8);
-}
-
-.vibracto-final-secondary:hover {
-    background: rgba(212, 175, 55, 0.12);
-    transform: translateY(-3px);
-}
-
-/* ASSINATURA */
-
-.vibracto-final-signature {
-    margin-top: 48px;
-    color: rgba(231, 203, 143, 0.8);
-    font-size: 9px;
-    letter-spacing: 2.5px;
-    line-height: 2;
-}
-
-.vibracto-final-signature span {
-    color: #d4af37;
-    padding: 0 5px;
-}
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 650px) {
-
-    .vibracto-final-cta {
-        min-height: auto;
-        padding: 75px 22px 65px;
-    }
-
-    .vibracto-final-eyebrow {
-        font-size: 9px;
-        letter-spacing: 2.5px;
+    .faq-question {
+        padding: 15px;
+        font-size: 0.94rem;
         gap: 10px;
-        margin-bottom: 28px;
     }
 
-    .vibracto-final-eyebrow span {
-        width: 35px;
+    .faq-answer {
+        line-height: 1.65;
     }
 
-    .vibracto-final-cta h2 {
-        font-size: 34px;
-        line-height: 1.25;
-    }
-
-    .vibracto-final-description {
-        font-size: 14px;
-    }
-
-    .vibracto-final-highlight {
-        font-size: 12px;
-        margin-bottom: 30px;
-    }
-
-    .vibracto-final-buttons {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .vibracto-final-primary,
-    .vibracto-final-secondary {
-        width: 100%;
-        min-height: 53px;
-        padding: 13px 18px;
-        font-size: 11px;
-    }
-
-    .vibracto-final-signature {
-        margin-top: 35px;
-        font-size: 8px;
-        letter-spacing: 1.3px;
+    .faq-answer p {
+        font-size: 0.9rem;
     }
 
 }
+
