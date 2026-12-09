@@ -29,10 +29,27 @@
     /* Animações */
     --transition: all 0.3s ease;
 
-    /* Fonte */
-    --font-primary: 'Montserrat', sans-serif;
+    /* Fontes */
+    --font-primary: 'Montserrat', sans-serif;   /* Textos */
+    --font-heading: 'Playfair Display', serif; /* Títulos */
 }
 
+body {
+    font-family: var(--font-primary);
+    color: var(--text-light);
+    background-color: var(--bg-deep);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
 /* ==========================================================================
    2. RESET GLOBAL
    ========================================================================== */
