@@ -565,6 +565,48 @@ nav a:hover::after {
     object-fit: contain;
 }
 
+/* --- COLE A PARTIR DAQUI --- */
+.hero-cta {
+    margin-bottom: 14px;
+}
+
+.hero-service-note {
+    margin: 0 0 10px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2px;
+}
+
+.hero-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+.hero-price-separator {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.hero-price strong {
+    color: var(--primary-color);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.hero-image-glow {
+    position: absolute;
+    inset: 15% 10% 5%;
+    background: radial-gradient(
+        circle,
+        rgba(212, 175, 55, 0.16) 0%,
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: -1;
+}
 /* ==========================================================================
    8. SEÇÃO PROBLEMAS & IDENTIFICAÇÃO
    ========================================================================== */
