@@ -2163,3 +2163,41 @@ a:focus-visible {
     color: var(--gold-light) !important;
     text-shadow: 0 0 18px rgba(212, 175, 55, 0.12);
 }
+/* Linha dourada editorial entre blocos / acima dos títulos */
+.gold-block-divider {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto 18px auto;
+  padding: 0 16px;
+}
+
+.gold-block-divider::before,
+.gold-block-divider::after {
+  content: "" !important;
+  display: block !important;
+  flex: 1 1 0 !important;
+  min-width: 48px;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0) 0%,
+    rgba(212, 175, 55, 0.88) 50%,
+    rgba(212, 175, 55, 0) 100%
+  ) !important;
+}
+
+.gold-block-divider span {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #e5c158;
+  white-space: nowrap;
+}
