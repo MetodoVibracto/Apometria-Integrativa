@@ -1394,6 +1394,171 @@ nav a:hover::after {
   margin-bottom: 0;
 }
 
+.vibracto-section {
+  position: relative;
+  width: 100%;
+  padding: 96px 24px;
+  color: #e8e1d9;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #211524;
+  background-image: 
+    radial-gradient(ellipse 65% 55% at 50% 42%, rgba(92, 62, 32, 0.55) 0%, rgba(45, 29, 44, 0.2) 55%, rgba(28, 17, 32, 0.95) 100%),
+    linear-gradient(180deg, #231528 0%, #2b1e23 50%, #1f1323 100%);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.vibracto-section *, 
+.vibracto-section *::before, 
+.vibracto-section *::after {
+  box-sizing: border-box;
+}
+
+.vibracto-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* Cabeçalho */
+.vibracto-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.vibracto-eyebrow-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.vibracto-line {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(203, 155, 78, 0.55) 50%, transparent 100%);
+}
+
+.vibracto-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #cb9b4e;
+  white-space: nowrap;
+}
+
+.vibracto-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f4efe8;
+  margin: 0;
+  line-height: 1.15;
+}
+
+/* Grid de 2 Colunas */
+.vibracto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 64px;
+  align-items: start;
+}
+
+/* Coluna Esquerda */
+.vibracto-col-left p {
+  font-size: 1.02rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: #dfd8cf;
+  margin: 0 0 22px 0;
+}
+
+.vibracto-col-left p:last-child {
+  margin-bottom: 0;
+}
+
+.vibracto-col-left strong {
+  font-weight: 500;
+  color: #f4efe8;
+}
+
+.vibracto-gold {
+  color: #d4a353;
+  font-weight: 400;
+}
+
+.vibracto-italic {
+  font-style: italic;
+  color: #cbbba8;
+}
+
+/* Coluna Direita */
+.vibracto-subtitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #cb9b4e;
+  margin: 0 0 24px 0;
+  line-height: 1.25;
+}
+
+.vibracto-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vibracto-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #e4ddd4;
+}
+
+/* Marcador em formato de losango dourado */
+.vibracto-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  background-color: #cb9b4e;
+  transform: rotate(45deg);
+}
+
+/* Responsividade (Celulares e Tablets) */
+@media (max-width: 860px) {
+  .vibracto-section {
+    padding: 68px 20px;
+  }
+
+  .vibracto-header {
+    margin-bottom: 44px;
+  }
+
+  .vibracto-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .vibracto-line {
+    max-width: 90px;
+  }
+}
+
 /* ==========================================================================
            13. BOTÃO FLUTUANTE DO WHATSAPP & RODAPÉ
            ========================================================================== */
