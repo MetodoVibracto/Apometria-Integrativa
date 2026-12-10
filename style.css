@@ -995,50 +995,49 @@ nav a:hover::after {
             align-items: center;
         }
 
-        #certificado-destaque {
-            max-width: 250px;
-            width: 50%;
-            height: auto;
-            border-radius: 12px;
-            border: 1px solid rgba(226, 176, 55, 0.3);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-            display: block;
-            margin: 0 auto;
-        }
+       #certificado-destaque {
+    max-width: 250px !important;
+    width: 100% !important;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(226, 176, 55, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    display: block;
+    margin: 0 auto;
+}
 
-        /* Carrossel de Miniaturas dos Certificados */
-        .carousel-container {
-            width: 100%;
-            max-width: 350px;
-            margin-top: 15px;
-            overflow-x: auto;
-            scroll-behavior: smooth;
-        }
+.carousel-container {
+    width: 100%;
+    max-width: 350px;
+    margin: 15px auto 0 auto;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
 
-        .carousel-container::-webkit-scrollbar {
-            display: none;
-        }
+.carousel-container::-webkit-scrollbar {
+    display: none;
+}
 
-        .carousel-track {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-        }
+.carousel-track {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
 
-        .carousel-track img {
-            width: 40px;
-            height: 40px;
-            object-fit: cover;
-            border-radius: 6px;
-            border: 1px solid rgba(226, 176, 55, 0.3);
-            cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
+.carousel-track img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(226, 176, 55, 0.3);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
 
-        .carousel-track img:hover {
-            transform: scale(1.1);
-            border-color: rgba(226, 176, 55, 0.8);
-        }
+.carousel-track img:hover {
+    transform: scale(1.1);
+    border-color: rgba(226, 176, 55, 0.8);
+}
 
         /* Coluna de Texto */
         .therapist-info p {
