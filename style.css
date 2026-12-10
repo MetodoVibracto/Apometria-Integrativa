@@ -1946,7 +1946,15 @@ nav a:focus-visible,
     overflow: hidden;
 }
 
+.hero-vibracto .container,
+.hero-vibracto-content,
+.hero-vibracto-text {
+    max-width: 100%;
+    min-width: 0;
+}
+
 .hero-vibracto-content {
+    display: flex;
     align-items: center;
     gap: clamp(28px, 4vw, 64px);
     min-height: 490px;
@@ -1956,7 +1964,7 @@ nav a:focus-visible,
 .hero-vibracto-text {
     position: relative;
     z-index: 2;
-    flex: 1.08;
+    flex: 1 1 55%;
     max-width: 650px;
     padding: 12px 0 24px;
 }
@@ -1968,15 +1976,19 @@ nav a:focus-visible,
     font-weight: 700;
     letter-spacing: 1.4px;
     text-transform: uppercase;
+    overflow-wrap: break-word;
 }
 
 .hero-vibracto-text h1 {
+    max-width: 100%;
     margin: 0 0 18px;
     color: #f7f7f8;
-    font-size: clamp(2.25rem, 4vw, 3.55rem);
-    line-height: 1.12;
-    letter-spacing: -1.5px;
+    font-size: clamp(1.9rem, 3.8vw, 3.55rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     font-weight: 800;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
 }
 
 .hero-vibracto-text h1 .hero-title-highlight {
@@ -1994,6 +2006,7 @@ nav a:focus-visible,
     color: #b9c0cc;
     font-size: 1.04rem;
     line-height: 1.7;
+    overflow-wrap: break-word;
 }
 
 .hero-benefits {
@@ -2001,18 +2014,21 @@ nav a:focus-visible,
     align-items: stretch;
     gap: 0;
     margin: 24px 0 26px;
+    min-width: 0;
 }
 
 .hero-benefit {
     display: flex;
     align-items: center;
     gap: 10px;
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
     padding: 0 14px;
     color: #f0f0f2;
     font-size: 0.78rem;
     font-weight: 600;
     line-height: 1.45;
+    overflow-wrap: break-word;
 }
 
 .hero-benefit:first-child { padding-left: 0; }
@@ -2048,6 +2064,7 @@ nav a:focus-visible,
 
 .hero-price {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     margin-top: 12px;
@@ -2057,6 +2074,7 @@ nav a:focus-visible,
     background: transparent;
     color: var(--text-muted);
     font-size: 0.95rem;
+    max-width: 100%;
 }
 
 .hero-price strong {
@@ -2073,6 +2091,7 @@ nav a:focus-visible,
     position: relative;
     flex: 0.92;
     align-self: stretch;
+    display: flex;
     align-items: flex-end;
     justify-content: center;
     min-width: 0;
@@ -2105,6 +2124,7 @@ nav a:focus-visible,
 .hero-vibracto .hero-highlights-banner {
     position: relative;
     z-index: 3;
+    display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
     margin-top: 0;
@@ -2113,11 +2133,77 @@ nav a:focus-visible,
     border-color: rgba(212, 175, 55, 0.24);
 }
 
-.hero-vibracto .highlight-item { gap: 11px; }
-.hero-vibracto .icon-circle { color: var(--primary-color); font-size: 1.15rem; }
-.hero-vibracto .highlight-text h4 { color: #f4f4f6; font-size: 0.78rem; margin-bottom: 2px; }
-.hero-vibracto .highlight-text p { color: #9da8b8; font-size: 0.68rem; margin: 0; }
+.hero-vibracto .highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
 
+.hero-vibracto .highlight-text { min-width: 0; }
+.hero-vibracto .icon-circle { color: var(--primary-color); font-size: 1.15rem; }
+.hero-vibracto .highlight-text h4 { color: #f4f4f6; font-size: 0.78rem; margin-bottom: 2px; overflow-wrap: break-word; }
+.hero-vibracto .highlight-text p { color: #9da8b8; font-size: 0.68rem; margin: 0; overflow-wrap: break-word; }
+
+@media (max-width: 991px) {
+    .hero-vibracto-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        min-height: auto;
+        gap: 24px;
+    }
+
+    .hero-vibracto-text {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .hero-benefits {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin: 20px 0 24px;
+    }
+
+    .hero-benefit {
+        padding: 0;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .hero-benefit + .hero-benefit {
+        border-left: none;
+        border-top: 1px solid rgba(212, 175, 55, 0.25);
+        padding-top: 12px;
+    }
+
+    .hero-cta {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hero-price {
+        justify-content: center;
+    }
+
+    .hero-vibracto-image {
+        width: 100%;
+        margin: 12px 0 0;
+    }
+
+    .hero-vibracto-image img {
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .hero-vibracto .hero-highlights-banner {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 20px;
+    }
+}
 /* ==========================================================================
    SEÇÃO: O QUE É O MÉTODO VIBRACTO
    ========================================================================== */
