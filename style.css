@@ -316,12 +316,12 @@ nav a:hover::after {
            7. SEÇÃO HERO
            ========================================================================== */
 
-/* Seção Hero com background original */
+/* Seção Hero com background e espaçamento equilibrados */
 .hero {
-    padding: 90px 0 0;
+    padding: 72px 0 32px;
     background: radial-gradient(
         circle at top right,
-        rgba(212,175,55,0.10),
+        rgba(212, 175, 55, 0.12),
         transparent 60%
     ), var(--bg-deep);
     position: relative;
@@ -331,38 +331,37 @@ nav a:hover::after {
 /* Container do Hero */
 .hero-content {
     display: flex;
-    align-items: flex-end; /* Alinha o texto e a base da foto */
+    align-items: center;
     justify-content: space-between;
     gap: 40px;
-    margin-bottom: 0;
+    margin-bottom: 36px;
 }
 
 /* Coluna de Texto */
 .hero-text {
     flex: 1;
     max-width: 580px;
-    padding-bottom: 30px; /* Eleva o conteúdo para não colar no banner */
+    padding-bottom: 0;
 }
 
 .hero-text h1 {
-    font-size: 1.5rem;
-    line-height: 1.25;
+    font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+    line-height: 1.22;
     margin-bottom: 16px;
 }
 
 .hero-text h1 span {
     color: var(--primary-color);
-    font-size: 0.50em;
+    font-size: 0.65em;
     font-weight: 600;
     display: block;
-    margin-top: 10px;
-    white-space: nowrap;
+    margin-top: 8px;
 }
 
 .hero-text p {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: var(--text-muted);
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
 /* Coluna da Imagem */
@@ -370,8 +369,8 @@ nav a:hover::after {
     flex: 1;
     display: flex;
     justify-content: flex-end;
-    align-items: flex-end;
-    margin-bottom: -5px;
+    align-items: center;
+    margin-bottom: 0;
 }
 
 /* Ajuste na Imagem do Terapeuta */
