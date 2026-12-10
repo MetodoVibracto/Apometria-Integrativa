@@ -1951,13 +1951,14 @@ nav a:focus-visible,
 }
 
 .hero-price strong {
-    color: #e2b037;
-    font-size: 1.3rem;
+    color: var(--primary-color);
+    font-size: 1.05rem;
     font-weight: 700;
 }
 
-.hero-price-separator { color: var(--primary-color); }
-
+.hero-price-separator {
+    color: var(--primary-color);
+}
 .hero-vibracto-image {
     position: relative;
     flex: 0.92;
