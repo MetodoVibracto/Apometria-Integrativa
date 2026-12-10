@@ -991,8 +991,8 @@ nav a:hover::after {
         }
 
         #certificado-destaque {
-            max-width: 250px;
-            width: 100%;
+            max-width: 300px;
+            width: 50%;
             height: auto;
             border-radius: 12px;
             border: 1px solid rgba(226, 176, 55, 0.3);
@@ -1573,8 +1573,7 @@ nav a:focus-visible,
 
 /* Evita que imagens ultrapassem seus respectivos blocos */
 .hero-image img,
-.therapist-image img,
-#certificado-destaque {
+.therapist-image img {
     max-width: 100%;
     height: auto;
 }
