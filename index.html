@@ -447,94 +447,45 @@
 </section>
 
 <!-- Subseção de Formação e Certificados -->
-<section class="formacao-section">
+<section class="formacao-section" id="formacao">
   <div class="container">
-    <div class="therapist-grid">
+    <div class="formacao-intro">
+      <div class="gold-block-divider"><span>FORMAÇÃO</span></div>
+      <h2 style="margin-top: 10px;">Fundamentação teórica e prática técnica.</h2>
+      <p>Um trabalho construído com dedicação, estudo formal e conhecimento constante ao longo de minha trajetória.</p>
+      <p>Minha formação reúne Apometria, Reiki (Nível Mestre), terapia vibracional e emocional.</p>
+    </div>
 
-      <!-- Coluna Esquerda: Informações de Formação -->
-      <div class="therapist-info">
-        <div class="gold-block-divider"><span>FORMAÇÃO</span></div>
-        <h2 style="margin-top: 10px;">Fundamentação teórica e prática técnica.</h2>
-        <p>Um trabalho construído com dedicação, estudo formal e conhecimento constante ao longo de minha trajetória.</p>
-        <p>Minha formação reúne Apometria, Reiki (Nível Mestre), terapia vibracional e emocional.</p>
-      </div>
+    <!-- Faixa centralizada abaixo do texto com respiro lateral -->
+    <div class="certs-showcase-wrapper">
+      <div class="certs-showcase">
+        <div class="certs-header-row">
+          <span class="certs-kicker">FORMAÇÃO E CERTIFICAÇÕES</span>
+          <span class="certs-hint">Clique para ampliar</span>
+        </div>
 
-      <!-- Coluna Direita: Imagem Principal em Destaque + Miniaturas -->
-      <div class="therapist-image">
-        <!-- Certificado Principal em Destaque -->
-        <img id="certificado-destaque" src="certificado1.png" alt="Certificado em Destaque" style="width: 100%; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
-        
-        <!-- Carrossel de Miniaturas -->
-        <div class="carousel-container" style="margin-top: 15px; overflow-x: auto;">
-          <div class="carousel-track" style="display: flex; gap: 10px;">
-            <img class="mini-cert" src="certificado1.png" alt="Certificado 1" onclick="trocarDestaqueManualmente(0)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado2.png" alt="Certificado 2" onclick="trocarDestaqueManualmente(1)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado3.png" alt="Certificado 3" onclick="trocarDestaqueManualmente(2)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado4.png" alt="Certificado 4" onclick="trocarDestaqueManualmente(3)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado5.png" alt="Certificado 5" onclick="trocarDestaqueManualmente(4)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado6.png" alt="Certificado 6" onclick="trocarDestaqueManualmente(5)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado7.png" alt="Certificado 7" onclick="trocarDestaqueManualmente(6)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-            <img class="mini-cert" src="certificado8.png" alt="Certificado 8" onclick="trocarDestaqueManualmente(7)" style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; border-radius: 6px;">
-          </div>
+        <div class="certs-strip">
+          <button type="button" class="cert-card" data-cert-index="0" aria-label="Ampliar Certificado 1">
+            <img src="certificado1.png" alt="Certificado 1">
+          </button>
+
+          <button type="button" class="cert-card" data-cert-index="1" aria-label="Ampliar Certificado 2">
+            <img src="certificado2.png" alt="Certificado 2">
+          </button>
+
+          <button type="button" class="cert-card" data-cert-index="2" aria-label="Ampliar Certificado 3">
+            <img src="certificado3.png" alt="Certificado 3">
+          </button>
+
+          <button type="button" class="cert-card cert-more-card" data-cert-index="3" aria-label="Ver demais certificados">
+            <span>+5 certificados</span>
+            <small>Ver todos</small>
+          </button>
         </div>
       </div>
-
     </div>
   </div>
 </section>
-
-<!-- Script de Controle Automático e Manual dos Certificados -->
-<script>
-  const listaCertificados = [
-    "certificado1.png",
-    "certificado2.png",
-    "certificado3.png",
-    "certificado4.png",
-    "certificado5.png",
-    "certificado6.png",
-    "certificado7.png",
-    "certificado8.png"
-  ];
-
-  let indiceAtual = 0;
-  let temporizadorSlide;
-
-  function atualizarCertificado(index) {
-    const imgDestaque = document.getElementById('certificado-destaque');
-    const miniaturas = document.querySelectorAll('.mini-cert');
-
-    if (imgDestaque) {
-      imgDestaque.src = listaCertificados[index];
-    }
-
-    miniaturas.forEach((mini, i) => {
-      if (i === index) {
-        mini.style.opacity = "1";
-        mini.style.border = "2px solid #D4AF37";
-      } else {
-        mini.style.opacity = "0.6";
-        mini.style.border = "none";
-      }
-    });
-  }
-
-  function proximoSlide() {
-    indiceAtual = (indiceAtual + 1) % listaCertificados.length;
-    atualizarCertificado(indiceAtual);
-  }
-
-  function trocarDestaqueManualmente(index) {
-    indiceAtual = index;
-    atualizarCertificado(indiceAtual);
-    clearInterval(temporizadorSlide);
-    temporizadorSlide = setInterval(proximoSlide, 3500);
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    atualizarCertificado(0);
-    temporizadorSlide = setInterval(proximoSlide, 3500);
-  });
-</script>
         
 <!-- Seção Preços -->
 <section id="precos" class="pricing">
