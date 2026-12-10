@@ -1004,7 +1004,7 @@ nav a:hover::after {
         /* Carrossel de Miniaturas dos Certificados */
         .carousel-container {
             width: 100%;
-            max-width: 350px;
+            max-width: 250px;
             margin-top: 15px;
             overflow-x: auto;
             scroll-behavior: smooth;
