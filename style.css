@@ -983,17 +983,33 @@ nav a:hover::after {
             margin: 0 auto;
         }
 
-        /* Coluna de Imagem da Formação (Certificados — Faixa + Cartão "+X") */
-        .formacao-section .therapist-image {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
+        /* Formação — Texto centralizado + Faixa de Certificados abaixo com respiro */
+        .formacao-intro {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .formacao-intro p {
+            margin-bottom: 18px;
+            line-height: 1.75;
+            color: #cccccc;
+        }
+
+        .formacao-intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .certs-showcase-wrapper {
             width: 100%;
+            max-width: 860px;
+            margin: 36px auto 0;
+            padding: 0 12px;
         }
 
         .certs-showcase {
             width: 100%;
-            padding: 24px;
+            padding: 24px 26px;
             border-radius: 16px;
             background: linear-gradient(180deg, rgba(24, 19, 10, 0.92) 0%, rgba(10, 13, 20, 0.96) 100%);
             border: 1px solid rgba(212, 175, 55, 0.28);
@@ -1025,7 +1041,7 @@ nav a:hover::after {
         .certs-strip {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 12px;
+            gap: 14px;
             align-items: stretch;
         }
 
@@ -1059,14 +1075,14 @@ nav a:hover::after {
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 3px;
+            gap: 4px;
             background: rgba(212, 175, 55, 0.06);
             border: 1px dashed rgba(212, 175, 55, 0.6);
             color: #f0cf75;
         }
 
         .cert-more-card span {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 700;
         }
 
@@ -1075,7 +1091,74 @@ nav a:hover::after {
             color: var(--text-muted, #a0aec0);
         }
 
+        /* Modal / Lightbox para ampliar certificados */
+        .cert-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .cert-lightbox.is-open {
+            display: flex;
+        }
+
+        .cert-lightbox-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 7, 12, 0.85);
+            backdrop-filter: blur(6px);
+        }
+
+        .cert-lightbox-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            width: 100%;
+            background: #111827;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .cert-lightbox-content img {
+            max-width: 100%;
+            max-height: 72vh;
+            border-radius: 8px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .cert-lightbox-content p {
+            margin: 12px 0 0;
+            color: #f6e7b2;
+            font-weight: 600;
+        }
+
+        .cert-lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: #05070c;
+            color: #f6e7b2;
+            cursor: pointer;
+        }
+
         @media (max-width: 600px) {
+            .certs-showcase-wrapper {
+                padding: 0 8px;
+                margin-top: 28px;
+            }
+
             .certs-showcase {
                 padding: 18px;
             }
@@ -1083,24 +1166,6 @@ nav a:hover::after {
             .certs-strip {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 10px;
-            }
-        }
-
-        /* Coluna de Texto */
-        .therapist-info p {
-            margin-bottom: 22px;
-            line-height: 1.7;
-            color: #cccccc;
-        }
-
-        .therapist-info p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Responsividade para Celulares */
-        @media (max-width: 992px) {
-            .therapist-grid {
-                grid-template-columns: 1fr;
             }
         }
 
