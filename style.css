@@ -1686,6 +1686,7 @@ nav a:hover::after {
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--primary-color, #d4af37);
+    text-decoration: none;
     transition: opacity 0.25s ease;
 }
 
@@ -1693,16 +1694,13 @@ nav a:hover::after {
     opacity: 0.8;
 }
 
+.footer-handle:focus-visible {
+    outline: 2px solid var(--primary-color, #d4af37);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
 @media (max-width: 640px) {
-    .cta-final-section.divider-gold {
-        padding: 72px 0 68px;
-    }
-
-    .cta-final-actions .btn {
-        width: 100%;
-        max-width: 340px;
-    }
-
     .footer-content {
         flex-direction: column;
         text-align: center;
