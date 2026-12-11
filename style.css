@@ -35,7 +35,7 @@
 }
 
 /* ==========================================================================
-   2. RESET GLOBAL
+2. RESET GLOBAL
    ========================================================================== */
 
 * {
@@ -327,6 +327,7 @@ nav a:hover::after {
     transition: var(--transition);
 }
 
+/* Seção 6: ajuste no @media (max-width: 991px) */
 @media (max-width: 991px) {
     header .container {
         flex-direction: column;
@@ -342,14 +343,34 @@ nav a:hover::after {
         display: flex;
     }
 
-    .btn-header {
-        margin-top: 15px;
+    /* Esconde a lista horizontal padrão no celular (e mostra quando tiver a classe .active ou .open) */
+    nav {
+        display: none;
         width: 100%;
-        max-width: 280px;
-        text-align: center;
+        margin-top: 14px;
+    }
+
+    nav.active,
+    nav.open {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+    }
+
+    /* Mantém o botão do cabeçalho no mesmo padrão dos outros botões */
+    .btn-header {
+        margin-top: 14px;
+        width: auto;
+        max-width: none;
+        padding: 10px 20px;
+        min-height: 40px;
+        font-size: 0.82rem;
     }
 }
-
 /* ==========================================================================
    7. HERO — MÉTODO VIBRACTO (DESKTOP + MOBILE RESPONSIVO)
    ========================================================================== */
