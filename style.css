@@ -2062,11 +2062,14 @@ nav a:hover::after {
     flex-wrap: wrap;
 }
 
+/* Botão principal: mais compacto e com espaço acima dele */
 .btn-whatsapp-group {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 20px;
+    margin-top: 24px;        /* Afasta o botão do texto acima */
+    padding: 10px 20px;      /* Diminui altura (10px) e largura (20px) */
+    font-size: 13px;         /* Texto um pouco menor para acompanhar o tamanho */
     border-radius: var(--radius);
     font-weight: 700;
     text-decoration: none;
@@ -2082,6 +2085,29 @@ nav a:hover::after {
     box-shadow: var(--shadow-gold);
 }
 
+/* Botão da comunidade: mesma altura, largura e borda do botão principal */
+.btn-comunidade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;        /* Espaço entre os dois botões */
+    padding: 10px 20px;      /* Mesmo padding para manter o mesmo tamanho */
+    min-width: 210px;        /* Opcional: deixa ambos com a mesma largura exata */
+    font-size: 13px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition);
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-comunidade:hover {
+    background-color: var(--primary-color);
+    color: #0d1322;
+    box-shadow: var(--shadow-gold);
+}
 /* ==========================================================================
    17. CONTATO & FAQ
    ========================================================================== */
