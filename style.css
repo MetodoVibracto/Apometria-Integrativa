@@ -352,9 +352,9 @@ nav a:hover::after {
 
 .hero.hero-vibracto {
     position: relative;
-    padding: 64px 0 56px;
+    padding: 56px 0 52px;
     background:
-        radial-gradient(circle at 72% 42%, rgba(212, 175, 55, 0.14) 0%, rgba(15, 23, 42, 0.45) 42%, transparent 72%),
+        radial-gradient(circle at 74% 46%, rgba(212, 175, 55, 0.16) 0%, rgba(15, 23, 42, 0.45) 42%, transparent 72%),
         linear-gradient(180deg, #070b14 0%, #0b1220 58%, #060911 100%);
     overflow: hidden;
 }
@@ -363,15 +363,15 @@ nav a:hover::after {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 36px;
+    gap: 32px;
     position: relative;
     z-index: 2;
 }
 
 .hero-vibracto-text {
-    flex: 1 1 56%;
-    max-width: 610px;
-    padding-bottom: 38px;
+    flex: 1 1 58%;
+    max-width: 650px;
+    padding-bottom: 34px;
 }
 
 .hero-eyebrow {
@@ -384,9 +384,9 @@ nav a:hover::after {
 }
 
 .hero-vibracto-text h1 {
-    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    font-size: clamp(1.95rem, 3.3vw, 2.85rem);
     font-weight: 800;
-    line-height: 1.14;
+    line-height: 1.15;
     color: #f4f4f6;
     margin-bottom: 18px;
 }
