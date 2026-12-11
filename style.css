@@ -451,8 +451,8 @@ nav a:hover::after {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 17px 34px;
-    font-size: 0.96rem;
+    padding: 16px 33px;
+    font-size: 0.95rem;
     font-weight: 800;
     letter-spacing: 0.04em;
     border-radius: 12px;
@@ -464,7 +464,7 @@ nav a:hover::after {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 9px 18px;
+    padding: 8px 17px;
     border-radius: 999px;
     background: rgba(15, 23, 42, 0.72);
     border: 1px solid rgba(212, 175, 55, 0.25);
