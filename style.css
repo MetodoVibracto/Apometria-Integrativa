@@ -2053,24 +2053,33 @@ nav a:hover::after {
     font-size: 2.2rem;
 }
 
-.cta-buttons {
+/* Espaçamento do bloco de botões em relação ao texto acima e entre eles */
+.cta-final-actions {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     gap: 12px;
     margin-top: 35px;
-    flex-wrap: wrap;
 }
 
-.btn-whatsapp-group,
-.btn-comunidade {
+/* Botão Agendar via WhatsApp (sobrescreve btn-large e btn-gold-neon no tamanho) */
+.cta-final-actions .btn.btn-large.btn-gold-neon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 8px 16px;
-    min-width: 190px;
-    font-size: 0.8rem;
+    min-width: 210px;
+    font-size: 0.85rem;
+}
+
+/* Botão Comunidade Método Vibracto com borda e mesmo tamanho */
+.cta-final-actions .cta-community-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    min-width: 210px;
+    font-size: 0.85rem;
     border-radius: var(--radius);
     font-weight: 700;
     text-decoration: none;
@@ -2080,8 +2089,7 @@ nav a:hover::after {
     border: 2px solid var(--primary-color);
 }
 
-.btn-whatsapp-group:hover,
-.btn-comunidade:hover {
+.cta-final-actions .cta-community-link:hover {
     background-color: var(--primary-color);
     color: #0d1322;
     box-shadow: var(--shadow-gold);
