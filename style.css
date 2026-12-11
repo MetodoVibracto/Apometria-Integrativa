@@ -1589,7 +1589,129 @@ nav a:hover::after {
 }
 
 /* ==========================================================================
-   10. SEÇÃO DEPOIMENTOS & TERAPEUTA & FORMAÇÃO
+14. SEÇÃO CTA FINAL & RODAPÉ
+   ========================================================================== */
+
+.cta-final-section.divider-gold {
+    position: relative;
+    padding: 96px 0 88px;
+    background:
+        radial-gradient(ellipse 70% 50% at 50% 45%, rgba(212, 175, 55, 0.14) 0%, transparent 72%),
+        linear-gradient(180deg, var(--bg-deep, #05070c) 0%, #090d16 60%, var(--bg-deep, #05070c) 100%);
+    overflow: hidden;
+}
+
+.cta-final-box {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.cta-final-title {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-light, #f4f4f6);
+    margin: 0 auto 18px;
+}
+
+.cta-final-title span {
+    color: var(--primary-color, #d4af37);
+}
+
+.cta-final-text {
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--text-muted, #a0aab8);
+    max-width: 660px;
+    margin: 0 auto 34px;
+}
+
+.cta-final-text strong {
+    color: var(--text-light, #f4f4f6);
+    font-weight: 600;
+}
+
+.cta-final-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.cta-community-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #e6e9ef;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.cta-community-link span {
+    color: var(--primary-color, #d4af37);
+}
+
+.cta-community-link:hover {
+    color: var(--primary-color, #d4af37);
+    transform: translateY(-1px);
+}
+
+/* Rodapé */
+.site-footer {
+    border-top: 1px solid rgba(212, 175, 55, 0.22);
+    background-color: #04060a;
+    padding: 28px 0;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-copy {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-muted, #a0aab8);
+}
+
+.footer-handle {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary-color, #d4af37);
+    transition: opacity 0.25s ease;
+}
+
+.footer-handle:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 640px) {
+    .cta-final-section.divider-gold {
+        padding: 72px 0 68px;
+    }
+
+    .cta-final-actions .btn {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+}
+
+/* ==========================================================================
+   15. SEÇÃO DEPOIMENTOS & TERAPEUTA & FORMAÇÃO
    ========================================================================== */
 
 .testimonials {
@@ -1784,7 +1906,7 @@ nav a:hover::after {
 }
 
 /* ==========================================================================
-   11. PREÇOS & CTA FINAL
+   16. PREÇOS & CTA FINAL
    ========================================================================== */
 
 .pricing {
@@ -1946,7 +2068,7 @@ nav a:hover::after {
 }
 
 /* ==========================================================================
-   12. CONTATO & FAQ
+   17. CONTATO & FAQ
    ========================================================================== */
 
 .contact {
