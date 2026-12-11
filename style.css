@@ -2055,45 +2055,22 @@ nav a:hover::after {
 
 .cta-buttons {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
     margin-top: 35px;
     flex-wrap: wrap;
 }
 
-/* Botão principal: mais compacto e com espaço acima dele */
-.btn-whatsapp-group {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 24px;        /* Afasta o botão do texto acima */
-    padding: 10px 20px;      /* Diminui altura (10px) e largura (20px) */
-    font-size: 13px;         /* Texto um pouco menor para acompanhar o tamanho */
-    border-radius: var(--radius);
-    font-weight: 700;
-    text-decoration: none;
-    transition: var(--transition);
-    background-color: transparent;
-    color: var(--primary-color);
-    border: 2px solid var(--primary-color);
-}
-
-.btn-whatsapp-group:hover {
-    background-color: var(--primary-color);
-    color: #0d1322;
-    box-shadow: var(--shadow-gold);
-}
-
-/* Botão da comunidade: mesma altura, largura e borda do botão principal */
+.btn-whatsapp-group,
 .btn-comunidade {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: 12px;        /* Espaço entre os dois botões */
-    padding: 10px 20px;      /* Mesmo padding para manter o mesmo tamanho */
-    min-width: 210px;        /* Opcional: deixa ambos com a mesma largura exata */
-    font-size: 13px;
+    padding: 8px 16px;
+    min-width: 190px;
+    font-size: 0.8rem;
     border-radius: var(--radius);
     font-weight: 700;
     text-decoration: none;
@@ -2103,6 +2080,7 @@ nav a:hover::after {
     border: 2px solid var(--primary-color);
 }
 
+.btn-whatsapp-group:hover,
 .btn-comunidade:hover {
     background-color: var(--primary-color);
     color: #0d1322;
