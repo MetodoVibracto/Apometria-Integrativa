@@ -135,14 +135,17 @@ ul {
     background: linear-gradient(135deg, var(--primary-color) 0%, #aa820a 100%);
     color: #0d1322;
     font-weight: 700;
-    padding: 14px 28px;
+    padding: 10px 20px;
+    min-height: 40px;
     border-radius: var(--radius);
     text-decoration: none;
     cursor: pointer;
     transition: var(--transition);
     text-transform: uppercase;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
+    line-height: 1.2;
     letter-spacing: 0.5px;
+    white-space: nowrap;
     border: 1px solid rgba(255, 235, 170, 0.6);
     box-shadow:
         0 4px 20px rgba(212, 175, 55, 0.4),
@@ -151,7 +154,8 @@ ul {
 }
 
 /* Reflexo dourado passando no botão ao passar o mouse */
-.btn::before {
+.btn::before,
+.cta-community-link::before {
     content: "";
     position: absolute;
     top: 0;
@@ -167,7 +171,7 @@ ul {
     transform: skewX(-25deg);
     transition: left 0.75s ease-in-out;
 }
-
+  
 .btn:hover {
     transform: translateY(-2px);
     background: linear-gradient(135deg, #e5be48 0%, #bb931b 100%);
