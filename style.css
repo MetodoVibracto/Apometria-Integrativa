@@ -528,6 +528,7 @@ nav a:hover::after {
     display: flex;
     justify-content: flex-end;
     align-items: flex-end;
+    align-self: stretch;
     margin-bottom: 0;
 }
 
@@ -540,6 +541,7 @@ nav a:hover::after {
     object-fit: contain;
     object-position: bottom center;
     display: block;
+    margin-top: auto;
     border: none !important;
     box-shadow: none !important;
 }
