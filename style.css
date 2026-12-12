@@ -123,37 +123,40 @@ ul {
 }
 
 /* ==========================================================================
-   5. BOTÕES
+   5. BOTÕES — PADRÃO UNIFICADO
    ========================================================================== */
 
-.btn {
+.btn,
+.cta-community-link {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
+    width: auto;
+    min-height: 40px;
+    padding: 10px 20px;
     overflow: hidden;
     background: linear-gradient(135deg, var(--primary-color) 0%, #aa820a 100%);
     color: #0d1322;
     font-weight: 700;
-    padding: 10px 20px;
-    min-height: 40px;
-    border-radius: var(--radius);
-    text-decoration: none;
-    cursor: pointer;
-    transition: var(--transition);
-    text-transform: uppercase;
     font-size: 0.82rem;
     line-height: 1.2;
     letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
     white-space: nowrap;
+    border-radius: var(--radius);
     border: 1px solid rgba(255, 235, 170, 0.6);
+    cursor: pointer;
+    transition: var(--transition);
     box-shadow:
         0 4px 20px rgba(212, 175, 55, 0.4),
         0 0 12px rgba(212, 175, 55, 0.2),
         inset 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
-/* Reflexo dourado passando no botão ao passar o mouse */
+/* Reflexo dourado passando ao passar o mouse */
 .btn::before,
 .cta-community-link::before {
     content: "";
@@ -171,37 +174,37 @@ ul {
     transform: skewX(-25deg);
     transition: left 0.75s ease-in-out;
 }
-  
-.btn:hover {
+
+.btn:hover,
+.cta-community-link:hover {
     transform: translateY(-2px);
     background: linear-gradient(135deg, #e5be48 0%, #bb931b 100%);
+    color: #0d1322;
     box-shadow:
         0 6px 28px rgba(212, 175, 55, 0.65),
         0 0 18px rgba(212, 175, 55, 0.4),
         inset 0 1px 2px rgba(255, 255, 255, 0.8);
 }
 
-.btn:hover::before {
+.btn:hover::before,
+.cta-community-link:hover::before {
     left: 140%;
 }
 
-/* Tamanhos de Botão */
-.btn-large {
-    padding: 8px 16px;
-    font-size: 1.00rem;
-}
-
+/* Modificadores de tamanho mantidos no mesmo padrão */
+.btn-large,
 .btn-sm {
     padding: 10px 20px;
-    font-size: 0.85rem;
+    min-height: 40px;
+    font-size: 0.82rem;
+    line-height: 1.2;
 }
 
-/* Efeito Dourado Neon com Piscar Suave (Modificador) */
+/* Efeito Dourado Neon com Piscar Suave */
 .btn-gold-neon {
     font-weight: 800;
     color: #05070c !important;
     border: 1px solid rgba(255, 235, 170, 0.8);
-    white-space: nowrap;
     animation: glowPulse 2.5s infinite ease-in-out;
 }
 
@@ -234,7 +237,6 @@ ul {
             inset 0 0 8px rgba(255, 255, 255, 0.6);
     }
 }
-
 /* ==========================================================================
    6. CABEÇALHO / NAVBAR
    ========================================================================== */
@@ -471,17 +473,17 @@ nav a:hover::after {
     color: #e6e9ef;
 }
 
-/* Botão principal dourado */
+/* Botão principal dourado (herda padding, altura e fonte da Seção 5) */
 .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 16px;
-    font-size: 0.90rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    border-radius: 12px;
-    margin-bottom: 16px;
+    width: auto;
+    margin-bottom: 14px;
+}
+
+/* Nota complementar abaixo do botão */
+.hero-service-note {
+    font-size: 0.82rem;
+    color: var(--text-muted, #a0aab8);
+    margin-bottom: 14px;
 }
 
 /* Pílula de preço abaixo do botão */
@@ -1039,7 +1041,7 @@ nav a:hover::after {
 }
 
 /* ==========================================================================
-11. SEÇÃO IDENTIFICAÇÃO
+   11. SEÇÃO IDENTIFICAÇÃO
    ========================================================================== */
 
 .identification.divider-gold {
@@ -1144,14 +1146,7 @@ nav a:hover::after {
 }
 
 .identification-cta .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 16px;
-    font-size: 0.88rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    border-radius: 12px;
+    width: auto;
 }
 
 @media (max-width: 768px) {
@@ -1173,8 +1168,7 @@ nav a:hover::after {
     }
 
     .identification-cta .btn {
-        width: 100%;
-        max-width: 300px;
+        width: auto;
     }
 }
 
@@ -2004,6 +1998,7 @@ nav a:hover::after {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    align-items: center;
     text-align: center;
     position: relative;
     transition: var(--transition);
@@ -2045,12 +2040,12 @@ nav a:hover::after {
 }
 
 .pricing-features {
+    width: 100%;
     list-style: none;
-    padding: 0;
     margin: 0 0 25px 0;
+    padding: 20px 0 0;
     text-align: left;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 20px;
 }
 
 .pricing-features li {
@@ -2067,14 +2062,10 @@ nav a:hover::after {
     font-weight: bold;
 }
 
-/* Botões dos cards de preços ajustados e no mesmo tamanho */
+/* Botões dos cards de preços no padrão unificado da Seção 5 */
 .pricing-item .btn {
     width: auto;
-    min-width: 240px;
     align-self: center;
-    padding: 10px 20px;
-    min-height: 40px;
-    font-size: 0.82rem;
 }
 
 .final-cta {
@@ -2098,37 +2089,10 @@ nav a:hover::after {
     margin-top: 35px;
 }
 
-/* Botão Agendar via WhatsApp (sobrescreve btn-large e btn-gold-neon no tamanho) */
-.cta-final-actions .btn.btn-large.btn-gold-neon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 16px;
-    min-width: 210px;
-    font-size: 0.85rem;
-}
-
-/* Botão Comunidade Método Vibracto com borda e mesmo tamanho */
+/* Botões do CTA final herdam altura, padding, fonte e largura automática da Seção 5 */
+.cta-final-actions .btn.btn-large.btn-gold-neon,
 .cta-final-actions .cta-community-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 16px;
-    min-width: 210px;
-    font-size: 0.85rem;
-    border-radius: var(--radius);
-    font-weight: 700;
-    text-decoration: none;
-    transition: var(--transition);
-    background-color: transparent;
-    color: var(--primary-color);
-    border: 2px solid var(--primary-color);
-}
-
-.cta-final-actions .cta-community-link:hover {
-    background-color: var(--primary-color);
-    color: #0d1322;
-    box-shadow: var(--shadow-gold);
+    width: auto;
 }
 /* ==========================================================================
    17. CONTATO & FAQ
