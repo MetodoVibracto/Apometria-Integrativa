@@ -1521,7 +1521,7 @@ nav a:hover::after {
 /* Subseção Passo a Passo */
 .steps-section {
     position: relative;
-    padding: 96px 0 96px;
+    padding: 96px 0 116px;
     background:
         linear-gradient(180deg, rgba(5, 7, 12, 0.88) 0%, rgba(9, 12, 20, 0.35) 18%, transparent 45%),
         radial-gradient(ellipse 68% 48% at 50% 22%, rgba(212, 175, 55, 0.10) 0%, transparent 72%),
@@ -1534,20 +1534,20 @@ nav a:hover::after {
     z-index: 2;
     text-align: center;
     max-width: 780px;
-    margin: 0 auto 52px;
-    padding-top: 8px;
+    margin: 0 auto 54px;
+    padding-top: 14px;
 }
 
 .steps-bg-text {
     position: absolute;
-    top: 28px;
+    top: 4px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: clamp(3rem, 7vw, 5.2rem);
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
     font-weight: 800;
     color: var(--primary-color);
-    opacity: 0.06;
-    letter-spacing: 0.14em;
+    opacity: 0.035;
+    letter-spacing: 0.18em;
     user-select: none;
     pointer-events: none;
     line-height: 1;
@@ -1614,7 +1614,7 @@ nav a:hover::after {
     gap: 22px;
     max-width: 1180px;
     margin: 0 auto;
-    padding-bottom: 12px;
+    padding-bottom: 24px;
 }
 
 .step-card {
@@ -1693,11 +1693,16 @@ nav a:hover::after {
     }
 
     .steps-section {
-        padding: 72px 0 76px;
+        padding: 72px 0 88px;
     }
 
     .steps-title-wrapper {
         margin-bottom: 40px;
+    }
+
+    .steps-bg-text {
+        top: 6px;
+        opacity: 0.03;
     }
 
     .steps-kicker {
@@ -1722,8 +1727,10 @@ nav a:hover::after {
 
     .steps-grid {
         grid-template-columns: 1fr;
+        padding-bottom: 16px;
     }
 }
+
 /* ==========================================================================
 14. SEÇÃO CTA FINAL & RODAPÉ
    ========================================================================== */
@@ -1849,32 +1856,42 @@ nav a:hover::after {
    ========================================================================== */
 
 .testimonials {
+    position: relative;
     padding-top: 100px;
-    padding-bottom: 100px;
+    padding-bottom: 104px;
+    background:
+        linear-gradient(180deg, rgba(5, 7, 12, 0.88) 0%, rgba(9, 12, 20, 0.35) 18%, transparent 45%),
+        radial-gradient(ellipse 68% 48% at 50% 20%, rgba(212, 175, 55, 0.10) 0%, transparent 72%),
+        linear-gradient(180deg, var(--bg-deep, #05070c) 0%, #090c14 55%, var(--bg-deep, #05070c) 100%);
+    overflow: hidden;
 }
 
 .testimonials-grid {
+    position: relative;
+    z-index: 2;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 20px;
+    align-items: stretch;
 }
 
 .testimonial-item {
-    background-color: #121723;
+    background: linear-gradient(180deg, rgba(18, 23, 35, 0.96) 0%, rgba(12, 16, 26, 0.98) 100%);
     border: 1px solid rgba(226, 176, 55, 0.3);
     border-radius: 14px;
     padding: 20px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     text-align: left;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .testimonial-item:hover {
     transform: translateY(-4px);
     border-color: #e2b037;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 16px rgba(212, 175, 55, 0.14);
 }
 
 .social-header {
@@ -1920,18 +1937,28 @@ nav a:hover::after {
 .testimonial-text {
     font-size: 0.88rem;
     color: #d1d5db;
-    line-height: 1.5;
-    margin-bottom: 15px;
-    flex-grow: 1;
+    line-height: 1.55;
+    max-width: 42ch;
+    margin: 0 0 18px;
 }
 
 .social-actions {
+    margin-top: auto;
     display: flex;
     gap: 15px;
     font-size: 0.75rem;
     color: #888;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 10px;
+    padding-top: 12px;
+}
+
+/* Garante respiro confortável acima do botão "Falar com o terapeuta" abaixo dos cards */
+.testimonials-grid + .btn,
+.testimonials-grid + a.btn,
+.testimonials-grid + div {
+    position: relative;
+    z-index: 2;
+    margin-top: 40px;
 }
 
 .action-btn {
@@ -1944,16 +1971,24 @@ nav a:hover::after {
 }
 
 .therapist {
-    padding: 90px 20px;
-    background-color: rgba(17, 26, 51, 0.6);
+    position: relative;
+    padding: 96px 20px;
+    background:
+        linear-gradient(180deg, rgba(5, 7, 12, 0.88) 0%, rgba(17, 26, 51, 0.45) 22%, rgba(17, 26, 51, 0.65) 100%);
+    overflow: hidden;
 }
 
 .formacao-section {
-    padding: 90px 20px;
-    background-color: var(--bg-card-alt);
+    position: relative;
+    padding: 96px 20px;
+    background:
+        linear-gradient(180deg, rgba(13, 19, 34, 0.88) 0%, var(--bg-card-alt) 25%, var(--bg-card-alt) 100%);
+    overflow: hidden;
 }
 
 .therapist-grid {
+    position: relative;
+    z-index: 2;
     display: grid;
     grid-template-columns: 1fr 1.2fr;
     gap: 50px;
@@ -2024,8 +2059,9 @@ nav a:hover::after {
 }
 
 .therapist-info p {
+    max-width: 64ch;
     margin-bottom: 22px;
-    line-height: 1.7;
+    line-height: 1.75;
     color: #cccccc;
 }
 
@@ -2039,6 +2075,23 @@ nav a:hover::after {
     }
 }
 
+@media (max-width: 640px) {
+    .testimonials {
+        padding-top: 76px;
+        padding-bottom: 84px;
+    }
+
+    .testimonials-grid + .btn,
+    .testimonials-grid + a.btn,
+    .testimonials-grid + div {
+        margin-top: 32px;
+    }
+
+    .therapist,
+    .formacao-section {
+        padding: 76px 20px;
+    }
+}
 /* ==========================================================================
    16. PREÇOS & CTA FINAL
    ========================================================================== */
