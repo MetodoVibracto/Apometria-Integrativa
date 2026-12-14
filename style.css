@@ -395,9 +395,9 @@ nav a:hover::after {
 
 .hero.hero-vibracto {
     position: relative;
-    padding: 68px 0 68px;
+    padding: 52px 0 60px;
     background:
-        radial-gradient(circle at 74% 46%, rgba(212, 175, 55, 0.16) 0%, rgba(15, 23, 42, 0.45) 42%, transparent 72%),
+        radial-gradient(circle at 74% 48%, rgba(212, 175, 55, 0.11) 0%, rgba(15, 23, 42, 0.35) 45%, transparent 74%),
         linear-gradient(180deg, #070b14 0%, #0b1220 68%, #070911 100%);
     overflow: hidden;
 }
