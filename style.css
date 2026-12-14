@@ -2449,37 +2449,33 @@ nav a:hover::after {
     line-height: 1.6;
 }
 
-/* Botão Flutuante do WhatsApp */
-.whatsapp-float {
+.whatsapp-float.whatsapp-float-round {
     position: fixed;
-    right: 22px;
-    bottom: 22px;
-    z-index: 9999;
+    right: 20px;
+    bottom: 20px;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #25d366;
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 18px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #25d366 0%, #169c47 100%);
-    color: #ffffff;
-    font-size: 0.88rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    text-decoration: none;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 18px rgba(37, 211, 102, 0.35);
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    z-index: 999;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.whatsapp-float:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 24px rgba(37, 211, 102, 0.5);
+.whatsapp-float.whatsapp-float-round:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
 }
 
-.whatsapp-float svg {
-    width: 22px;
-    height: 22px;
+.whatsapp-float.whatsapp-float-round svg {
+    width: 28px;
+    height: 28px;
     fill: currentColor;
-    flex-shrink: 0;
 }
 
 @media (max-width: 576px) {
