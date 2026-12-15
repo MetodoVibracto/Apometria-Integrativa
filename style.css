@@ -1,16 +1,16 @@
 /* ==========================================================================
-1. VARIÁVEIS GLOBAIS
+   1. VARIÁVEIS GLOBAIS
    ========================================================================== */
 
 :root {
     /* Cores principais da identidade */
-    --primary-color: #d4af37;        /* Dourado premium */
+    --primary-color: #d4af37;
     --primary-hover: #f3e5ab;
 
     /* Fundos */
-    --bg-deep: #05070c;              /* Fundo principal */
-    --bg-card: #111827;              /* Cards */
-    --bg-card-alt: #0d1322;          /* Seções alternadas */
+    --bg-deep: #05070c;
+    --bg-card: #111827;
+    --bg-card-alt: #0d1322;
 
     /* Textos */
     --text-light: #f4f4f6;
@@ -30,12 +30,13 @@
     --transition: all 0.3s ease;
 
     /* Fontes */
-    --font-primary: 'Montserrat', sans-serif;   /* Textos */
-    --font-heading: 'Playfair Display', serif; /* Títulos */
+    --font-primary: 'Montserrat', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+    --font-accent: 'Cormorant Garamond', Georgia, serif;
 }
 
 /* ==========================================================================
-2. RESET GLOBAL
+   2. RESET GLOBAL & CONTENÇÃO RESPONSIVA
    ========================================================================== */
 
 *,
@@ -48,6 +49,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 body {
@@ -55,7 +57,7 @@ body {
     background-color: var(--bg-deep);
     color: var(--text-light);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -84,7 +86,7 @@ ul {
 }
 
 /* ==========================================================================
-3. CONTAINER GLOBAL
+   3. CONTAINER GLOBAL
    ========================================================================== */
 
 .container {
@@ -96,7 +98,7 @@ ul {
 }
 
 /* ==========================================================================
-4. COMPONENTES REUTILIZÁVEIS (DIVISOR DOURADO + TRANSIÇÕES SUAVES)
+   4. COMPONENTES REUTILIZÁVEIS (DIVISOR DOURADO + TRANSIÇÕES SUAVES)
    ========================================================================== */
 
 .divider-gold {
@@ -124,7 +126,6 @@ ul {
     z-index: 3;
 }
 
-/* Camadas de transição suave no topo e na base das seções */
 .vibracto-section.divider-gold::after,
 .apometria-section.divider-gold::after,
 .identification.divider-gold::after {
@@ -140,7 +141,7 @@ ul {
 }
 
 /* ==========================================================================
-5. BOTÕES — PADRÃO UNIFICADO
+   5. BOTÕES — PADRÃO UNIFICADO
    ========================================================================== */
 
 .btn,
@@ -151,6 +152,7 @@ ul {
     justify-content: center;
     gap: 8px;
     width: auto;
+    max-width: 100%;
     min-height: 40px;
     padding: 10px 20px;
     overflow: hidden;
@@ -158,11 +160,10 @@ ul {
     color: #0d1322;
     font-weight: 700;
     font-size: 0.82rem;
-    line-height: 1.2;
+    line-height: 1.25;
     letter-spacing: 0.5px;
     text-transform: uppercase;
     text-decoration: none;
-    white-space: nowrap;
     border-radius: var(--radius);
     border: 1px solid rgba(255, 235, 170, 0.6);
     cursor: pointer;
@@ -173,7 +174,6 @@ ul {
         inset 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
-/* Reflexo dourado passando ao passar o mouse */
 .btn::before,
 .cta-community-link::before {
     content: "";
@@ -208,16 +208,14 @@ ul {
     left: 140%;
 }
 
-/* Modificadores de tamanho mantidos no mesmo padrão */
 .btn-large,
 .btn-sm {
     padding: 10px 20px;
     min-height: 40px;
     font-size: 0.82rem;
-    line-height: 1.2;
+    line-height: 1.25;
 }
 
-/* Efeito Dourado Neon com Piscar Suave */
 .btn-gold-neon {
     font-weight: 800;
     color: #05070c !important;
@@ -226,8 +224,8 @@ ul {
 }
 
 .btn-gold-neon:hover {
-    transform: scale(1.04) translateY(-2px);
-    filter: brightness(1.2);
+    transform: scale(1.03) translateY(-2px);
+    filter: brightness(1.15);
 }
 
 @keyframes glowPulse {
@@ -242,8 +240,7 @@ ul {
         box-shadow:
             0 0 15px rgba(212, 175, 55, 0.9),
             0 0 30px rgba(212, 175, 55, 0.7),
-            0 0 50px rgba(212, 175, 55, 0.5),
-            0 0 70px rgba(212, 175, 55, 0.3),
+            0 0 48px rgba(212, 175, 55, 0.45),
             inset 0 0 12px rgba(255, 255, 255, 0.9);
     }
     100% {
@@ -256,7 +253,7 @@ ul {
 }
 
 /* ==========================================================================
-6. CABEÇALHO / NAVBAR
+   6. CABEÇALHO / NAVBAR
    ========================================================================== */
 
 header {
@@ -287,7 +284,6 @@ header .container {
 .logo img {
     max-height: 85px;
     width: auto;
-    display: block;
     transition: var(--transition);
 }
 
@@ -299,13 +295,11 @@ nav ul {
     display: flex;
     align-items: center;
     gap: 30px;
-    list-style: none;
 }
 
 nav a {
     position: relative;
     color: var(--text-light);
-    text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
     transition: var(--transition);
@@ -346,49 +340,6 @@ nav a:hover::after {
     border-radius: 3px;
     transition: var(--transition);
 }
-
-@media (max-width: 991px) {
-    header .container {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .header-top {
-        justify-content: space-between;
-        width: 100%;
-    }
-
-    .menu-toggle {
-        display: flex;
-    }
-
-    nav {
-        display: none;
-        width: 100%;
-        margin-top: 14px;
-    }
-
-    nav.active,
-    nav.open {
-        display: block;
-    }
-
-    nav ul {
-        flex-direction: column;
-        gap: 14px;
-        align-items: center;
-    }
-
-    .btn-header {
-        margin-top: 14px;
-        width: auto;
-        max-width: none;
-        padding: 10px 20px;
-        min-height: 40px;
-        font-size: 0.82rem;
-    }
-}
-
 
 /* ==========================================================================
    7. HERO — MÉTODO VIBRACTO
@@ -1017,157 +968,9 @@ nav a:hover::after {
     text-align: center;
     margin-top: 34px;
 }
+
 /* ==========================================================================
-11. SEÇÃO IDENTIFICAÇÃO
-   ========================================================================== */
-
-.identification.divider-gold {
-    position: relative;
-    padding: 96px 0 92px;
-    background:
-        linear-gradient(180deg, rgba(5, 7, 12, 0.88) 0%, rgba(9, 13, 22, 0.35) 18%, transparent 45%),
-        radial-gradient(ellipse 68% 48% at 50% 22%, rgba(212, 175, 55, 0.11) 0%, transparent 72%),
-        linear-gradient(180deg, var(--bg-deep, #05070c) 0%, #090d16 55%, var(--bg-deep, #05070c) 100%);
-    color: var(--text-light, #f4f4f6);
-    overflow: hidden;
-}
-
-.identification-header {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    max-width: 760px;
-    margin: 0 auto 44px;
-}
-
-.section-kicker-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-bottom: 14px;
-}
-
-.section-kicker-line {
-    flex: 1;
-    max-width: 160px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.55) 100%);
-}
-
-.section-kicker-row .section-kicker-line:last-child {
-    background: linear-gradient(90deg, rgba(212, 175, 55, 0.55) 0%, transparent 100%);
-}
-
-.section-kicker-text {
-    font-family: var(--font-primary, 'Montserrat', sans-serif);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--primary-color, #d4af37);
-    white-space: nowrap;
-}
-
-.identification-title {
-    font-family: var(--font-heading, 'Playfair Display', serif);
-    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-    font-weight: 600;
-    line-height: 1.24;
-    color: var(--text-light, #f4f4f6);
-    margin: 0 auto 14px;
-}
-
-.identification-subtitle {
-    font-family: var(--font-primary, 'Montserrat', sans-serif);
-    font-size: 0.96rem;
-    line-height: 1.68;
-    color: var(--text-muted, #a0aab8);
-    margin: 0 auto;
-}
-
-.identification-list {
-    position: relative;
-    z-index: 2;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.identification-list li {
-    background: linear-gradient(90deg, rgba(17, 24, 39, 0.94) 0%, rgba(11, 16, 28, 0.96) 100%);
-    padding: 18px 22px;
-    border-radius: var(--radius, 12px);
-    border-left: 4px solid var(--primary-color, #d4af37);
-    border-top: 1px solid rgba(212, 175, 55, 0.16);
-    border-right: 1px solid rgba(212, 175, 55, 0.16);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.16);
-    color: #e6e9ef;
-    font-family: var(--font-primary, 'Montserrat', sans-serif);
-    font-size: 0.96rem;
-    font-weight: 500;
-    line-height: 1.55;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.identification-list li:hover {
-    transform: translateX(4px);
-    border-color: rgba(212, 175, 55, 0.48);
-    border-left-color: var(--primary-color, #d4af37);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 18px rgba(212, 175, 55, 0.14);
-}
-
-.identification-cta {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    margin-top: 34px;
-}
-
-.identification-cta .btn {
-    width: auto;
-}
-
-@media (max-width: 768px) {
-    .identification.divider-gold {
-        padding: 72px 0 68px;
-    }
-
-    .identification-header {
-        margin-bottom: 34px;
-    }
-
-    .section-kicker-line {
-        max-width: 56px;
-    }
-
-    .identification-list li {
-        padding: 15px 18px;
-        font-size: 0.93rem;
-    }
-
-    .identification-cta .btn {
-        width: auto;
-    }
-}
-
-@media (max-width: 576px) {
-    .section-kicker-text {
-        font-size: 0.68rem;
-        letter-spacing: 0.18em;
-    }
-
-    .section-kicker-line {
-        max-width: 30px;
-    }
-}
-/* ==========================================================================
-   12. SEÇÃO "O QUE É A APOMETRIA INTEGRATIVA" 
+   11. SEÇÃO "O QUE É A APOMETRIA INTEGRATIVA" (DETALHE)
    ========================================================================== */
 
 .apometria-detalhe-section.divider-gold {
@@ -1175,8 +978,8 @@ nav a:hover::after {
     padding: 96px 0 92px;
     background:
         radial-gradient(ellipse 65% 45% at 72% 45%, rgba(212, 175, 55, 0.10) 0%, transparent 72%),
-        linear-gradient(180deg, var(--bg-deep, #05070c) 0%, #090c14 55%, var(--bg-deep, #05070c) 100%);
-    color: var(--text-light, #f4f4f6);
+        linear-gradient(180deg, var(--bg-deep) 0%, #090c14 55%, var(--bg-deep) 100%);
+    color: var(--text-light);
     overflow: hidden;
 }
 
@@ -1187,16 +990,16 @@ nav a:hover::after {
 }
 
 .apometria-detalhe-title {
-    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-family: var(--font-heading);
     font-size: clamp(1.9rem, 3.5vw, 2.75rem);
     font-weight: 600;
     line-height: 1.2;
-    color: var(--text-light, #f4f4f6);
+    color: var(--text-light);
     margin: 0;
 }
 
 .apometria-detalhe-title span {
-    color: var(--primary-color, #d4af37);
+    color: var(--primary-color);
 }
 
 .apometria-detalhe-grid {
@@ -1207,7 +1010,7 @@ nav a:hover::after {
 }
 
 .apometria-detalhe-texto p {
-    font-family: var(--font-primary, 'Montserrat', sans-serif);
+    font-family: var(--font-primary);
     font-size: 0.96rem;
     line-height: 1.75;
     color: #d6d9e0;
@@ -1215,12 +1018,11 @@ nav a:hover::after {
 }
 
 .apometria-detalhe-texto strong {
-    color: #f4f4f6;
+    color: var(--text-light);
     font-weight: 600;
 }
 
 .apometria-detalhe-pontos {
-    list-style: none;
     padding: 18px 0 0;
     margin: 8px 0 0;
     border-top: 1px solid rgba(212, 175, 55, 0.16);
@@ -1235,11 +1037,11 @@ nav a:hover::after {
     gap: 10px;
     font-size: 0.93rem;
     line-height: 1.6;
-    color: var(--text-muted, #a0aab8);
+    color: var(--text-muted);
 }
 
 .apometria-detalhe-pontos li span {
-    color: var(--primary-color, #d4af37);
+    color: var(--primary-color);
     line-height: 1.5;
     flex-shrink: 0;
 }
@@ -1253,24 +1055,21 @@ nav a:hover::after {
 .info-box-dourada {
     background: linear-gradient(180deg, rgba(17, 24, 39, 0.94) 0%, rgba(10, 14, 24, 0.98) 100%);
     border: 1px solid rgba(212, 175, 55, 0.32);
-    border-radius: var(--radius, 12px);
+    border-radius: var(--radius);
     padding: 28px 26px;
-    box-shadow: var(--shadow-card, 0 10px 30px rgba(0, 0, 0, 0.45)), 0 0 24px rgba(212, 175, 55, 0.08);
+    box-shadow: var(--shadow-card), 0 0 24px rgba(212, 175, 55, 0.08);
 }
 
 .info-box-dourada h3 {
-    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-family: var(--font-heading);
     font-size: 1.25rem;
     font-weight: 600;
-    color: var(--primary-color, #d4af37);
+    color: var(--primary-color);
     margin: 0 0 18px;
 }
 
 .lista-estrelas,
 .lista-checks {
-    list-style: none;
-    padding: 0;
-    margin: 0;
     display: flex;
     flex-direction: column;
     gap: 13px;
@@ -1287,30 +1086,13 @@ nav a:hover::after {
 
 .lista-estrelas li span,
 .lista-checks li span {
-    color: var(--primary-color, #d4af37);
+    color: var(--primary-color);
     font-size: 0.95rem;
     flex-shrink: 0;
 }
 
-@media (max-width: 900px) {
-    .apometria-detalhe-section.divider-gold {
-        padding: 72px 0 68px;
-    }
-
-    .apometria-detalhe-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-}
-
-@media (max-width: 576px) {
-    .info-box-dourada {
-        padding: 22px 20px;
-    }
-}
-
 /* ==========================================================================
-   13. SEÇÃO SOBRE & PASSO A PASSO
+   12. SEÇÃO SOBRE & PASSO A PASSO
    ========================================================================== */
 
 .about-section {
@@ -1319,7 +1101,7 @@ nav a:hover::after {
     background:
         linear-gradient(180deg, rgba(5, 7, 12, 0.88) 0%, rgba(9, 12, 20, 0.35) 18%, transparent 45%),
         radial-gradient(ellipse 68% 48% at 50% 20%, rgba(212, 175, 55, 0.10) 0%, transparent 72%),
-        linear-gradient(180deg, var(--bg-deep, #05070c) 0%, #090c14 55%, var(--bg-deep, #05070c) 100%);
+        linear-gradient(180deg, var(--bg-deep) 0%, #090c14 55%, var(--bg-deep) 100%);
     overflow: hidden;
 }
 
@@ -1334,24 +1116,26 @@ nav a:hover::after {
 
 .about-bg-text {
     position: absolute;
-    top: -10px;
+    top: -6px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: clamp(2.6rem, 6.5vw, 5.5rem);
+    font-size: clamp(1.85rem, 4.5vw, 4rem);
     font-weight: 800;
     color: var(--primary-color);
-    opacity: 0.12;
-    letter-spacing: 6px;
+    opacity: 0.10;
+    letter-spacing: 4px;
     user-select: none;
     pointer-events: none;
     line-height: 1;
+    max-width: 100%;
+    overflow: hidden;
     white-space: nowrap;
 }
 
 .about-title-wrapper h2 {
     position: relative;
     z-index: 2;
-    font-size: clamp(1.85rem, 3.4vw, 2.2rem);
+    font-size: clamp(1.85rem, 3.4vw, 2.25rem);
     line-height: 1.24;
     margin: 0 auto 18px;
     color: var(--text-light);
@@ -1365,7 +1149,7 @@ nav a:hover::after {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 44px;
     align-items: start;
 }
@@ -1414,12 +1198,6 @@ nav a:hover::after {
     font-weight: 600;
 }
 
-.about-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
 .about-list li {
     font-size: 0.95rem;
     color: var(--text-muted);
@@ -1457,11 +1235,11 @@ nav a:hover::after {
 /* Subseção Passo a Passo */
 .steps-section {
     position: relative;
-    padding: 96px 0 116px;
+    padding: 96px 0 96px;
     background:
         linear-gradient(180deg, rgba(5, 7, 12, 0.88) 0%, rgba(9, 12, 20, 0.35) 18%, transparent 45%),
         radial-gradient(ellipse 68% 48% at 50% 22%, rgba(212, 175, 55, 0.10) 0%, transparent 72%),
-        linear-gradient(180deg, var(--bg-deep, #05070c) 0%, #090c14 55%, var(--bg-deep, #05070c) 100%);
+        linear-gradient(180deg, var(--bg-deep) 0%, #090c14 55%, var(--bg-deep) 100%);
     overflow: hidden;
 }
 
@@ -1479,19 +1257,20 @@ nav a:hover::after {
     top: 4px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-size: clamp(1.65rem, 3.8vw, 3.4rem);
     font-weight: 800;
     color: var(--primary-color);
-    opacity: 0.035;
-    letter-spacing: 0.18em;
+    opacity: 0.08;
+    letter-spacing: 0.12em;
     user-select: none;
     pointer-events: none;
     line-height: 1;
+    max-width: 100%;
+    overflow: hidden;
     white-space: nowrap;
     z-index: 1;
 }
 
-/* Linha dourada com "PASSO A PASSO" */
 .steps-kicker {
     position: relative;
     z-index: 2;
@@ -1509,7 +1288,7 @@ nav a:hover::after {
     content: "";
     flex: 1 1 auto;
     height: 1px;
-    min-width: 40px;
+    min-width: 24px;
     background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.75) 100%);
 }
 
@@ -1531,7 +1310,7 @@ nav a:hover::after {
 .steps-title-wrapper h2 {
     position: relative;
     z-index: 2;
-    font-size: clamp(1.8rem, 3.2vw, 2.2rem);
+    font-size: clamp(1.8rem, 3.2vw, 2.25rem);
     font-weight: 600;
     line-height: 1.24;
     margin: 0 auto 18px;
@@ -1550,7 +1329,6 @@ nav a:hover::after {
     gap: 22px;
     max-width: 1180px;
     margin: 0 auto;
-    padding-bottom: 24px;
 }
 
 .step-card {
@@ -1597,208 +1375,17 @@ nav a:hover::after {
     margin: 0;
 }
 
-@media (max-width: 1100px) {
-    .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-    }
-
-    .step-card p {
-        max-width: 48ch;
-    }
-}
-
-@media (max-width: 992px) {
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-}
-
-@media (max-width: 640px) {
-    .about-section {
-        padding: 72px 0 68px;
-    }
-
-    .about-title-wrapper {
-        margin-bottom: 40px;
-    }
-
-    .about-title-wrapper h2 {
-        margin-bottom: 14px;
-    }
-
-    .steps-section {
-        padding: 72px 0 88px;
-    }
-
-    .steps-title-wrapper {
-        margin-bottom: 40px;
-    }
-
-    .steps-bg-text {
-        top: 6px;
-        opacity: 0.03;
-    }
-
-    .steps-kicker {
-        gap: 10px;
-        max-width: 100%;
-        margin-bottom: 14px;
-    }
-
-    .steps-kicker::before,
-    .steps-kicker::after {
-        min-width: 24px;
-    }
-
-    .steps-kicker span {
-        font-size: 0.68rem;
-        letter-spacing: 0.18em;
-    }
-
-    .steps-title-wrapper h2 {
-        margin-bottom: 14px;
-    }
-
-    .steps-grid {
-        grid-template-columns: 1fr;
-        padding-bottom: 16px;
-    }
-}
-
 /* ==========================================================================
-14. SEÇÃO CTA FINAL & RODAPÉ
-   ========================================================================== */
-
-.cta-final-section.divider-gold {
-    position: relative;
-    padding: 96px 0 88px;
-    background:
-        radial-gradient(ellipse 70% 50% at 50% 45%, rgba(212, 175, 55, 0.14) 0%, transparent 72%),
-        linear-gradient(180deg, var(--bg-deep, #05070c) 0%, #090d16 60%, var(--bg-deep, #05070c) 100%);
-    overflow: hidden;
-}
-
-.cta-final-box {
-    max-width: 760px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.cta-final-title {
-    font-family: var(--font-heading, 'Playfair Display', serif);
-    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--text-light, #f4f4f6);
-    margin: 0 auto 18px;
-}
-
-.cta-final-title span {
-    color: var(--primary-color, #d4af37);
-}
-
-.cta-final-text {
-    font-family: var(--font-primary, 'Montserrat', sans-serif);
-    font-size: 0.98rem;
-    line-height: 1.75;
-    color: var(--text-muted, #a0aab8);
-    max-width: 660px;
-    margin: 0 auto 34px;
-}
-
-.cta-final-text strong {
-    color: var(--text-light, #f4f4f6);
-    font-weight: 600;
-}
-
-.cta-final-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-}
-
-.cta-community-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-primary, 'Montserrat', sans-serif);
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: #e6e9ef;
-    transition: color 0.25s ease, transform 0.25s ease;
-}
-
-.cta-community-link span {
-    color: var(--primary-color, #d4af37);
-}
-
-.cta-community-link:hover {
-    color: var(--primary-color, #d4af37);
-    transform: translateY(-1px);
-}
-
-/* Rodapé */
-.site-footer {
-    border-top: 1px solid rgba(212, 175, 55, 0.22);
-    background-color: #04060a;
-    padding: 28px 0;
-}
-
-.footer-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
-.footer-copy {
-    margin: 0;
-    font-size: 0.86rem;
-    color: var(--text-muted, #a0aab8);
-}
-
-.footer-handle {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--primary-color, #d4af37);
-    text-decoration: none;
-    transition: opacity 0.25s ease;
-}
-
-.footer-handle:hover {
-    opacity: 0.8;
-}
-
-.footer-handle:focus-visible {
-    outline: 2px solid var(--primary-color, #d4af37);
-    outline-offset: 3px;
-    border-radius: 2px;
-}
-
-@media (max-width: 640px) {
-    .footer-content {
-        flex-direction: column;
-        text-align: center;
-        gap: 8px;
-    }
-}
-
-/* ==========================================================================
-   15. SEÇÃO DEPOIMENTOS & TERAPEUTA & FORMAÇÃO
+   13. SEÇÃO DEPOIMENTOS, TERAPEUTA & FORMAÇÃO
    ========================================================================== */
 
 .testimonials {
     position: relative;
-    padding-top: 100px;
-    padding-bottom: 104px;
+    padding: 100px 0 104px;
     background:
         linear-gradient(180deg, rgba(5, 7, 12, 0.88) 0%, rgba(9, 12, 20, 0.35) 18%, transparent 45%),
         radial-gradient(ellipse 68% 48% at 50% 20%, rgba(212, 175, 55, 0.10) 0%, transparent 72%),
-        linear-gradient(180deg, var(--bg-deep, #05070c) 0%, #090c14 55%, var(--bg-deep, #05070c) 100%);
+        linear-gradient(180deg, var(--bg-deep) 0%, #090c14 55%, var(--bg-deep) 100%);
     overflow: hidden;
 }
 
@@ -1860,7 +1447,7 @@ nav a:hover::after {
 
 .user-meta {
     font-size: 0.75rem;
-    color: var(--text-muted, #a0aec0);
+    color: var(--text-muted);
     display: block;
 }
 
@@ -1888,7 +1475,6 @@ nav a:hover::after {
     padding-top: 12px;
 }
 
-/* Garante respiro confortável acima do botão "Falar com o terapeuta" abaixo dos cards */
 .testimonials-grid + .btn,
 .testimonials-grid + a.btn,
 .testimonials-grid + div {
@@ -1908,7 +1494,7 @@ nav a:hover::after {
 
 .therapist {
     position: relative;
-    padding: 96px 20px;
+    padding: 96px 0;
     background:
         linear-gradient(180deg, rgba(5, 7, 12, 0.88) 0%, rgba(17, 26, 51, 0.45) 22%, rgba(17, 26, 51, 0.65) 100%);
     overflow: hidden;
@@ -1916,7 +1502,7 @@ nav a:hover::after {
 
 .formacao-section {
     position: relative;
-    padding: 96px 20px;
+    padding: 96px 0;
     background:
         linear-gradient(180deg, rgba(13, 19, 34, 0.88) 0%, var(--bg-card-alt) 25%, var(--bg-card-alt) 100%);
     overflow: hidden;
@@ -1926,7 +1512,7 @@ nav a:hover::after {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     gap: 50px;
     align-items: flex-start;
     max-width: 1100px;
@@ -1940,7 +1526,6 @@ nav a:hover::after {
     border-radius: 12px;
     border: 1px solid rgba(226, 176, 55, 0.3);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-    display: block;
     margin: 0 auto;
 }
 
@@ -1957,7 +1542,6 @@ nav a:hover::after {
     border-radius: 12px;
     border: 1px solid rgba(226, 176, 55, 0.3);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-    display: block;
     margin: 0 auto;
 }
 
@@ -1977,6 +1561,7 @@ nav a:hover::after {
     display: flex;
     gap: 8px;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 .carousel-track img {
@@ -2005,31 +1590,8 @@ nav a:hover::after {
     margin-bottom: 0;
 }
 
-@media (max-width: 992px) {
-    .therapist-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 640px) {
-    .testimonials {
-        padding-top: 76px;
-        padding-bottom: 84px;
-    }
-
-    .testimonials-grid + .btn,
-    .testimonials-grid + a.btn,
-    .testimonials-grid + div {
-        margin-top: 32px;
-    }
-
-    .therapist,
-    .formacao-section {
-        padding: 76px 20px;
-    }
-}
 /* ==========================================================================
-   16. PREÇOS & CTA FINAL
+   14. PREÇOS
    ========================================================================== */
 
 .pricing {
@@ -2040,29 +1602,31 @@ nav a:hover::after {
     position: relative;
     text-align: center;
     margin-bottom: 50px;
-    padding-top: 40px;
+    padding-top: 32px;
+    overflow: hidden;
 }
 
 .pricing-bg-text {
     position: absolute;
-    top: -10px;
+    top: -6px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 6rem;
+    font-size: clamp(2.1rem, 5.2vw, 4.5rem);
     font-weight: 800;
     color: var(--primary-color);
-    opacity: 0.12;
-    letter-spacing: 6px;
+    opacity: 0.10;
+    letter-spacing: 4px;
     user-select: none;
     pointer-events: none;
     line-height: 1;
+    max-width: 100%;
     white-space: nowrap;
 }
 
 .pricing-title-wrapper h2 {
     position: relative;
     z-index: 2;
-    font-size: 2.2rem;
+    font-size: clamp(1.85rem, 3.2vw, 2.25rem);
     margin: 0;
     color: var(--text-light);
 }
@@ -2073,7 +1637,7 @@ nav a:hover::after {
 
 .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 30px;
     align-items: stretch;
 }
@@ -2129,7 +1693,6 @@ nav a:hover::after {
 
 .pricing-features {
     width: 100%;
-    list-style: none;
     margin: 0 0 25px 0;
     padding: 20px 0 0;
     text-align: left;
@@ -2150,40 +1713,8 @@ nav a:hover::after {
     font-weight: bold;
 }
 
-/* Botões dos cards de preços no padrão unificado da Seção 5 */
-.pricing-item .btn {
-    width: auto;
-    align-self: center;
-}
-
-.final-cta {
-    padding: 90px 0;
-    background: linear-gradient(135deg, var(--bg-card-alt) 0%, var(--bg-deep) 100%);
-    color: var(--text-light);
-    text-align: center;
-}
-
-.final-cta h2 {
-    color: var(--text-light);
-    font-size: 2.2rem;
-}
-
-/* Espaçamento do bloco de botões em relação ao texto acima e entre eles */
-.cta-final-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin-top: 35px;
-}
-
-/* Botões do CTA final herdam altura, padding, fonte e largura automática da Seção 5 */
-.cta-final-actions .btn.btn-large.btn-gold-neon,
-.cta-final-actions .cta-community-link {
-    width: auto;
-}
 /* ==========================================================================
-   17. CONTATO & FAQ
+   15. CONTATO & FAQ
    ========================================================================== */
 
 .contact {
@@ -2240,29 +1771,31 @@ nav a:hover::after {
     position: relative;
     text-align: center;
     margin-bottom: 40px;
-    padding-top: 20px;
+    padding-top: 24px;
+    overflow: hidden;
 }
 
 .faq-bg-text {
     position: absolute;
-    top: -25px;
+    top: -6px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 6rem;
+    font-size: clamp(2.1rem, 5vw, 4.3rem);
     font-weight: 800;
     color: var(--primary-color);
-    opacity: 0.12;
-    letter-spacing: 6px;
+    opacity: 0.10;
+    letter-spacing: 4px;
     user-select: none;
     pointer-events: none;
     line-height: 1;
+    max-width: 100%;
     white-space: nowrap;
 }
 
 .faq-title-wrapper h2 {
     position: relative;
     z-index: 2;
-    font-size: 2.2rem;
+    font-size: clamp(1.85rem, 3.2vw, 2.25rem);
     margin: 0;
     color: var(--text-light);
 }
@@ -2322,8 +1855,8 @@ nav a:hover::after {
 }
 
 .faq-item.active .faq-answer {
-    max-height: 1000px;
-    padding: 16px 20px 20px 20px;
+    max-height: 1600px;
+    padding: 16px 20px 20px;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -2339,7 +1872,6 @@ nav a:hover::after {
 .faq-answer ul {
     margin: 10px 0 0;
     padding-left: 20px;
-    list-style: none;
 }
 
 .faq-answer li {
@@ -2385,37 +1917,82 @@ nav a:hover::after {
     line-height: 1.6;
 }
 
-/* =========================================================
-   1. BOTÕES FINAIS (AGENDAR VIA WHATSAPP + COMUNIDADE)
-   ========================================================= */
+/* ==========================================================================
+   16. CTA FINAL, BOTÕES FINAIS & RODAPÉ
+   ========================================================================== */
+
+.cta-final-section.divider-gold {
+    position: relative;
+    padding: 96px 0 88px;
+    background:
+        radial-gradient(ellipse 70% 50% at 50% 45%, rgba(212, 175, 55, 0.14) 0%, transparent 72%),
+        linear-gradient(180deg, var(--bg-deep) 0%, #090d16 60%, var(--bg-deep) 100%);
+    overflow: hidden;
+}
+
+.final-cta {
+    padding: 90px 0;
+    background: linear-gradient(135deg, var(--bg-card-alt) 0%, var(--bg-deep) 100%);
+    color: var(--text-light);
+    text-align: center;
+}
+
+.final-cta h2 {
+    color: var(--text-light);
+    font-size: clamp(1.85rem, 3.2vw, 2.25rem);
+}
+
+.cta-final-box {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.cta-final-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-light);
+    margin: 0 auto 18px;
+}
+
+.cta-final-title span {
+    color: var(--primary-color);
+}
+
+.cta-final-text {
+    font-family: var(--font-primary);
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 660px;
+    margin: 0 auto 34px;
+}
+
+.cta-final-text strong {
+    color: var(--text-light);
+    font-weight: 600;
+}
+
 .cta-final-actions {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 14px;
+    margin-top: 28px;
     width: 100%;
 }
 
-/* Mantém o botão principal centralizado e bem proporcionado */
 .cta-final-actions .btn-gold-neon {
     width: 100%;
     max-width: 310px;
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     text-align: center;
 }
 
-/* Deixa o botão Comunidade Método Vibracto menor e sem estourar a tela */
 .cta-final-actions .cta-community-link {
     width: auto;
-    max-width: 270px;
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    max-width: 290px;
     margin: 0 auto;
     padding: 10px 18px;
     border-radius: 10px;
@@ -2423,10 +2000,53 @@ nav a:hover::after {
     text-align: center;
 }
 
+.cta-community-link span {
+    color: var(--primary-color);
+}
+
+/* Rodapé */
+.site-footer {
+    border-top: 1px solid rgba(212, 175, 55, 0.22);
+    background-color: #04060a;
+    padding: 28px 0;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-copy {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+.footer-handle {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    transition: opacity 0.25s ease;
+}
+
+.footer-handle:hover {
+    opacity: 0.8;
+}
+
+.footer-handle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Botão Flutuante WhatsApp */
 .whatsapp-float.whatsapp-float-round {
     position: fixed !important;
-    right: 20px !important;
-    bottom: 20px !important;
+    right: 24px !important;
+    bottom: 24px !important;
     left: auto !important;
     width: 58px;
     height: 58px;
@@ -2455,7 +2075,335 @@ nav a:hover::after {
     display: block;
 }
 
+/* ==========================================================================
+   17. MEDIA QUERIES RESPONSIVAS (TABLET & MOBILE)
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+    .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .step-card p {
+        max-width: 48ch;
+    }
+}
+
+@media (max-width: 992px) {
+    header .container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .header-top {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        margin-top: 14px;
+    }
+
+    nav.active,
+    nav.open {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+    }
+
+    .btn-header {
+        margin-top: 14px;
+        width: auto;
+        max-width: none;
+        padding: 10px 20px;
+        min-height: 40px;
+        font-size: 0.82rem;
+    }
+
+    .hero.hero-vibracto {
+        padding: 48px 0 44px;
+    }
+
+    .hero-vibracto-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .hero-vibracto-text {
+        max-width: 100%;
+        padding-bottom: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-benefits {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .hero-benefit {
+        text-align: left;
+    }
+
+    .hero-vibracto-image {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .hero-vibracto-image img {
+        max-width: 320px;
+    }
+
+    .hero.hero-vibracto .hero-highlights-banner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .about-grid,
+    .therapist-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+}
+
+@media (max-width: 900px) {
+    .vibracto-section.divider-gold {
+        padding: 80px 0 76px;
+    }
+
+    .vibracto-header {
+        margin-bottom: 44px;
+    }
+
+    .vibracto-eyebrow-wrapper {
+        margin-bottom: 14px;
+    }
+
+    .vibracto-line {
+        max-width: 80px;
+    }
+
+    .vibracto-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 44px;
+    }
+
+    .vibracto-col-right {
+        padding-left: 0;
+        padding-top: 32px;
+        border-left: none;
+        border-top: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .apometria-section.divider-gold {
+        padding: 76px 0 72px;
+    }
+
+    .apometria-header {
+        margin-bottom: 44px;
+    }
+
+    .apometria-eyebrow-wrapper {
+        margin-bottom: 14px;
+    }
+
+    .apometria-title {
+        margin-bottom: 14px;
+    }
+
+    .apometria-card p {
+        max-width: 48ch;
+    }
+
+    .apometria-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .apometria-line {
+        max-width: 60px;
+    }
+
+    .apometria-detalhe-section.divider-gold {
+        padding: 72px 0 68px;
+    }
+
+    .apometria-detalhe-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .identification.divider-gold {
+        padding: 72px 0 68px;
+    }
+
+    .identification-header {
+        margin-bottom: 34px;
+    }
+
+    .section-kicker-line {
+        max-width: 56px;
+    }
+
+    .identification-list li {
+        padding: 15px 18px;
+        font-size: 0.93rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .about-section,
+    .steps-section {
+        padding: 72px 0 68px;
+    }
+
+    .about-title-wrapper,
+    .steps-title-wrapper {
+        margin-bottom: 40px;
+    }
+
+    .about-title-wrapper h2,
+    .steps-title-wrapper h2 {
+        margin-bottom: 14px;
+    }
+
+    .steps-bg-text {
+        top: 6px;
+        opacity: 0.06;
+    }
+
+    .steps-kicker {
+        gap: 10px;
+        max-width: 100%;
+        margin-bottom: 14px;
+    }
+
+    .steps-kicker span {
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+    }
+
+    .steps-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .testimonials {
+        padding: 76px 0 84px;
+    }
+
+    .testimonials-grid + .btn,
+    .testimonials-grid + a.btn,
+    .testimonials-grid + div {
+        margin-top: 32px;
+    }
+
+    .therapist,
+    .formacao-section {
+        padding: 76px 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+}
+
 @media (max-width: 576px) {
+    .hero-vibracto-text h1 {
+        font-size: 1.85rem;
+    }
+
+    .hero-benefits {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        max-width: 300px;
+        gap: 12px;
+    }
+
+    .hero-benefit span br {
+        display: none;
+    }
+
+    .hero-cta {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 0.9rem;
+    }
+
+    .hero-vibracto-image img {
+        max-width: 270px;
+    }
+
+    .hero.hero-vibracto .hero-highlights-banner {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .vibracto-container {
+        padding: 0 20px;
+    }
+
+    .vibracto-eyebrow {
+        letter-spacing: 0.2em;
+        font-size: 0.68rem;
+    }
+
+    .vibracto-line {
+        max-width: 42px;
+    }
+
+    .vibracto-col-left p,
+    .vibracto-list li {
+        font-size: 0.92rem;
+    }
+
+    .apometria-eyebrow,
+    .section-kicker-text {
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+    }
+
+    .apometria-line {
+        max-width: 32px;
+    }
+
+    .apometria-card,
+    .info-box-dourada {
+        padding: 22px 20px;
+    }
+
+    .section-kicker-line {
+        max-width: 30px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-form {
+        padding: 24px 18px;
+    }
+
     .whatsapp-float.whatsapp-float-round {
         position: fixed !important;
         right: 16px !important;
