@@ -1,16 +1,16 @@
 /* ==========================================================================
-   1. VARIÁVEIS GLOBAIS
+1. VARIÁVEIS GLOBAIS
    ========================================================================== */
 
 :root {
     /* Cores principais da identidade */
-    --primary-color: #d4af37;
+    --primary-color: #d4af37;        /* Dourado premium */
     --primary-hover: #f3e5ab;
 
     /* Fundos */
-    --bg-deep: #05070c;
-    --bg-card: #111827;
-    --bg-card-alt: #0d1322;
+    --bg-deep: #05070c;              /* Fundo principal */
+    --bg-card: #111827;              /* Cards */
+    --bg-card-alt: #0d1322;          /* Seções alternadas */
 
     /* Textos */
     --text-light: #f4f4f6;
@@ -30,13 +30,12 @@
     --transition: all 0.3s ease;
 
     /* Fontes */
-    --font-primary: 'Montserrat', sans-serif;
-    --font-heading: 'Playfair Display', serif;
-    --font-accent: 'Cormorant Garamond', Georgia, serif;
+    --font-primary: 'Montserrat', sans-serif;   /* Textos */
+    --font-heading: 'Playfair Display', serif; /* Títulos */
 }
 
 /* ==========================================================================
-   2. RESET GLOBAL & CONTENÇÃO RESPONSIVA
+2. RESET GLOBAL
    ========================================================================== */
 
 *,
@@ -49,7 +48,6 @@
 
 html {
     scroll-behavior: smooth;
-    overflow-x: clip;
 }
 
 body {
@@ -57,7 +55,7 @@ body {
     background-color: var(--bg-deep);
     color: var(--text-light);
     line-height: 1.6;
-    overflow-x: clip;
+    overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -86,7 +84,7 @@ ul {
 }
 
 /* ==========================================================================
-   3. CONTAINER GLOBAL
+3. CONTAINER GLOBAL
    ========================================================================== */
 
 .container {
@@ -98,7 +96,7 @@ ul {
 }
 
 /* ==========================================================================
-   4. COMPONENTES REUTILIZÁVEIS (DIVISOR DOURADO + TRANSIÇÕES SUAVES)
+4. COMPONENTES REUTILIZÁVEIS (DIVISOR DOURADO + TRANSIÇÕES SUAVES)
    ========================================================================== */
 
 .divider-gold {
@@ -126,6 +124,7 @@ ul {
     z-index: 3;
 }
 
+/* Camadas de transição suave no topo e na base das seções */
 .vibracto-section.divider-gold::after,
 .apometria-section.divider-gold::after,
 .identification.divider-gold::after {
@@ -141,7 +140,7 @@ ul {
 }
 
 /* ==========================================================================
-   5. BOTÕES — PADRÃO UNIFICADO
+5. BOTÕES — PADRÃO UNIFICADO
    ========================================================================== */
 
 .btn,
@@ -152,7 +151,6 @@ ul {
     justify-content: center;
     gap: 8px;
     width: auto;
-    max-width: 100%;
     min-height: 40px;
     padding: 10px 20px;
     overflow: hidden;
@@ -160,10 +158,11 @@ ul {
     color: #0d1322;
     font-weight: 700;
     font-size: 0.82rem;
-    line-height: 1.25;
+    line-height: 1.2;
     letter-spacing: 0.5px;
     text-transform: uppercase;
     text-decoration: none;
+    white-space: nowrap;
     border-radius: var(--radius);
     border: 1px solid rgba(255, 235, 170, 0.6);
     cursor: pointer;
@@ -174,6 +173,7 @@ ul {
         inset 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
+/* Reflexo dourado passando ao passar o mouse */
 .btn::before,
 .cta-community-link::before {
     content: "";
@@ -208,14 +208,16 @@ ul {
     left: 140%;
 }
 
+/* Modificadores de tamanho mantidos no mesmo padrão */
 .btn-large,
 .btn-sm {
     padding: 10px 20px;
     min-height: 40px;
     font-size: 0.82rem;
-    line-height: 1.25;
+    line-height: 1.2;
 }
 
+/* Efeito Dourado Neon com Piscar Suave */
 .btn-gold-neon {
     font-weight: 800;
     color: #05070c !important;
@@ -224,8 +226,8 @@ ul {
 }
 
 .btn-gold-neon:hover {
-    transform: scale(1.03) translateY(-2px);
-    filter: brightness(1.15);
+    transform: scale(1.04) translateY(-2px);
+    filter: brightness(1.2);
 }
 
 @keyframes glowPulse {
@@ -240,7 +242,8 @@ ul {
         box-shadow:
             0 0 15px rgba(212, 175, 55, 0.9),
             0 0 30px rgba(212, 175, 55, 0.7),
-            0 0 48px rgba(212, 175, 55, 0.45),
+            0 0 50px rgba(212, 175, 55, 0.5),
+            0 0 70px rgba(212, 175, 55, 0.3),
             inset 0 0 12px rgba(255, 255, 255, 0.9);
     }
     100% {
@@ -253,7 +256,7 @@ ul {
 }
 
 /* ==========================================================================
-   6. CABEÇALHO / NAVBAR
+6. CABEÇALHO / NAVBAR
    ========================================================================== */
 
 header {
@@ -284,6 +287,7 @@ header .container {
 .logo img {
     max-height: 85px;
     width: auto;
+    display: block;
     transition: var(--transition);
 }
 
@@ -295,11 +299,13 @@ nav ul {
     display: flex;
     align-items: center;
     gap: 30px;
+    list-style: none;
 }
 
 nav a {
     position: relative;
     color: var(--text-light);
+    text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
     transition: var(--transition);
@@ -341,13 +347,55 @@ nav a:hover::after {
     transition: var(--transition);
 }
 
+@media (max-width: 991px) {
+    header .container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .header-top {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        margin-top: 14px;
+    }
+
+    nav.active,
+    nav.open {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+    }
+
+    .btn-header {
+        margin-top: 14px;
+        width: auto;
+        max-width: none;
+        padding: 10px 20px;
+        min-height: 40px;
+        font-size: 0.82rem;
+    }
+}
+
 /* ==========================================================================
-   7. HERO — MÉTODO VIBRACTO
+7. HERO — MÉTODO VIBRACTO (DESKTOP + MOBILE RESPONSIVO)
    ========================================================================== */
 
 .hero.hero-vibracto {
     position: relative;
-    padding: 56px 0 64px;
+    padding: 52px 0 60px;
     background:
         radial-gradient(circle at 74% 48%, rgba(212, 175, 55, 0.11) 0%, rgba(15, 23, 42, 0.35) 45%, transparent 74%),
         linear-gradient(180deg, #070b14 0%, #0b1220 68%, #070911 100%);
@@ -374,23 +422,25 @@ nav a:hover::after {
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--primary-color);
+    color: var(--primary-color, #d4af37);
     margin-bottom: 16px;
 }
 
 .hero-vibracto-text h1 {
-    font-size: clamp(1.95rem, 3.3vw, 2.9rem);
+    font-size: clamp(1.95rem, 3.3vw, 2.85rem);
     font-weight: 800;
     line-height: 1.15;
-    color: var(--text-light);
+    color: #f4f4f6;
     margin-bottom: 18px;
 }
 
 .hero-vibracto-text h1 .hero-title-highlight {
     display: inline;
-    color: var(--primary-color);
+    color: var(--primary-color, #d4af37);
     font-size: inherit;
     font-weight: 800;
+    margin-top: 0;
+    white-space: normal;
 }
 
 .hero-description {
@@ -423,7 +473,7 @@ nav a:hover::after {
     border-radius: 50%;
     border: 1px solid rgba(212, 175, 55, 0.55);
     background: rgba(212, 175, 55, 0.08);
-    color: var(--primary-color);
+    color: var(--primary-color, #d4af37);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -445,7 +495,7 @@ nav a:hover::after {
 
 .hero-service-note {
     font-size: 0.82rem;
-    color: var(--text-muted);
+    color: var(--text-muted, #a0aab8);
     margin-bottom: 14px;
 }
 
@@ -462,12 +512,12 @@ nav a:hover::after {
 }
 
 .hero-price-separator {
-    color: var(--primary-color);
+    color: var(--primary-color, #d4af37);
     font-weight: 700;
 }
 
 .hero-price strong {
-    color: var(--primary-color);
+    color: var(--primary-color, #d4af37);
     font-weight: 800;
     font-size: 1rem;
 }
@@ -479,6 +529,7 @@ nav a:hover::after {
     justify-content: flex-end;
     align-items: flex-end;
     align-self: stretch;
+    margin-bottom: 0;
 }
 
 .hero-vibracto-image img {
@@ -489,6 +540,7 @@ nav a:hover::after {
     height: auto;
     object-fit: contain;
     object-position: bottom center;
+    display: block;
     margin-top: auto;
     border: none !important;
     box-shadow: none !important;
@@ -497,9 +549,9 @@ nav a:hover::after {
 .hero-image-glow {
     position: absolute;
     right: 6%;
-    bottom: 0;
-    width: min(340px, 85vw);
-    aspect-ratio: 1 / 1;
+    bottom: 0%;
+    width: 340px;
+    height: 340px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
     filter: blur(18px);
@@ -513,7 +565,7 @@ nav a:hover::after {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
-    margin-top: 0;
+    margin-top: 0px;
     padding: 24px 28px;
     background: linear-gradient(180deg, rgba(16, 23, 38, 0.96) 0%, rgba(11, 16, 28, 0.98) 100%);
     border: 1px solid rgba(212, 175, 55, 0.24);
@@ -534,7 +586,7 @@ nav a:hover::after {
     border-radius: 50%;
     background: rgba(212, 175, 55, 0.1);
     border: 1px solid rgba(212, 175, 55, 0.25);
-    color: var(--primary-color);
+    color: var(--primary-color, #d4af37);
     font-size: 0.95rem;
     display: flex;
     align-items: center;
@@ -549,7 +601,7 @@ nav a:hover::after {
 .hero.hero-vibracto .highlight-text h4 {
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--text-light);
+    color: #f4f4f6;
     margin-bottom: 2px;
     line-height: 1.25;
 }
@@ -560,6 +612,7 @@ nav a:hover::after {
     margin: 0;
     line-height: 1.3;
 }
+
 
 /* ==========================================================================
    8. SEÇÃO "O QUE É O MÉTODO VIBRACTO?"
