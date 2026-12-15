@@ -2473,8 +2473,8 @@ nav a:hover::after {
 }
 
 .whatsapp-float.whatsapp-float-round svg {
-    width: 28px;
-    height: 28px;
+    width: 12px;
+    height: 26px;
     fill: currentColor;
 }
 
