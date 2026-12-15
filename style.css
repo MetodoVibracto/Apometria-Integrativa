@@ -697,15 +697,15 @@ nav a:hover::after {
 }
 
 /* ==========================================================================
-9. SEÇÃO "O QUE É O MÉTODO VIBRACTO?" — ESTILO EDITORIAL DO ANEXO
+   9. SEÇÃO "O QUE É O MÉTODO VIBRACTO?" — ESTILO EDITORIAL COM RESPIRO
    ========================================================================== */
 
 .vibracto-section.divider-gold {
     position: relative;
-    padding: 96px 0 92px;
+    padding: 112px 0 104px;
     background:
         linear-gradient(180deg, rgba(5, 7, 12, 0.86) 0%, rgba(10, 9, 17, 0.35) 18%, transparent 45%),
-        radial-gradient(ellipse 72% 58% at 58% 68%, rgba(166, 118, 28, 0.20) 0%, rgba(112, 76, 16, 0.08) 45%, transparent 74%),
+        radial-gradient(ellipse 72% 58% at 58% 68%, rgba(166, 118, 28, 0.18) 0%, rgba(112, 76, 16, 0.07) 45%, transparent 74%),
         radial-gradient(ellipse 65% 45% at 50% 8%, rgba(28, 20, 48, 0.42) 0%, transparent 70%),
         linear-gradient(180deg, #070911 0%, #09080e 52%, #080910 100%);
     border-top: none;
@@ -716,16 +716,16 @@ nav a:hover::after {
 
 .vibracto-container {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 28px;
     position: relative;
     z-index: 2;
 }
 
 .vibracto-header {
     text-align: center;
-    margin-bottom: 52px;
+    margin-bottom: 64px;
 }
 
 .vibracto-eyebrow-wrapper {
@@ -738,13 +738,13 @@ nav a:hover::after {
 
 .vibracto-line {
     flex: 1;
-    max-width: 240px;
+    max-width: 220px;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.55) 50%, rgba(212, 175, 55, 0.15) 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.5) 50%, rgba(212, 175, 55, 0.12) 100%);
 }
 
 .vibracto-eyebrow-wrapper .vibracto-line:last-child {
-    background: linear-gradient(90deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.55) 50%, transparent 100%);
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.5) 50%, transparent 100%);
 }
 
 .vibracto-eyebrow {
@@ -762,27 +762,27 @@ nav a:hover::after {
     font-size: clamp(1.75rem, 3.2vw, 2.55rem);
     font-weight: 600;
     letter-spacing: 0.08em;
-    line-height: 1.15;
+    line-height: 1.2;
     text-transform: uppercase;
     color: #f6f4ee;
-    margin: 0 0 18px;
+    margin: 0;
 }
 
 .vibracto-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 48px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
     align-items: start;
 }
 
 .vibracto-col-left p {
     font-family: var(--font-primary, 'Montserrat', sans-serif);
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 400;
-    line-height: 1.8;
+    line-height: 1.85;
     color: #d6d3cb;
-    max-width: 68ch;
-    margin-bottom: 26px;
+    max-width: 54ch;
+    margin-bottom: 24px;
 }
 
 .vibracto-col-left p:last-child {
@@ -806,14 +806,19 @@ nav a:hover::after {
     color: #e6c56b;
 }
 
+.vibracto-col-right {
+    padding-left: 32px;
+    border-left: 1px solid rgba(212, 175, 55, 0.16);
+}
+
 .vibracto-subtitle {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-size: clamp(1.35rem, 2.1vw, 1.7rem);
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #d9b043;
-    margin: 0 0 22px 0;
+    margin: 0 0 24px 0;
     line-height: 1.25;
 }
 
@@ -823,17 +828,17 @@ nav a:hover::after {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
 }
 
 .vibracto-list li {
     position: relative;
-    padding-left: 22px;
+    padding-left: 24px;
     font-family: var(--font-primary, 'Montserrat', sans-serif);
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     font-weight: 400;
-    line-height: 1.55;
-    max-width: 62ch;
+    line-height: 1.65;
+    max-width: 52ch;
     color: #dfdcd4;
 }
 
@@ -841,7 +846,7 @@ nav a:hover::after {
     content: "✦";
     position: absolute;
     left: 0;
-    top: 0.08em;
+    top: 0.12em;
     font-size: 0.72rem;
     color: #d4af37;
     line-height: 1.5;
@@ -849,18 +854,14 @@ nav a:hover::after {
 
 @media (max-width: 900px) {
     .vibracto-section.divider-gold {
-        padding: 72px 0 68px;
+        padding: 80px 0 76px;
     }
 
     .vibracto-header {
-        margin-bottom: 40px;
+        margin-bottom: 44px;
     }
 
     .vibracto-eyebrow-wrapper {
-        margin-bottom: 14px;
-    }
-
-    .vibracto-title {
         margin-bottom: 14px;
     }
 
@@ -870,11 +871,22 @@ nav a:hover::after {
 
     .vibracto-grid {
         grid-template-columns: 1fr;
-        gap: 34px;
+        gap: 44px;
+    }
+
+    .vibracto-col-right {
+        padding-left: 0;
+        padding-top: 32px;
+        border-left: none;
+        border-top: 1px solid rgba(212, 175, 55, 0.16);
     }
 }
 
 @media (max-width: 576px) {
+    .vibracto-container {
+        padding: 0 20px;
+    }
+
     .vibracto-eyebrow {
         letter-spacing: 0.2em;
         font-size: 0.68rem;
@@ -2487,26 +2499,21 @@ nav a:hover::after {
     text-align: center;
 }
 
-/* =========================================================
-   2. BOTÃO FLUTUANTE DO WHATSAPP (REDONDO)
-   ========================================================= */
 .whatsapp-float.whatsapp-float-round {
-    position: fixed !important;
-    right: 20px !important;
-    bottom: 20px !important;
-    width: 58px !important;
-    height: 58px !important;
-    padding: 0 !important;
-    border-radius: 50% !important;
-    background-color: #25d366 !important;
-    color: #ffffff !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    position: relative !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #25d366;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-    z-index: 99999 !important;
     text-decoration: none;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .whatsapp-float.whatsapp-float-round:hover {
