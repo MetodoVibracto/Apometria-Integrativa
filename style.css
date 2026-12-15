@@ -1948,6 +1948,24 @@ nav a:hover::after {
     text-align: center;
 }
 
+.vibracto-logo-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.vibracto-cta-logo {
+    width: 96px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.25));
+    transition: transform 0.3s ease;
+}
+
+.vibracto-cta-logo:hover {
+    transform: scale(1.04);
+}
+
 .cta-final-title {
     font-family: var(--font-heading);
     font-size: clamp(1.9rem, 3.6vw, 2.75rem);
@@ -1967,12 +1985,16 @@ nav a:hover::after {
     line-height: 1.75;
     color: var(--text-muted);
     max-width: 660px;
-    margin: 0 auto 34px;
+    margin: 0 auto 14px;
 }
 
 .cta-final-text strong {
     color: var(--text-light);
     font-weight: 600;
+}
+
+.desktop-break {
+    display: inline;
 }
 
 .cta-final-actions {
@@ -2003,6 +2025,33 @@ nav a:hover::after {
 .cta-community-link span {
     color: var(--primary-color);
 }
+
+.cta-community-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.cta-community-link:hover {
+    background-color: rgba(212, 175, 55, 0.1);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+.cta-community-link:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* Rodapé */
 
 /* Rodapé */
 .site-footer {
@@ -2040,6 +2089,15 @@ nav a:hover::after {
     outline: 2px solid var(--primary-color);
     outline-offset: 3px;
     border-radius: 2px;
+}
+
+.footer-disclaimer {
+    margin: 12px 0 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    opacity: 0.75;
+    text-align: center;
 }
 
 /* Botão Flutuante WhatsApp */
