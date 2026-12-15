@@ -2500,9 +2500,10 @@ nav a:hover::after {
 }
 
 .whatsapp-float.whatsapp-float-round {
-    position: relative !important;
-    right: auto !important;
-    bottom: auto !important;
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    left: auto !important;
     width: 58px;
     height: 58px;
     padding: 0;
@@ -2514,6 +2515,8 @@ nav a:hover::after {
     justify-content: center;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     text-decoration: none;
+    z-index: 9999;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .whatsapp-float.whatsapp-float-round:hover {
@@ -2530,8 +2533,10 @@ nav a:hover::after {
 
 @media (max-width: 576px) {
     .whatsapp-float.whatsapp-float-round {
+        position: fixed !important;
         right: 16px !important;
         bottom: 16px !important;
+        left: auto !important;
         width: 54px !important;
         height: 54px !important;
         padding: 0 !important;
