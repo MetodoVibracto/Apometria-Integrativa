@@ -2463,7 +2463,7 @@ nav a:hover::after {
     align-items: center;
     justify-content: center;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-    z-index: 999;
+    z-index: 9999;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -2473,21 +2473,22 @@ nav a:hover::after {
 }
 
 .whatsapp-float.whatsapp-float-round svg {
-    width: 12px;
+    width: 26px;
     height: 26px;
     fill: currentColor;
 }
 
 @media (max-width: 576px) {
-    .whatsapp-float {
+    .whatsapp-float.whatsapp-float-round {
         right: 16px;
         bottom: 16px;
-        padding: 12px 15px;
-        font-size: 0.82rem;
+        width: 54px;
+        height: 54px;
+        padding: 0;
     }
 
-    .whatsapp-float svg {
-        width: 20px;
-        height: 20px;
+    .whatsapp-float.whatsapp-float-round svg {
+        width: 24px;
+        height: 24px;
     }
 }
