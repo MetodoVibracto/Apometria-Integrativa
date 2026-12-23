@@ -1637,8 +1637,10 @@ nav a:hover::after {
 
 .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
     gap: 30px;
+    max-width: 920px;
+    margin: 0 auto;
     align-items: stretch;
 }
 
@@ -1713,10 +1715,12 @@ nav a:hover::after {
     font-weight: bold;
 }
 
-/* Botão escondido no computador até passar o mouse */
+/* Botão oculto no desktop, reservando o espaço de respiro embaixo */
 .pricing-item .btn {
+    margin-top: auto;
     opacity: 0;
     transform: translateY(10px);
+    pointer-events: none;
     transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -1729,18 +1733,23 @@ nav a:hover::after {
                 0 0 25px rgba(212, 175, 55, 0.2);
 }
 
-/* Faz o botão aparecer suavemente */
 .pricing-item:hover .btn,
 .pricing-item:focus-within .btn {
     opacity: 1;
     transform: translateY(0);
+    pointer-events: auto;
 }
 
-/* No celular (sem mouse), o botão fica sempre visível */
-@media (max-width: 900px) {
+/* No celular (sem hover), empilha os cards e mantém o botão visível */
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
     .pricing-item .btn {
         opacity: 1;
         transform: translateY(0);
+        pointer-events: auto;
     }
 }
 
