@@ -1722,14 +1722,104 @@ nav a:hover::after {
     background-color: var(--bg-card-alt);
 }
 
-.contact-form {
-    max-width: 600px;
-    margin: 30px auto 0;
+/* Container principal que cria a moldura dos 2 blocos */
+.contact-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
     background-color: var(--bg-card);
-    padding: 40px;
-    border-radius: var(--radius);
+    padding: 60px;
+    border-radius: 24px;
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-card);
+}
+
+/* Estilo do Bloco Esquerdo (Textos) */
+.contact-subtitle {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #d4af37; /* Tom dourado para combinar com seu site */
+    margin-bottom: 12px;
+}
+
+.contact-info h2 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.contact-info p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    opacity: 0.9;
+    text-align: left;
+}
+
+/* Wrapper do Bloco Direito (Formulário + camadas de fundo) */
+.contact-form-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+/* Efeito das abas atrás do formulário (como na imagem 1) */
+.form-bg-layer {
+    position: absolute;
+    border-radius: 16px;
+    z-index: -1;
+}
+
+.layer-left {
+    top: 20px;
+    left: -16px;
+    bottom: 60px;
+    width: 100%;
+    background-color: #d4af37; /* Dourado */
+    opacity: 0.2;
+}
+
+.layer-right {
+    top: 30px;
+    right: -16px;
+    bottom: 90px;
+    width: 100%;
+    background-color: #d4af37; /* Dourado */
+    opacity: 0.35;
+}
+
+/* Card do Formulário */
+.contact-form {
+    position: relative;
+    background-color: var(--bg-card-alt); /* Destaca o formulário do fundo */
+    padding: 36px;
+    border-radius: 18px;
+    border: 1px solid rgba(212, 175, 55, 0.4); /* Borda dourada sutil */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsividade para Celulares e Tablets */
+@media (max-width: 900px) {
+    .contact-box {
+        grid-template-columns: 1fr;
+        padding: 40px 24px;
+        gap: 40px;
+    }
+
+    .contact-info h2,
+    .contact-info p,
+    .contact-subtitle {
+        text-align: center;
+    }
+
+    .layer-left, .layer-right {
+        display: none; /* Esconde as abas laterais no celular para não vazar a tela */
+    }
 }
 
 .form-group {
