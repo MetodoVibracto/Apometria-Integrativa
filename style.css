@@ -1001,12 +1001,13 @@ nav a:hover::after {
 }
 
 /* ==========================================================================
-   10. SEÇÃO IDENTIFICAÇÃO
+   10. SEÇÃO IDENTIFICAÇÃO (2 COLUNAS: 3 CARDS POR LADO)
    ========================================================================== */
 
 .identification.divider-gold {
     position: relative;
-    padding: 96px 0 92px;
+    padding: 96px 0 116px; /* respiro extra na base antes do bloco 12 */
+    margin-bottom: 16px;
     background:
         linear-gradient(180deg, rgba(5, 7, 12, 0.88) 0%, rgba(9, 13, 22, 0.35) 18%, transparent 45%),
         radial-gradient(ellipse 68% 48% at 50% 22%, rgba(212, 175, 55, 0.11) 0%, transparent 72%),
@@ -1020,7 +1021,7 @@ nav a:hover::after {
     z-index: 2;
     text-align: center;
     max-width: 760px;
-    margin: 0 auto 44px;
+    margin: 0 auto 48px;
 }
 
 .section-kicker-row {
@@ -1072,18 +1073,22 @@ nav a:hover::after {
 .identification-list {
     position: relative;
     z-index: 2;
-    max-width: 760px;
+    max-width: 1060px;
     margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
     padding: 0;
     list-style: none;
+    align-items: stretch;
 }
 
 .identification-list li {
+    display: flex;
+    align-items: center;
+    min-height: 92px;
     background: linear-gradient(90deg, rgba(17, 24, 39, 0.94) 0%, rgba(11, 16, 28, 0.96) 100%);
-    padding: 18px 22px;
+    padding: 20px 24px;
     border-radius: var(--radius);
     border-left: 4px solid var(--primary-color);
     border-top: 1px solid rgba(212, 175, 55, 0.16);
@@ -1093,13 +1098,13 @@ nav a:hover::after {
     font-family: var(--font-primary);
     font-size: 0.96rem;
     font-weight: 500;
-    line-height: 1.55;
+    line-height: 1.58;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .identification-list li:hover {
-    transform: translateX(4px);
+    transform: translateY(-2px);
     border-color: rgba(212, 175, 55, 0.48);
     border-left-color: var(--primary-color);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 18px rgba(212, 175, 55, 0.14);
@@ -1109,17 +1114,33 @@ nav a:hover::after {
     position: relative;
     z-index: 2;
     text-align: center;
-    margin-top: 34px;
+    margin-top: 42px;
 }
 
 @media (max-width: 900px) {
+    .identification.divider-gold {
+        padding: 84px 0 96px;
+        margin-bottom: 8px;
+    }
+
+    .identification-list {
+        grid-template-columns: 1fr;
+        max-width: 760px;
+        gap: 14px;
+    }
+
+    .identification-list li {
+        min-height: 0;
+        padding: 18px 20px;
+    }
+
     .apometria-grid,
     .apometria-detalhe-grid {
         grid-template-columns: 1fr;
     }
 }
 /* ==========================================================================
-   12. SEÇÃO SOBRE & PASSO A PASSO
+   11. SEÇÃO SOBRE & PASSO A PASSO
    ========================================================================== */
 
 .about-section {
@@ -1403,7 +1424,7 @@ nav a:hover::after {
 }
 
 /* ==========================================================================
-   13. SEÇÃO DEPOIMENTOS, TERAPEUTA & FORMAÇÃO
+   12. SEÇÃO DEPOIMENTOS, TERAPEUTA & FORMAÇÃO
    ========================================================================== */
 
 .testimonials {
@@ -1618,7 +1639,7 @@ nav a:hover::after {
 }
 
 /* ==========================================================================
-   14. PREÇOS
+   13. PREÇOS
    ========================================================================== */
 
 .pricing {
@@ -1781,7 +1802,7 @@ nav a:hover::after {
 }
 
 /* ==========================================================================
-   15. CONTATO & FAQ
+   14. CONTATO & FAQ
    ========================================================================== */
 
 .contact {
@@ -2097,7 +2118,7 @@ nav a:hover::after {
 }
 
 /* ==========================================================================
-   16. CTA FINAL, BOTÕES FINAIS & RODAPÉ
+   15. CTA FINAL, BOTÕES FINAIS & RODAPÉ
    ========================================================================== */
 
 .cta-final-section.divider-gold {
@@ -2313,7 +2334,7 @@ nav a:hover::after {
 }
 
 /* ==========================================================================
-   17. MEDIA QUERIES RESPONSIVAS (TABLET & MOBILE)
+   16. MEDIA QUERIES RESPONSIVAS (TABLET & MOBILE)
    ========================================================================== */
 
 @media (max-width: 1100px) {
