@@ -569,12 +569,19 @@
                 <div class="contact-form">
                     <form action="https://formspree.io/f/xkodyzeq" method="POST">
                         <div class="form-group">
-                            <label for="name">Nome Completo</label>
+                            <label for="name">Seu Nome</label>
                             <input type="text" id="name" name="name" required placeholder="Seu nome">
                         </div>
                         <div class="form-group">
-                            <label for="email">E-mail</label>
-                            <input type="email" id="email" name="email" required placeholder="Seu e-mail">
+    <label for="atendimento">Qual Atendimento?</label>
+    <select id="atendimento" name="atendimento" required>
+        <option value="" disabled selected>Selecione uma opção</option>
+        <option value="Atendimento Apométrico - R$ 180,00">Atendimento Apométrico — R$ 180,00</option>
+        <option value="Acompanhamento 3 sessões - R$ 480,00">Acompanhamento 3 sessões — R$ 480,00</option>
+        <option value="Harmonização Reiki - R$ 130,00">Harmonização Reiki — R$ 130,00</option>
+        <option value="Harmonização do Ambiente - R$ 250,00">Harmonização do Ambiente — R$ 250,00</option>
+        <option value="Ainda não sei. Quero uma orientação">Ainda não sei. Quero uma orientação</option>
+    </select>
                         </div>
                         <div class="form-group">
                             <label for="message">Mensagem</label>
