@@ -983,11 +983,7 @@ nav a:hover::after {
     }
 
     .apometria-detalhe-media {
-        flex: none;
-        aspect-ratio: 16 / 10;
-        min-height: 0;
-        max-height: none;
-    }
+    margin: 12px 0 0; /* antes era 24px, já que havia a lista acima */
 }
 /* ==========================================================================
    10. SEÇÃO IDENTIFICAÇÃO (2 COLUNAS: 3 CARDS POR LADO)
